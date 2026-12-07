@@ -9,7 +9,7 @@ Fetches the last 24 hours of cybersecurity advisories from:
   4. The Hacker News RSS
   5. BleepingComputer RSS
 
-Uses the google-genai SDK (gemini-2.5-flash) with Structured Outputs
+Uses the google-genai SDK (gemini-3.5-flash-lite by default) with Structured Outputs
 to categorize items into 6 core cybersecurity domains, extract CVSS,
 affected tech, MITRE ATT&CK TTPs, and NIST/ISO/OWASP controls,
 link related entities, and merge into public/data/brain-map.json
@@ -23,8 +23,10 @@ import hashlib
 import json
 import logging
 import os
+import random
 import re
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Literal, Optional
@@ -33,6 +35,7 @@ import feedparser
 import requests
 from dateutil import parser as date_parser
 from google import genai
+from google.genai import errors as genai_errors
 from google.genai import types
 from pydantic import BaseModel, Field
 
@@ -384,12 +387,74 @@ For every item:
 - Return items using the exact source_item_id provided."""
 
 
-def classify_with_gemini(raw_items: list[dict[str, Any]], api_key: str, batch_size: int = 10) -> list[ClassifiedAdvisory]:
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
+FALLBACK_GEMINI_MODELS = (
+    "gemini-3.5-flash-lite",
+    "gemini-3-flash-preview",
+    "gemini-2.5-flash-lite",
+    "gemini-2.5-flash",
+)
+
+
+def _generate_batch_with_retry(
+    client: genai.Client,
+    contents: str,
+    model_candidates: list[str],
+    max_retries_per_model: int = 3,
+) -> Any:
+    last_error: Optional[Exception] = None
+    for candidate in model_candidates:
+        for attempt in range(1, max_retries_per_model + 1):
+            try:
+                return client.models.generate_content(
+                    model=candidate,
+                    contents=contents,
+                    config=types.GenerateContentConfig(
+                        system_instruction=SYSTEM_INSTRUCTION,
+                        response_mime_type="application/json",
+                        response_schema=ClassifiedAdvisoryBatch,
+                        temperature=0.1,
+                    ),
+                )
+            except (genai_errors.ServerError, genai_errors.ClientError) as exc:
+                last_error = exc
+                code = getattr(exc, "code", None)
+                if code == 404:
+                    logger.warning("Model %s returned 404 NOT_FOUND; trying next fallback model.", candidate)
+                    break
+                if code in (429, 500, 502, 503, 504) or isinstance(exc, genai_errors.ServerError):
+                    if attempt < max_retries_per_model:
+                        delay = (2 ** attempt) * 3 + random.uniform(0.5, 2.0)
+                        logger.warning(
+                            "Transient API error (%s) on %s (attempt %d/%d); retrying in %.1fs...",
+                            code or type(exc).__name__,
+                            candidate,
+                            attempt,
+                            max_retries_per_model,
+                            delay,
+                        )
+                        time.sleep(delay)
+                        continue
+                    logger.warning("Model %s failed after %d attempts (%s); trying fallback if available.", candidate, max_retries_per_model, exc)
+                    break
+                raise
+    if last_error:
+        raise last_error
+    raise RuntimeError("No Gemini model candidates available.")
+
+
+def classify_with_gemini(
+    raw_items: list[dict[str, Any]],
+    api_key: str,
+    model_name: str = DEFAULT_GEMINI_MODEL,
+    batch_size: int = 10,
+) -> list[ClassifiedAdvisory]:
     if not raw_items:
         return []
 
     client = genai.Client(api_key=api_key)
     classified: list[ClassifiedAdvisory] = []
+    model_candidates = list(dict.fromkeys([model_name, *FALLBACK_GEMINI_MODELS]))
 
     for idx in range(0, len(raw_items), batch_size):
         batch = raw_items[idx : idx + batch_size]
@@ -408,19 +473,14 @@ def classify_with_gemini(raw_items: list[dict[str, Any]], api_key: str, batch_si
             for item in batch
         ]
 
-        logger.info("Classifying batch of %d items via gemini-2.5-flash...", len(batch))
-        response = client.models.generate_content(
-            model="gemini-2.5-flash",
+        logger.info("Classifying batch of %d items via %s...", len(batch), model_candidates[0])
+        response = _generate_batch_with_retry(
+            client=client,
             contents=(
                 "Analyze and classify the following cybersecurity advisories into the structured schema:\n"
                 + json.dumps(prompt_payload, indent=2)
             ),
-            config=types.GenerateContentConfig(
-                system_instruction=SYSTEM_INSTRUCTION,
-                response_mime_type="application/json",
-                response_schema=ClassifiedAdvisoryBatch,
-                temperature=0.1,
-            ),
+            model_candidates=model_candidates,
         )
 
         parsed_batch: Optional[ClassifiedAdvisoryBatch] = getattr(response, "parsed", None)
@@ -794,6 +854,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Update CyberFeed daily threat intelligence brain map.")
     parser.add_argument("--hours", type=int, default=24, help="Lookback window in hours (default: 24)")
     parser.add_argument("--archive-days", type=int, default=30, help="Rolling archive window in days (default: 30)")
+    parser.add_argument("--model", type=str, default=None, help=f"Gemini model ID (default: {DEFAULT_GEMINI_MODEL} or GEMINI_MODEL env var)")
     parser.add_argument("--dry-run", action="store_true", help="Fetch feeds and deduplicate without calling Gemini or writing output")
     args = parser.parse_args()
 
@@ -822,13 +883,14 @@ def main() -> int:
         return 0
 
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    model_name = args.model or os.getenv("GEMINI_MODEL", "").strip() or DEFAULT_GEMINI_MODEL
     classified: list[ClassifiedAdvisory] = []
     if new_items:
         if not api_key:
             logger.error("GEMINI_API_KEY is not set; cannot classify %d new items.", len(new_items))
             return 1
-        classified = classify_with_gemini(new_items, api_key=api_key)
-        logger.info("Classified %d items via gemini-2.5-flash", len(classified))
+        classified = classify_with_gemini(new_items, api_key=api_key, model_name=model_name)
+        logger.info("Classified %d items via %s", len(classified), model_name)
     else:
         logger.info("No new advisories to classify; refreshing timestamps and pruning >%d-day archive.", args.archive_days)
 
