@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberFeed — Daily Threat Intelligence Brain Map</title>
+  <meta name="description" content="Self-updating daily Cybersecurity & Threat Intelligence Brain Map visualizing CVEs, AI/Agentic threats, Cloud & SaaS risks, GRC controls, and MITRE ATT&CK TTPs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Cytoscape.js & Layout Plugins (with graceful built-in fallbacks in app.js) -->
+  <script src="https://cdn.jsdelivr.net/npm/cytoscape@3.30.4/dist/cytoscape.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dagre@0.8.5/dist/dagre.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/cytoscape-dagre@2.5.0/cytoscape-dagre.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/layout-base@2.0.1/layout-base.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/cose-base@2.2.0/cose-base.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/cytoscape-fcose@2.2.0/cytoscape-fcose.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Command-Center Header -->
+    <header class="topbar">
+      <div class="brand-cluster">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2L3 6.5v5.5c0 5.25 3.84 10.16 9 11.5 5.16-1.34 9-6.25 9-11.5V6.5L12 2z" />
+            <circle cx="12" cy="11.5" r="2.5" />
+            <path d="M12 9V6M9.8 12.8L7 14.5M14.2 12.8L17 14.5" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1>CYBERFEED</h1>
+            <span class="live-badge"><span class="pulse-dot"></span>THREAT BRAIN MAP</span>
+          </div>
+          <p class="sync-meta" id="sync-meta">Loading intelligence feed...</p>
+        </div>
+      </div>
+
+      <!-- Search + Filters + View Switcher -->
+      <div class="controls-cluster">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search CVEs, vendors, TTPs, NIST/ISO/OWASP... (/)"
+            autocomplete="off"
+          />
+          <button type="button" id="clear-search" class="clear-btn hidden" title="Clear search">&times;</button>
+        </div>
+
+        <div class="filter-group" role="group" aria-label="Severity filter">
+          <span class="filter-label">Severity</span>
+          <div class="segmented-pills" id="severity-filters">
+            <button type="button" class="pill active" data-severity="All">All</button>
+            <button type="button" class="pill sev-critical" data-severity="Critical">Critical</button>
+            <button type="button" class="pill sev-high" data-severity="High">High</button>
+            <button type="button" class="pill sev-medium" data-severity="Medium">Medium</button>
+            <button type="button" class="pill sev-info" data-severity="Info">Info</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label for="date-filter" class="filter-label">Archive</label>
+          <select id="date-filter" class="select-control">
+            <option value="30d">Rolling 30 Days</option>
+            <option value="24h">Last 24 Hours</option>
+            <option value="7d">Last 7 Days</option>
+          </select>
+        </div>
+
+        <div class="view-toggle" role="group" aria-label="Graph layout mode">
+          <button type="button" id="btn-tree-view" class="toggle-btn active" data-view="tree">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="5" cy="12" r="2.5" />
+              <circle cx="19" cy="6" r="2.5" />
+              <circle cx="19" cy="12" r="2.5" />
+              <circle cx="19" cy="18" r="2.5" />
+              <path d="M7.5 12h4.5M12 6v12M12 6h4.5M12 18h4.5" />
+            </svg>
+            <span>Mind Map Tree</span>
+          </button>
+          <button type="button" id="btn-graph-view" class="toggle-btn" data-view="graph">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="6" cy="6" r="2.5" />
+              <circle cx="18" cy="7" r="2.5" />
+              <circle cx="7" cy="18" r="2.5" />
+              <circle cx="17" cy="17" r="2.5" />
+              <path d="M8.3 7l7.4.5M7 8.5l.2 7M16.8 9.3L8.8 16.2M9.5 17.7l5-.5" />
+            </svg>
+            <span>Knowledge Graph</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Telemetry & Domain Quick-Filter Bar -->
+    <div class="telemetry-bar">
+      <div class="kpi-strip" id="kpi-strip">
+        <div class="kpi-chip"><span class="kpi-dot critical"></span>Critical: <strong id="stat-critical">0</strong></div>
+        <div class="kpi-chip"><span class="kpi-dot high"></span>High: <strong id="stat-high">0</strong></div>
+        <div class="kpi-chip"><span class="kpi-dot kev"></span>CISA KEV: <strong id="stat-kev">0</strong></div>
+        <div class="kpi-chip"><span class="kpi-dot info"></span>Issues: <strong id="stat-issues">0</strong></div>
+        <div class="kpi-chip"><span class="kpi-dot entity"></span>Linked Entities: <strong id="stat-entities">0</strong></div>
+      </div>
+
+      <div class="domain-quickbar" id="domain-quickbar">
+        <button type="button" class="domain-chip active" data-domain="all">All 6 Domains</button>
+        <button type="button" class="domain-chip" data-domain="domain-vuln">1. Vulnerabilities</button>
+        <button type="button" class="domain-chip" data-domain="domain-ai">2. AI &amp; Agentic</button>
+        <button type="button" class="domain-chip" data-domain="domain-cloud">3. Cloud &amp; SaaS</button>
+        <button type="button" class="domain-chip" data-domain="domain-grc">4. GRC &amp; Compliance</button>
+        <button type="button" class="domain-chip" data-domain="domain-endpoint">5. Endpoint &amp; Net</button>
+        <button type="button" class="domain-chip" data-domain="domain-threat">6. Threat Actors &amp; TTPs</button>
+      </div>
+    </div>
+
+    <!-- Main Workspace: Graph Canvas + Right Intelligence Drawer -->
+    <main class="workspace">
+      <section class="graph-stage">
+        <div id="cy" class="cy-canvas" aria-label="Cybersecurity Brain Map Visualization"></div>
+
+        <!-- Empty State Overlay -->
+        <div id="empty-state" class="empty-state hidden">
+          <p>No threat nodes match your current search or filter criteria.</p>
+          <button type="button" id="reset-filters-btn" class="action-btn">Reset All Filters</button>
+        </div>
+
+        <!-- Floating Canvas Toolbar -->
+        <div class="canvas-toolbar">
+          <button type="button" id="btn-zoom-in" class="tool-btn" title="Zoom In">+</button>
+          <button type="button" id="btn-zoom-out" class="tool-btn" title="Zoom Out">&minus;</button>
+          <button type="button" id="btn-fit" class="tool-btn" title="Fit Graph to Screen">Fit</button>
+          <span class="tool-divider"></span>
+          <button type="button" id="btn-expand-all" class="tool-btn" title="Expand All Branches">Expand All</button>
+          <button type="button" id="btn-collapse-domains" class="tool-btn" title="Collapse to Core Domains">Core Only</button>
+        </div>
+
+        <!-- Floating Legend -->
+        <aside class="legend-card" id="legend-card">
+          <div class="legend-header">
+            <span>Node Taxonomy</span>
+            <button type="button" id="toggle-legend" class="legend-toggle" title="Toggle legend">&minus;</button>
+          </div>
+          <div class="legend-body" id="legend-body">
+            <div class="legend-item"><span class="swatch root"></span>Central Landscape</div>
+            <div class="legend-item"><span class="swatch domain"></span>Core Security Domain</div>
+            <div class="legend-item"><span class="swatch critical"></span>Critical Advisory / KEV</div>
+            <div class="legend-item"><span class="swatch high"></span>High Severity Issue</div>
+            <div class="legend-item"><span class="swatch medium"></span>Medium Severity Issue</div>
+            <div class="legend-item"><span class="swatch info"></span>Informational / Policy</div>
+            <div class="legend-item"><span class="swatch vendor"></span>Vendor / Tech Asset</div>
+            <div class="legend-item"><span class="swatch ttp"></span>MITRE ATT&amp;CK TTP</div>
+            <div class="legend-item"><span class="swatch control"></span>NIST / ISO / OWASP Control</div>
+            <p class="legend-hint">Click any node for details &bull; Double-click domain/issue to expand or collapse branch</p>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Right-Hand Intelligence Drawer -->
+      <aside id="detail-drawer" class="detail-drawer closed" aria-hidden="true">
+        <div class="drawer-header">
+          <div class="drawer-badges" id="drawer-badges"></div>
+          <button type="button" id="close-drawer" class="close-drawer-btn" aria-label="Close details">&times;</button>
+        </div>
+
+        <div class="drawer-content" id="drawer-content">
+          <h2 id="drawer-title" class="drawer-title">Select a Node</h2>
+          <div class="drawer-meta-row" id="drawer-meta-row"></div>
+
+          <div class="drawer-actions-bar" id="drawer-actions-bar"></div>
+
+          <section class="drawer-section" id="section-cvss">
+            <h3>CVSS Risk Telemetry</h3>
+            <div class="cvss-card" id="drawer-cvss"></div>
+          </section>
+
+          <section class="drawer-section">
+            <h3>Intelligence Summary</h3>
+            <p id="drawer-summary" class="drawer-summary"></p>
+          </section>
+
+          <section class="drawer-section" id="section-cves">
+            <h3>CVE Identifiers</h3>
+            <div class="chip-list" id="drawer-cves"></div>
+          </section>
+
+          <section class="drawer-section" id="section-tech">
+            <h3>Affected Technology &amp; Vendors</h3>
+            <div class="chip-list" id="drawer-tech"></div>
+          </section>
+
+          <section class="drawer-section" id="section-ttps">
+            <h3>MITRE ATT&amp;CK TTPs</h3>
+            <div class="chip-list" id="drawer-ttps"></div>
+          </section>
+
+          <section class="drawer-section" id="section-controls">
+            <h3>Mapped NIST / ISO / OWASP Controls</h3>
+            <div class="control-list" id="drawer-controls"></div>
+          </section>
+
+          <section class="drawer-section" id="section-remediation">
+            <h3>Recommended Remediation</h3>
+            <div class="remediation-box" id="drawer-remediation"></div>
+          </section>
+
+          <section class="drawer-section" id="section-related">
+            <h3>Connected Graph Nodes</h3>
+            <div class="related-list" id="drawer-related"></div>
+          </section>
+        </div>
+
+        <div class="drawer-footer">
+          <a id="drawer-source-link" href="#" target="_blank" rel="noopener noreferrer" class="source-link-btn">
+            Open Primary Source Advisory &#8599;
+          </a>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
