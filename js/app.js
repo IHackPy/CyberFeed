@@ -20,10 +20,24 @@
     Info: '#38bdf8'
   };
 
+  // Angles in radians for balanced 16:9 radial brain map
+  const DOMAIN_RADIAL_ANGLES = {
+    'domain-vuln': 0,                  // Right
+    'domain-cloud': Math.PI / 3,       // Bottom-Right
+    'domain-threat': (2 * Math.PI) / 3,// Bottom-Left
+    'domain-endpoint': Math.PI,        // Left
+    'domain-grc': (-2 * Math.PI) / 3,  // Top-Left
+    'domain-ai': -Math.PI / 3          // Top-Right
+  };
+
+  const LEFT_WING_DOMAINS = new Set(['domain-endpoint', 'domain-cloud', 'domain-grc']);
+  const RIGHT_WING_DOMAINS = new Set(['domain-vuln', 'domain-ai', 'domain-threat']);
+
   const state = {
     raw: null,
     cy: null,
-    viewMode: 'tree', // 'tree' | 'graph'
+    viewMode: 'radial',       // 'radial' | 'tree' | 'graph'
+    entityMode: 'focused',    // 'focused' | 'all'
     severityFilter: 'All',
     dateFilter: '30d',
     domainFilter: 'all',
@@ -35,17 +49,20 @@
 
   const dom = {
     cyContainer: document.getElementById('cy'),
+    orbitalBackdrop: document.getElementById('orbital-backdrop'),
     syncMeta: document.getElementById('sync-meta'),
     searchInput: document.getElementById('search-input'),
     clearSearch: document.getElementById('clear-search'),
     severityFilters: document.getElementById('severity-filters'),
     dateFilter: document.getElementById('date-filter'),
     domainQuickbar: document.getElementById('domain-quickbar'),
+    btnRadialView: document.getElementById('btn-radial-view'),
     btnTreeView: document.getElementById('btn-tree-view'),
     btnGraphView: document.getElementById('btn-graph-view'),
     btnZoomIn: document.getElementById('btn-zoom-in'),
     btnZoomOut: document.getElementById('btn-zoom-out'),
     btnFit: document.getElementById('btn-fit'),
+    btnToggleEntities: document.getElementById('btn-toggle-entities'),
     btnExpandAll: document.getElementById('btn-expand-all'),
     btnCollapseDomains: document.getElementById('btn-collapse-domains'),
     toggleLegend: document.getElementById('toggle-legend'),
@@ -85,9 +102,6 @@
 
   function registerCytoscapePlugins() {
     if (typeof cytoscape === 'undefined') return;
-    if (typeof cytoscapeDagre !== 'undefined') {
-      try { cytoscape.use(cytoscapeDagre); } catch (_) { /* already registered */ }
-    }
     if (typeof cytoscapeFcose !== 'undefined') {
       try { cytoscape.use(cytoscapeFcose); } catch (_) { /* already registered */ }
     }
@@ -179,7 +193,7 @@
     return (node.severity || 'Info').toLowerCase() === state.severityFilter.toLowerCase();
   }
 
-  function computeFilteredElements() {
+  function computeFilteredData() {
     const allNodes = state.raw?.nodes || [];
     const allEdges = state.raw?.edges || [];
     const nodeById = new Map(allNodes.map(n => [n.id, n]));
@@ -191,18 +205,22 @@
       state.domainFilter !== 'all' ||
       query.length > 0;
 
-    // Step 1: Filter issue nodes by domain, date, severity, and search
+    // Step 1: Filter issue nodes + direct entity search matches
     const matchingIssues = new Set();
     const matchingDirectEntities = new Set();
+    const domainIssueCounts = new Map();
 
     for (const node of allNodes) {
       if (node.node_type === 'issue') {
         if (state.domainFilter !== 'all' && node.domain !== state.domainFilter) continue;
         if (!matchesDateFilter(node)) continue;
         if (!matchesSeverity(node)) continue;
-        if (state.collapsedDomains.has(node.domain)) continue;
         if (!matchesSearch(node, query)) continue;
-        matchingIssues.add(node.id);
+
+        domainIssueCounts.set(node.domain, (domainIssueCounts.get(node.domain) || 0) + 1);
+        if (!state.collapsedDomains.has(node.domain)) {
+          matchingIssues.add(node.id);
+        }
       } else if (['vendor', 'ttp', 'control'].includes(node.node_type)) {
         if (query && matchesSearch(node, query) && matchesSeverity(node)) {
           matchingDirectEntities.add(node.id);
@@ -210,7 +228,6 @@
       }
     }
 
-    // If an entity matched search directly, pull in its connected issues (subject to date/domain/collapsed)
     if (matchingDirectEntities.size > 0) {
       for (const edge of allEdges) {
         if (matchingDirectEntities.has(edge.target)) {
@@ -224,13 +241,18 @@
             !state.collapsedDomains.has(src.domain)
           ) {
             matchingIssues.add(src.id);
+            domainIssueCounts.set(src.domain, (domainIssueCounts.get(src.domain) || 0) + 1);
           }
         }
       }
     }
 
-    // Step 2: Determine visible entities attached to visible, uncollapsed issues
-    const visibleEntityIds = new Set();
+    // Step 2: Determine visible entity satellites
+    // In 'all' mode (or Knowledge Graph mode), show all entities linked to visible issues.
+    // In 'focused' mode, show entities linked to the selected issue, or directly matched by search.
+    const showAllEntities = state.entityMode === 'all' || state.viewMode === 'graph';
+    const visibleEntityIds = new Set(matchingDirectEntities);
+
     for (const edge of allEdges) {
       const src = nodeById.get(edge.source);
       const tgt = nodeById.get(edge.target);
@@ -242,11 +264,13 @@
         !state.collapsedIssues.has(src.id) &&
         ['vendor', 'ttp', 'control'].includes(tgt.node_type)
       ) {
-        visibleEntityIds.add(tgt.id);
+        if (showAllEntities || state.selectedNodeId === src.id || state.selectedNodeId === tgt.id) {
+          visibleEntityIds.add(tgt.id);
+        }
       }
     }
 
-    // Step 3: Determine visible structural nodes (root + 6 domains)
+    // Step 3: Visible structural nodes
     const visibleIds = new Set(['root']);
     for (const node of allNodes) {
       if (node.node_type === 'domain') {
@@ -258,66 +282,241 @@
     for (const id of matchingIssues) visibleIds.add(id);
     for (const id of visibleEntityIds) visibleIds.add(id);
 
-    // Step 4: Build Cytoscape node & edge objects
-    const cyNodes = [];
+    const visibleNodes = [];
     for (const id of visibleIds) {
       const n = nodeById.get(id);
-      if (!n) continue;
-      cyNodes.push({
-        data: {
-          ...n,
-          color: getNodeColor(n),
-          borderColor: getNodeBorder(n),
-          displayLabel: buildShortLabel(n)
-        }
-      });
+      if (n) visibleNodes.push(n);
     }
 
-    const cyEdges = [];
+    const visibleEdges = [];
     for (const edge of allEdges) {
       if (!visibleIds.has(edge.source) || !visibleIds.has(edge.target)) continue;
-      // In Mind Map Tree View, suppress cross-issue 'related_to' edges to preserve a clean hierarchy
-      if (state.viewMode === 'tree' && edge.relation === 'related_to') continue;
-      cyEdges.push({
-        data: {
-          id: edge.id,
-          source: edge.source,
-          target: edge.target,
-          relation: edge.relation,
-          label: edge.label || edge.relation
-        }
-      });
+      if (state.viewMode !== 'graph' && edge.relation === 'related_to') continue;
+      visibleEdges.push(edge);
     }
 
     return {
-      elements: [...cyNodes, ...cyEdges],
+      visibleNodes,
+      visibleEdges,
+      domainIssueCounts,
       matchingIssues,
       visibleEntityIds,
       hasActiveFilter
     };
   }
 
-  function buildShortLabel(node) {
-    if (node.node_type === 'root' || node.node_type === 'domain') {
-      return node.label;
+  function sortIssuesForLayout(issues) {
+    const sevWeight = { Critical: 0, High: 1, Medium: 2, Info: 3 };
+    return [...issues].sort((a, b) => {
+      const sw = (sevWeight[a.severity] ?? 9) - (sevWeight[b.severity] ?? 9);
+      if (sw !== 0) return sw;
+      return (b.published_at || b.date || '').localeCompare(a.published_at || a.date || '');
+    });
+  }
+
+  function computeRadialLayout(visibleNodes, visibleEdges) {
+    const positions = new Map();
+    const labelMeta = new Map();
+
+    positions.set('root', { x: 0, y: 0 });
+    labelMeta.set('root', { halign: 'center', valign: 'center' });
+
+    const domainNodes = visibleNodes.filter(n => n.node_type === 'domain');
+    const issueNodes = visibleNodes.filter(n => n.node_type === 'issue');
+    const entityNodes = visibleNodes.filter(n => ['vendor', 'ttp', 'control'].includes(n.node_type));
+
+    const issuesByDomain = new Map();
+    for (const d of domainNodes) issuesByDomain.set(d.id, []);
+    for (const issue of issueNodes) {
+      if (!issuesByDomain.has(issue.domain)) issuesByDomain.set(issue.domain, []);
+      issuesByDomain.get(issue.domain).push(issue);
     }
-    const maxLen = 34;
+
+    const isSingleDomain = state.domainFilter !== 'all' && domainNodes.length === 1;
+
+    for (const d of domainNodes) {
+      const angle = isSingleDomain ? 0 : (DOMAIN_RADIAL_ANGLES[d.id] ?? 0);
+      const dx = isSingleDomain ? -220 : Math.cos(angle) * 320;
+      const dy = isSingleDomain ? 0 : Math.sin(angle) * 195;
+      positions.set(d.id, { x: dx, y: dy });
+      labelMeta.set(d.id, { halign: 'center', valign: 'center' });
+
+      const dIssues = sortIssuesForLayout(issuesByDomain.get(d.id) || []);
+      const perRing = isSingleDomain ? 8 : 5;
+      const sectorSpan = isSingleDomain ? Math.PI * 0.88 : 0.72; // leave clean margin between adjacent sectors
+
+      dIssues.forEach((issue, idx) => {
+        const ringIdx = Math.floor(idx / perRing);
+        const posInRing = idx % perRing;
+        const countInThisRing = Math.min(perRing, dIssues.length - ringIdx * perRing);
+
+        const frac = countInThisRing === 1 ? 0 : (posInRing / (countInThisRing - 1)) - 0.5;
+        const stagger = ringIdx % 2 === 1 ? (sectorSpan / (perRing * 2.2)) : 0;
+        const issueAngle = angle + frac * sectorSpan + stagger;
+
+        const rx = (isSingleDomain ? 360 : 620) + ringIdx * 235;
+        const ry = (isSingleDomain ? 260 : 385) + ringIdx * 155;
+        const ix = (isSingleDomain ? -120 : 0) + Math.cos(issueAngle) * rx;
+        const iy = Math.sin(issueAngle) * ry;
+
+        positions.set(issue.id, { x: ix, y: iy });
+        const cosA = Math.cos(issueAngle);
+        const sinA = Math.sin(issueAngle);
+        let halign = 'center';
+        let valign = 'bottom';
+        if (Math.abs(cosA) > 0.12) {
+          halign = cosA >= 0 ? 'right' : 'left';
+          valign = 'center';
+        } else {
+          halign = 'center';
+          valign = sinA >= 0 ? 'bottom' : 'top';
+        }
+        labelMeta.set(issue.id, { halign, valign, angle: issueAngle });
+      });
+    }
+
+    // Place entity satellites radiating outward from their first visible parent issue
+    const entitiesByParent = new Map();
+    const placedEntities = new Set();
+    for (const edge of visibleEdges) {
+      if (!positions.has(edge.source)) continue;
+      const targetNode = entityNodes.find(e => e.id === edge.target);
+      if (!targetNode || placedEntities.has(targetNode.id)) continue;
+      placedEntities.add(targetNode.id);
+      if (!entitiesByParent.has(edge.source)) entitiesByParent.set(edge.source, []);
+      entitiesByParent.get(edge.source).push(targetNode);
+    }
+
+    for (const [parentId, children] of entitiesByParent.entries()) {
+      const pPos = positions.get(parentId);
+      const baseAngle = labelMeta.get(parentId)?.angle ?? Math.atan2(pPos.y, pPos.x);
+      children.forEach((child, idx) => {
+        const frac = children.length === 1 ? 0 : (idx / (children.length - 1)) - 0.5;
+        const cAngle = baseAngle + frac * 0.65;
+        const cx = pPos.x + Math.cos(cAngle) * 145;
+        const cy = pPos.y + Math.sin(cAngle) * 115;
+        positions.set(child.id, { x: cx, y: cy });
+        labelMeta.set(child.id, {
+          halign: Math.cos(cAngle) >= 0 ? 'right' : 'left',
+          valign: 'center'
+        });
+      });
+    }
+
+    return { positions, labelMeta };
+  }
+
+  function computeBilateralTreeLayout(visibleNodes, visibleEdges) {
+    const positions = new Map();
+    const labelMeta = new Map();
+
+    positions.set('root', { x: 0, y: 0 });
+    labelMeta.set('root', { halign: 'center', valign: 'center' });
+
+    const domainNodes = visibleNodes.filter(n => n.node_type === 'domain');
+    const issueNodes = visibleNodes.filter(n => n.node_type === 'issue');
+    const entityNodes = visibleNodes.filter(n => ['vendor', 'ttp', 'control'].includes(n.node_type));
+
+    const issuesByDomain = new Map();
+    for (const d of domainNodes) issuesByDomain.set(d.id, []);
+    for (const issue of issueNodes) {
+      if (!issuesByDomain.has(issue.domain)) issuesByDomain.set(issue.domain, []);
+      issuesByDomain.get(issue.domain).push(issue);
+    }
+
+    const layoutWing = (wingDomains, dir) => {
+      // Compute vertical slot height for each domain based on its issue count
+      const domainHeights = wingDomains.map(d => {
+        const count = (issuesByDomain.get(d.id) || []).length;
+        const rows = Math.max(1, Math.ceil(count / 2));
+        return Math.max(150, rows * 78);
+      });
+      const totalHeight = domainHeights.reduce((a, b) => a + b, 0) + Math.max(0, wingDomains.length - 1) * 68;
+      let cursorY = -totalHeight / 2;
+
+      wingDomains.forEach((d, dIdx) => {
+        const blockH = domainHeights[dIdx];
+        const centerY = cursorY + blockH / 2;
+        cursorY += blockH + 68;
+
+        positions.set(d.id, { x: dir * 320, y: centerY });
+        labelMeta.set(d.id, { halign: 'center', valign: 'center' });
+
+        const dIssues = sortIssuesForLayout(issuesByDomain.get(d.id) || []);
+        const cols = dIssues.length > 6 ? 2 : 1;
+        const rows = Math.ceil(dIssues.length / cols);
+        const rowGap = 62;
+        const startY = centerY - ((rows - 1) * rowGap) / 2;
+
+        dIssues.forEach((issue, i) => {
+          const col = cols === 1 ? 0 : Math.floor(i / rows);
+          const row = cols === 1 ? i : (i % rows);
+          const ix = dir * (660 + col * 290);
+          const iy = startY + row * rowGap;
+          positions.set(issue.id, { x: ix, y: iy });
+          labelMeta.set(issue.id, {
+            halign: dir > 0 ? 'right' : 'left',
+            valign: 'center'
+          });
+        });
+      });
+    };
+
+    const leftDomains = domainNodes.filter(d => LEFT_WING_DOMAINS.has(d.id));
+    const rightDomains = domainNodes.filter(d => RIGHT_WING_DOMAINS.has(d.id));
+    const otherDomains = domainNodes.filter(d => !LEFT_WING_DOMAINS.has(d.id) && !RIGHT_WING_DOMAINS.has(d.id));
+
+    layoutWing(leftDomains, -1);
+    layoutWing([...rightDomains, ...otherDomains], 1);
+
+    // Place attached entities further outward on their wing
+    const placedEntities = new Set();
+    const entitiesByParent = new Map();
+    for (const edge of visibleEdges) {
+      if (!positions.has(edge.source)) continue;
+      const targetNode = entityNodes.find(e => e.id === edge.target);
+      if (!targetNode || placedEntities.has(targetNode.id)) continue;
+      placedEntities.add(targetNode.id);
+      if (!entitiesByParent.has(edge.source)) entitiesByParent.set(edge.source, []);
+      entitiesByParent.get(edge.source).push(targetNode);
+    }
+
+    for (const [parentId, children] of entitiesByParent.entries()) {
+      const pPos = positions.get(parentId);
+      const dir = pPos.x >= 0 ? 1 : -1;
+      children.forEach((child, idx) => {
+        const offsetY = (idx - (children.length - 1) / 2) * 38;
+        positions.set(child.id, { x: pPos.x + dir * 230, y: pPos.y + offsetY });
+        labelMeta.set(child.id, { halign: dir > 0 ? 'right' : 'left', valign: 'center' });
+      });
+    }
+
+    return { positions, labelMeta };
+  }
+
+  function buildShortLabel(node, domainIssueCounts) {
+    if (node.node_type === 'root') return 'Cybersecurity\nLandscape';
+    if (node.node_type === 'domain') {
+      const count = domainIssueCounts.get(node.id) || 0;
+      return `${node.label} (${count})`;
+    }
+    const maxLen = 30;
     if (node.label.length <= maxLen) return node.label;
     return node.label.slice(0, maxLen - 1) + '…';
   }
 
   function getNodeColor(node) {
-    if (node.node_type === 'root') return '#0f2942';
-    if (node.node_type === 'domain') return '#16223b';
+    if (node.node_type === 'root') return '#0c233c';
+    if (node.node_type === 'domain') return '#131f38';
     if (node.node_type === 'vendor') return '#2e1647';
     if (node.node_type === 'ttp') return '#42142f';
     if (node.node_type === 'control') return '#102f32';
 
     switch (node.severity) {
-      case 'Critical': return '#3d1020';
-      case 'High': return '#3d1e0e';
-      case 'Medium': return '#352b09';
-      default: return '#0d263a';
+      case 'Critical': return '#4c1125';
+      case 'High': return '#47210d';
+      case 'Medium': return '#3a2f09';
+      default: return '#0d2942';
     }
   }
 
@@ -331,6 +530,7 @@
   }
 
   function getCytoscapeStyles() {
+    const isGraph = state.viewMode === 'graph';
     return [
       {
         selector: 'node',
@@ -340,47 +540,60 @@
           'font-family': 'Inter, sans-serif',
           'font-size': '11px',
           'font-weight': '500',
-          'text-valign': 'bottom',
-          'text-halign': 'center',
-          'text-margin-y': 6,
+          'text-valign': isGraph ? 'bottom' : 'data(labelValign)',
+          'text-halign': isGraph ? 'center' : 'data(labelHalign)',
+          'text-margin-x': 'data(marginX)',
+          'text-margin-y': 'data(marginY)',
           'text-wrap': 'wrap',
-          'text-max-width': '135px',
+          'text-max-width': '165px',
           'text-background-color': '#070b14',
-          'text-background-opacity': 0.78,
-          'text-background-padding': '2px',
+          'text-background-opacity': 0.85,
+          'text-background-padding': '3px',
           'text-background-shape': 'roundrectangle',
           'background-color': 'data(color)',
           'border-width': 2,
           'border-color': 'data(borderColor)',
-          'width': 26,
-          'height': 26,
-          'transition-property': 'opacity, border-width, width, height',
+          'width': 20,
+          'height': 20,
+          'transition-property': 'opacity, border-width',
           'transition-duration': '0.18s'
         }
       },
       {
         selector: 'node[node_type="root"]',
         style: {
-          'width': 54,
-          'height': 54,
+          'width': 160,
+          'height': 62,
           'font-size': '13px',
           'font-weight': '700',
-          'border-width': 3.5,
-          'shape': 'hexagon',
-          'text-valign': 'bottom',
-          'text-margin-y': 8,
-          'color': '#f8fafc'
+          'border-width': 3,
+          'shape': 'round-rectangle',
+          'text-valign': 'center',
+          'text-halign': 'center',
+          'text-margin-x': 0,
+          'text-margin-y': 0,
+          'text-background-opacity': 0,
+          'color': '#f8fafc',
+          'shadow-blur': 22,
+          'shadow-color': '#38bdf8',
+          'shadow-opacity': 0.35
         }
       },
       {
         selector: 'node[node_type="domain"]',
         style: {
-          'width': 38,
-          'height': 38,
-          'font-size': '12px',
+          'width': 210,
+          'height': 40,
+          'font-size': '11.5px',
           'font-weight': '700',
-          'border-width': 2.5,
+          'border-width': 2.2,
           'shape': 'round-rectangle',
+          'text-valign': 'center',
+          'text-halign': 'center',
+          'text-margin-x': 0,
+          'text-margin-y': 0,
+          'text-max-width': '195px',
+          'text-background-opacity': 0,
           'color': '#f1f5f9'
         }
       },
@@ -388,49 +601,62 @@
         selector: 'node[node_type="issue"]',
         style: {
           'shape': 'ellipse',
-          'width': 24,
-          'height': 24
+          'width': 18,
+          'height': 18
         }
       },
       {
         selector: 'node[node_type="issue"][severity="Critical"]',
         style: {
-          'width': 30,
-          'height': 30,
-          'border-width': 3
+          'width': 24,
+          'height': 24,
+          'border-width': 2.8
+        }
+      },
+      {
+        selector: 'node[node_type="issue"][?cisa_kev]',
+        style: {
+          'border-color': '#fb7185',
+          'border-width': 3.5
         }
       },
       {
         selector: 'node[node_type="vendor"]',
         style: {
           'shape': 'round-octagon',
-          'width': 22,
-          'height': 22
+          'width': 18,
+          'height': 18,
+          'font-size': '10px',
+          'color': '#d8b4fe'
         }
       },
       {
         selector: 'node[node_type="ttp"]',
         style: {
           'shape': 'diamond',
-          'width': 24,
-          'height': 24
+          'width': 18,
+          'height': 18,
+          'font-size': '10px',
+          'color': '#f9a8d4'
         }
       },
       {
         selector: 'node[node_type="control"]',
         style: {
           'shape': 'round-rectangle',
-          'width': 22,
-          'height': 22
+          'width': 18,
+          'height': 18,
+          'font-size': '10px',
+          'color': '#99f6e4'
         }
       },
       {
         selector: 'edge',
         style: {
-          'width': 1.5,
-          'line-color': 'rgba(148, 163, 184, 0.28)',
-          'target-arrow-color': 'rgba(148, 163, 184, 0.42)',
-          'target-arrow-shape': 'triangle',
+          'width': 1.4,
+          'line-color': 'rgba(148, 163, 184, 0.25)',
+          'target-arrow-color': 'rgba(148, 163, 184, 0.38)',
+          'target-arrow-shape': isGraph ? 'triangle' : 'none',
           'arrow-scale': 0.75,
           'curve-style': 'bezier'
         }
@@ -438,9 +664,15 @@
       {
         selector: 'edge[relation="has_domain"]',
         style: {
-          'width': 2.4,
-          'line-color': 'rgba(56, 189, 248, 0.48)',
-          'target-arrow-color': 'rgba(56, 189, 248, 0.65)'
+          'width': 2.2,
+          'line-color': 'rgba(56, 189, 248, 0.42)'
+        }
+      },
+      {
+        selector: 'edge[relation="reports_issue"]',
+        style: {
+          'width': 1.5,
+          'line-color': 'rgba(148, 163, 184, 0.28)'
         }
       },
       {
@@ -448,7 +680,7 @@
         style: {
           'line-style': 'dashed',
           'line-color': 'rgba(244, 63, 94, 0.52)',
-          'target-arrow-color': 'rgba(244, 63, 94, 0.7)',
+          'target-arrow-color': 'rgba(244, 63, 94, 0.72)',
           'label': 'data(label)',
           'font-size': '9px',
           'color': '#fda4af',
@@ -482,7 +714,7 @@
       {
         selector: '.dimmed',
         style: {
-          'opacity': 0.16
+          'opacity': 0.14
         }
       },
       {
@@ -507,36 +739,66 @@
         selector: 'node:selected',
         style: {
           'border-color': '#ffffff',
-          'border-width': 4
+          'border-width': 3.5
         }
       }
     ];
   }
 
-  function getLayoutConfig() {
-    if (state.viewMode === 'tree') {
-      if (hasLayout('dagre')) {
-        return {
-          name: 'dagre',
-          rankDir: 'LR',
-          nodeSep: 38,
-          rankSep: 95,
-          edgeSep: 16,
-          animate: true,
-          animationDuration: 380,
-          fit: true,
-          padding: 40
-        };
+  function buildCytoscapeElements(visibleNodes, visibleEdges, domainIssueCounts) {
+    let layoutData = { positions: new Map(), labelMeta: new Map() };
+    if (state.viewMode === 'radial') {
+      layoutData = computeRadialLayout(visibleNodes, visibleEdges);
+    } else if (state.viewMode === 'tree') {
+      layoutData = computeBilateralTreeLayout(visibleNodes, visibleEdges);
+    }
+
+    const cyNodes = visibleNodes.map(n => {
+      const meta = layoutData.labelMeta.get(n.id) || { halign: 'center', valign: 'bottom' };
+      const marginX = meta.halign === 'right' ? 8 : meta.halign === 'left' ? -8 : 0;
+      const marginY = meta.valign === 'bottom' ? 6 : meta.valign === 'top' ? -6 : 0;
+      const item = {
+        data: {
+          ...n,
+          color: getNodeColor(n),
+          borderColor: getNodeBorder(n),
+          displayLabel: buildShortLabel(n, domainIssueCounts),
+          labelHalign: meta.halign,
+          labelValign: meta.valign,
+          marginX,
+          marginY
+        }
+      };
+      if (layoutData.positions.has(n.id)) {
+        item.position = layoutData.positions.get(n.id);
       }
+      return item;
+    });
+
+    const cyEdges = visibleEdges.map(e => ({
+      data: {
+        id: e.id,
+        source: e.source,
+        target: e.target,
+        relation: e.relation,
+        label: e.label || e.relation
+      }
+    }));
+
+    return {
+      elements: [...cyNodes, ...cyEdges],
+      positions: layoutData.positions
+    };
+  }
+
+  function getLayoutConfig(positions) {
+    if (state.viewMode === 'radial' || state.viewMode === 'tree') {
       return {
-        name: 'breadthfirst',
-        directed: true,
-        roots: '#root',
-        spacingFactor: 1.35,
-        animate: true,
-        animationDuration: 380,
+        name: 'preset',
+        positions: (node) => positions.get(node.id()),
         fit: true,
-        padding: 40
+        padding: 46,
+        animate: false
       };
     }
 
@@ -546,10 +808,10 @@
         quality: 'default',
         randomize: true,
         animate: true,
-        animationDuration: 450,
+        animationDuration: 420,
         idealEdgeLength: 115,
         nodeRepulsion: 7500,
-        gravity: 0.28,
+        gravity: 0.3,
         fit: true,
         padding: 45
       };
@@ -557,8 +819,8 @@
     return {
       name: 'cose',
       animate: true,
-      animationDuration: 450,
-      nodeRepulsion: 8000,
+      animationDuration: 420,
+      nodeRepulsion: 8500,
       idealEdgeLength: 110,
       fit: true,
       padding: 45
@@ -586,29 +848,60 @@
     dom.statEntities.textContent = String(visibleEntityIds.size);
   }
 
-  function renderGraph() {
-    if (!state.raw || typeof cytoscape === 'undefined') return;
+  function updateEntityButtonLabel() {
+    const showAll = state.entityMode === 'all' || state.viewMode === 'graph';
+    dom.btnToggleEntities.textContent = showAll ? 'Entities: All' : 'Entities: Focused';
+    dom.btnToggleEntities.classList.toggle('active', showAll);
+  }
 
-    const { elements, matchingIssues, visibleEntityIds, hasActiveFilter } = computeFilteredElements();
+  function renderGraph(options = {}) {
+    if (!state.raw || typeof cytoscape === 'undefined') return;
+    const preserveViewport = Boolean(options.preserveViewport && state.cy);
+    const prevZoom = preserveViewport ? state.cy.zoom() : null;
+    const prevPan = preserveViewport ? state.cy.pan() : null;
+
+    const {
+      visibleNodes,
+      visibleEdges,
+      domainIssueCounts,
+      matchingIssues,
+      visibleEntityIds,
+      hasActiveFilter
+    } = computeFilteredData();
+
     updateKPIStats(matchingIssues, visibleEntityIds);
+    updateEntityButtonLabel();
+
+    dom.orbitalBackdrop.classList.toggle('hidden-rings', state.viewMode !== 'radial');
 
     const showEmpty = hasActiveFilter && matchingIssues.size === 0 && visibleEntityIds.size === 0;
     dom.emptyState.classList.toggle('hidden', !showEmpty);
 
+    const { elements, positions } = buildCytoscapeElements(visibleNodes, visibleEdges, domainIssueCounts);
+
     if (state.cy) {
       state.cy.destroy();
+    }
+
+    const layoutCfg = getLayoutConfig(positions);
+    if (preserveViewport && layoutCfg.name === 'preset') {
+      layoutCfg.fit = false;
     }
 
     state.cy = cytoscape({
       container: dom.cyContainer,
       elements,
       style: getCytoscapeStyles(),
-      minZoom: 0.2,
+      layout: layoutCfg,
+      minZoom: 0.18,
       maxZoom: 2.8,
       wheelSensitivity: 0.25
     });
 
-    state.cy.layout(getLayoutConfig()).run();
+    if (preserveViewport && prevZoom !== null && prevPan !== null) {
+      state.cy.zoom(prevZoom);
+      state.cy.pan(prevPan);
+    }
 
     state.cy.on('tap', 'node', (evt) => {
       const node = evt.target;
@@ -651,7 +944,7 @@
     } else {
       state.collapsedIssues.add(issueId);
     }
-    renderGraph();
+    renderGraph({ preserveViewport: true });
   }
 
   function highlightNeighborhood(nodeId) {
@@ -666,16 +959,30 @@
   }
 
   function clearHighlight() {
+    const hadSelection = Boolean(state.selectedNodeId);
+    state.selectedNodeId = null;
+    if (state.entityMode === 'focused' && state.viewMode !== 'graph' && hadSelection) {
+      renderGraph({ preserveViewport: true });
+      return;
+    }
     if (!state.cy) return;
     state.cy.elements().removeClass('highlighted dimmed');
-    state.selectedNodeId = null;
   }
 
   function selectNode(nodeId) {
     const nodeData = (state.raw?.nodes || []).find(n => n.id === nodeId);
     if (!nodeData) return;
+
+    const changed = state.selectedNodeId !== nodeId;
     state.selectedNodeId = nodeId;
-    highlightNeighborhood(nodeId);
+
+    // In focused entity mode, re-render smoothly so the selected issue's linked entities bloom around it
+    if (changed && state.entityMode === 'focused' && state.viewMode !== 'graph' && nodeData.node_type === 'issue') {
+      renderGraph({ preserveViewport: true });
+    } else {
+      highlightNeighborhood(nodeId);
+    }
+
     openDrawer(nodeData);
   }
 
@@ -718,7 +1025,6 @@
       dom.drawerMetaRow.appendChild(createEl('span', null, `Source: ${node.source_name}`));
     }
 
-    // Branch expand/collapse action for domain or issue nodes
     dom.drawerActionsBar.innerHTML = '';
     if (node.node_type === 'domain') {
       const isCollapsed = state.collapsedDomains.has(node.id);
@@ -729,15 +1035,18 @@
         openDrawer(node);
       });
       dom.drawerActionsBar.appendChild(btn);
-    } else if (node.node_type === 'issue') {
-      const isCollapsed = state.collapsedIssues.has(node.id);
-      const btn = createEl('button', 'drawer-action-btn', isCollapsed ? 'Show Linked Entities' : 'Hide Linked Entities');
-      btn.type = 'button';
-      btn.addEventListener('click', () => {
-        toggleIssueCollapse(node.id);
+
+      const isolateBtn = createEl('button', 'drawer-action-btn', state.domainFilter === node.id ? 'Show All 6 Domains' : 'Focus Only This Domain');
+      isolateBtn.type = 'button';
+      isolateBtn.addEventListener('click', () => {
+        state.domainFilter = state.domainFilter === node.id ? 'all' : node.id;
+        dom.domainQuickbar.querySelectorAll('.domain-chip').forEach(c => {
+          c.classList.toggle('active', c.dataset.domain === state.domainFilter);
+        });
+        renderGraph();
         openDrawer(node);
       });
-      dom.drawerActionsBar.appendChild(btn);
+      dom.drawerActionsBar.appendChild(isolateBtn);
     }
 
     // CVSS Score Card
@@ -770,10 +1079,8 @@
       dom.drawerCvss.appendChild(createEl('div', 'cvss-vector', 'N/A — Advisory / Policy / Entity Node (No numeric CVSS score assigned)'));
     }
 
-    // Summary
     dom.drawerSummary.textContent = node.summary || 'No summary provided.';
 
-    // CVEs
     const cves = node.cve_ids || [];
     dom.drawerCves.innerHTML = '';
     dom.sectionCves.classList.toggle('hidden', cves.length === 0);
@@ -785,7 +1092,6 @@
       dom.drawerCves.appendChild(a);
     }
 
-    // Affected Tech / Vendors
     const tech = node.affected_tech || [];
     dom.drawerTech.innerHTML = '';
     dom.sectionTech.classList.toggle('hidden', tech.length === 0);
@@ -793,7 +1099,6 @@
       dom.drawerTech.appendChild(createEl('span', 'chip', t));
     }
 
-    // MITRE ATT&CK TTPs
     const ttps = node.mitre_ttps || [];
     dom.drawerTtps.innerHTML = '';
     dom.sectionTtps.classList.toggle('hidden', ttps.length === 0);
@@ -801,7 +1106,6 @@
       dom.drawerTtps.appendChild(createEl('span', 'chip mono ttp-chip', ttp));
     }
 
-    // Controls
     const controls = node.controls || [];
     dom.drawerControls.innerHTML = '';
     dom.sectionControls.classList.toggle('hidden', controls.length === 0);
@@ -818,11 +1122,9 @@
       dom.drawerControls.appendChild(item);
     }
 
-    // Remediation
     dom.sectionRemediation.classList.toggle('hidden', !node.remediation);
     dom.drawerRemediation.textContent = node.remediation || '';
 
-    // Related Nodes
     const nodeById = new Map((state.raw?.nodes || []).map(n => [n.id, n]));
     const relatedIds = new Set();
     for (const e of state.raw?.edges || []) {
@@ -840,6 +1142,7 @@
       btn.addEventListener('click', () => {
         if (state.cy && state.cy.getElementById(relId).length === 0) {
           state.collapsedDomains.delete(relNode.domain);
+          state.entityMode = 'all';
           renderGraph();
         }
         selectNode(relId);
@@ -853,7 +1156,6 @@
       dom.drawerRelated.appendChild(btn);
     }
 
-    // Source Link
     if (node.source_url) {
       dom.drawerSourceLink.href = node.source_url;
       dom.drawerSourceLink.classList.remove('hidden');
@@ -863,15 +1165,28 @@
 
     dom.drawer.classList.remove('closed');
     dom.drawer.setAttribute('aria-hidden', 'false');
+
+    setTimeout(() => {
+      if (!state.cy) return;
+      state.cy.resize();
+      const cyNode = state.cy.getElementById(node.id);
+      if (cyNode && cyNode.length > 0) {
+        state.cy.animate({ center: { eles: cyNode.closedNeighborhood() }, duration: 220 });
+      }
+    }, 220);
   }
 
   function closeDrawer() {
     dom.drawer.classList.add('closed');
     dom.drawer.setAttribute('aria-hidden', 'true');
+    setTimeout(() => {
+      if (state.cy) state.cy.resize();
+    }, 220);
   }
 
   function setViewMode(mode) {
     state.viewMode = mode;
+    dom.btnRadialView.classList.toggle('active', mode === 'radial');
     dom.btnTreeView.classList.toggle('active', mode === 'tree');
     dom.btnGraphView.classList.toggle('active', mode === 'graph');
     renderGraph();
@@ -884,6 +1199,8 @@
     state.searchQuery = '';
     state.collapsedDomains.clear();
     state.collapsedIssues.clear();
+    state.entityMode = 'focused';
+    state.selectedNodeId = null;
 
     dom.searchInput.value = '';
     dom.clearSearch.classList.add('hidden');
@@ -895,10 +1212,12 @@
     dom.domainQuickbar.querySelectorAll('.domain-chip').forEach(c => {
       c.classList.toggle('active', c.dataset.domain === 'all');
     });
+    closeDrawer();
     renderGraph();
   }
 
   function bindEvents() {
+    dom.btnRadialView.addEventListener('click', () => setViewMode('radial'));
     dom.btnTreeView.addEventListener('click', () => setViewMode('tree'));
     dom.btnGraphView.addEventListener('click', () => setViewMode('graph'));
 
@@ -940,22 +1259,34 @@
 
     dom.btnZoomIn.addEventListener('click', () => {
       if (!state.cy) return;
-      state.cy.zoom({ level: state.cy.zoom() * 1.22, renderedPosition: { x: dom.cyContainer.clientWidth / 2, y: dom.cyContainer.clientHeight / 2 } });
+      state.cy.zoom({
+        level: state.cy.zoom() * 1.22,
+        renderedPosition: { x: dom.cyContainer.clientWidth / 2, y: dom.cyContainer.clientHeight / 2 }
+      });
     });
 
     dom.btnZoomOut.addEventListener('click', () => {
       if (!state.cy) return;
-      state.cy.zoom({ level: state.cy.zoom() * 0.82, renderedPosition: { x: dom.cyContainer.clientWidth / 2, y: dom.cyContainer.clientHeight / 2 } });
+      state.cy.zoom({
+        level: state.cy.zoom() * 0.82,
+        renderedPosition: { x: dom.cyContainer.clientWidth / 2, y: dom.cyContainer.clientHeight / 2 }
+      });
     });
 
     dom.btnFit.addEventListener('click', () => {
       if (!state.cy) return;
-      state.cy.fit(undefined, 40);
+      state.cy.fit(undefined, 38);
+    });
+
+    dom.btnToggleEntities.addEventListener('click', () => {
+      state.entityMode = state.entityMode === 'all' ? 'focused' : 'all';
+      renderGraph();
     });
 
     dom.btnExpandAll.addEventListener('click', () => {
       state.collapsedDomains.clear();
       state.collapsedIssues.clear();
+      state.entityMode = 'all';
       renderGraph();
     });
 
@@ -963,6 +1294,7 @@
       for (const n of state.raw?.nodes || []) {
         if (n.node_type === 'domain') state.collapsedDomains.add(n.id);
       }
+      state.entityMode = 'focused';
       renderGraph();
     });
 

@@ -144,8 +144,9 @@ html, body {
 .controls-cluster {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
+  max-width: 100%;
 }
 
 /* Search Box */
@@ -153,7 +154,8 @@ html, body {
   position: relative;
   display: flex;
   align-items: center;
-  width: 290px;
+  width: 245px;
+  min-width: 180px;
 }
 
 .search-icon {
@@ -330,30 +332,30 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 8px 20px;
+  gap: 8px 12px;
+  padding: 7px 20px;
   background: rgba(9, 14, 26, 0.92);
   border-bottom: 1px solid var(--border-subtle);
-  overflow-x: auto;
+  flex-wrap: wrap;
   z-index: 15;
 }
 
 .kpi-strip {
   display: flex;
   align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
 .kpi-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 11.5px;
+  gap: 5px;
+  font-size: 11px;
   color: var(--text-secondary);
   background: var(--bg-panel);
   border: 1px solid var(--border-subtle);
-  padding: 3px 9px;
+  padding: 3px 8px;
   border-radius: 999px;
   font-family: var(--font-mono);
 }
@@ -377,17 +379,17 @@ html, body {
 .domain-quickbar {
   display: flex;
   align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
+  gap: 5px;
+  flex-wrap: wrap;
 }
 
 .domain-chip {
   background: var(--bg-panel);
   border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 500;
-  padding: 4px 10px;
+  padding: 3px 9px;
   border-radius: 999px;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -427,8 +429,32 @@ html, body {
 }
 
 .cy-canvas {
+  position: relative;
+  z-index: 2;
   width: 100%;
   height: 100%;
+}
+
+.orbital-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.72;
+  transition: opacity 0.25s ease;
+}
+
+.orbital-backdrop.hidden-rings {
+  opacity: 0;
+}
+
+.orbit-ring {
+  fill: none;
+  stroke: rgba(56, 189, 248, 0.12);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 7;
 }
 
 /* Empty State */
@@ -500,6 +526,12 @@ html, body {
   border-color: var(--border-strong);
 }
 
+.tool-btn.active {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: var(--accent-cyan);
+  color: #e0f2fe;
+}
+
 .tool-divider {
   width: 1px;
   height: 18px;
@@ -512,8 +544,9 @@ html, body {
   position: absolute;
   left: 16px;
   top: 16px;
-  width: 230px;
-  background: rgba(13, 20, 36, 0.88);
+  min-width: 170px;
+  max-width: 230px;
+  background: rgba(13, 20, 36, 0.9);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   backdrop-filter: blur(10px);

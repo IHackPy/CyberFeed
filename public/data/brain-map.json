@@ -1,14 +1,34 @@
 {
   "meta": {
     "title": "CyberFeed — Daily Threat Intelligence Brain Map",
-    "generated_at": "2026-12-08T02:00:00Z",
+    "generated_at": "2026-12-07T21:39:33Z",
     "archive_window_days": 30,
     "sources": [
-      { "name": "CISA KEV", "status": "ok", "items_fetched": 4 },
-      { "name": "NVD API", "status": "ok", "items_fetched": 6 },
-      { "name": "NIST Cybersecurity RSS", "status": "ok", "items_fetched": 3 },
-      { "name": "The Hacker News", "status": "ok", "items_fetched": 5 },
-      { "name": "BleepingComputer", "status": "ok", "items_fetched": 4 }
+      {
+        "name": "CISA KEV",
+        "status": "ok",
+        "items_fetched": 1
+      },
+      {
+        "name": "NVD API",
+        "status": "ok",
+        "items_fetched": 12
+      },
+      {
+        "name": "NIST Cybersecurity RSS",
+        "status": "ok",
+        "items_fetched": 0
+      },
+      {
+        "name": "The Hacker News",
+        "status": "ok",
+        "items_fetched": 8
+      },
+      {
+        "name": "BleepingComputer",
+        "status": "ok",
+        "items_fetched": 8
+      }
     ],
     "available_dates": [
       "2026-12-08",
@@ -27,17 +47,29 @@
       "domain": "root",
       "domain_label": "Cybersecurity Landscape",
       "severity": "Info",
-      "date": "2026-12-08",
-      "published_at": "2026-12-08T02:00:00Z",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T21:39:33Z",
       "summary": "Central command-center taxonomy aggregating daily threat intelligence, actively exploited vulnerabilities, AI/agentic security risks, cloud posture advisories, regulatory updates, endpoint telemetry, and MITRE ATT&CK adversary TTPs across a rolling 30-day archive.",
       "cvss_score": null,
       "cvss_vector": null,
       "cve_ids": [],
       "cisa_kev": false,
-      "affected_tech": ["Enterprise Hybrid Infrastructure", "AI & Agentic Pipelines", "Cloud & SaaS"],
+      "affected_tech": [
+        "Enterprise Hybrid Infrastructure",
+        "AI & Agentic Pipelines",
+        "Cloud & SaaS"
+      ],
       "controls": [
-        { "framework": "NIST CSF 2.0", "id": "GV.OC-01", "title": "Organizational Context & Risk Strategy" },
-        { "framework": "ISO 27001:2022", "id": "A.5.7", "title": "Threat intelligence" }
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "GV.OC-01",
+          "title": "Organizational Context & Risk Strategy"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.5.7",
+          "title": "Threat intelligence"
+        }
       ],
       "mitre_ttps": [],
       "remediation": "Monitor daily prioritized Critical/High advisories, enforce CISA KEV remediation SLAs, and validate mapped NIST/ISO/OWASP controls.",
@@ -51,19 +83,33 @@
       "domain": "domain-vuln",
       "domain_label": "Vulnerabilities & Exploits",
       "severity": "Critical",
-      "date": "2026-12-08",
-      "published_at": "2026-12-08T02:00:00Z",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T21:39:33Z",
       "summary": "Zero-days, CISA Known Exploited Vulnerabilities (KEV), high-CVSS NVD disclosures, and active weaponized exploits targeting edge appliances, hypervisors, and enterprise software.",
       "cvss_score": null,
       "cvss_vector": null,
       "cve_ids": [],
       "cisa_kev": false,
-      "affected_tech": ["Edge Firewalls", "VPN Gateways", "Enterprise Web Apps"],
-      "controls": [
-        { "framework": "NIST CSF 2.0", "id": "ID.RA-01", "title": "Vulnerability identification and documentation" },
-        { "framework": "ISO 27001:2022", "id": "A.8.8", "title": "Management of technical vulnerabilities" }
+      "affected_tech": [
+        "Edge Firewalls",
+        "VPN Gateways",
+        "Enterprise Web Apps"
       ],
-      "mitre_ttps": ["T1190 - Exploit Public-Facing Application"],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "ID.RA-01",
+          "title": "Vulnerability identification and documentation"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of technical vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
       "remediation": "Prioritize KEV-listed CVEs within 24-72 hours, apply vendor emergency patches, and isolate exposed management interfaces.",
       "source_name": "CISA KEV & NVD",
       "source_url": "https://nvd.nist.gov/"
@@ -75,19 +121,33 @@
       "domain": "domain-ai",
       "domain_label": "AI & Agentic Security",
       "severity": "Critical",
-      "date": "2026-12-08",
-      "published_at": "2026-12-08T02:00:00Z",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T21:39:33Z",
       "summary": "Threats targeting LLM applications, autonomous coding/enterprise agents, Model Context Protocol (MCP) tool servers, indirect prompt injection, RAG poisoning, and AI supply chain compromises.",
       "cvss_score": null,
       "cvss_vector": null,
       "cve_ids": [],
       "cisa_kev": false,
-      "affected_tech": ["MCP Servers", "Agentic Frameworks", "LLM Inference Gateways"],
-      "controls": [
-        { "framework": "OWASP LLM Top 10", "id": "LLM01:2025", "title": "Prompt Injection" },
-        { "framework": "NIST AI RMF", "id": "MEASURE 2.7", "title": "AI System Security & Resilience" }
+      "affected_tech": [
+        "MCP Servers",
+        "Agentic Frameworks",
+        "LLM Inference Gateways"
       ],
-      "mitre_ttps": ["AML.T0051 - LLM Prompt Injection"],
+      "controls": [
+        {
+          "framework": "OWASP LLM Top 10",
+          "id": "LLM01:2025",
+          "title": "Prompt Injection"
+        },
+        {
+          "framework": "NIST AI RMF",
+          "id": "MEASURE 2.7",
+          "title": "AI System Security & Resilience"
+        }
+      ],
+      "mitre_ttps": [
+        "AML.T0051 - LLM Prompt Injection"
+      ],
       "remediation": "Enforce least-privilege tool sandboxing, human-in-the-loop approval for privileged agent actions, and signed MCP server manifests.",
       "source_name": "OWASP GenAI & Threat Intel",
       "source_url": "https://genai.owasp.org/"
@@ -99,19 +159,35 @@
       "domain": "domain-cloud",
       "domain_label": "Cloud & SaaS Security",
       "severity": "High",
-      "date": "2026-12-08",
-      "published_at": "2026-12-08T02:00:00Z",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T21:39:33Z",
       "summary": "IAM privilege escalation paths, OAuth/SSO token abuse, Kubernetes & container escapes, CI/CD secret exfiltration, and multi-tenant SaaS misconfigurations.",
       "cvss_score": null,
       "cvss_vector": null,
       "cve_ids": [],
       "cisa_kev": false,
-      "affected_tech": ["Kubernetes", "AWS IAM", "Microsoft Entra ID", "GitHub Actions"],
-      "controls": [
-        { "framework": "NIST CSF 2.0", "id": "PR.AA-05", "title": "Access permissions and least privilege" },
-        { "framework": "ISO 27001:2022", "id": "A.5.23", "title": "Information security for use of cloud services" }
+      "affected_tech": [
+        "Kubernetes",
+        "AWS IAM",
+        "Microsoft Entra ID",
+        "GitHub Actions"
       ],
-      "mitre_ttps": ["T1078.004 - Cloud Accounts", "T1528 - Steal Application Access Token"],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AA-05",
+          "title": "Access permissions and least privilege"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.5.23",
+          "title": "Information security for use of cloud services"
+        }
+      ],
+      "mitre_ttps": [
+        "T1078.004 - Cloud Accounts",
+        "T1528 - Steal Application Access Token"
+      ],
       "remediation": "Enforce phishing-resistant MFA, short-lived OIDC federation instead of static secrets, and continuous CSPM drift detection.",
       "source_name": "Cloud Security Advisories",
       "source_url": "https://www.bleepingcomputer.com/"
@@ -123,17 +199,29 @@
       "domain": "domain-grc",
       "domain_label": "GRC & Regulatory Compliance",
       "severity": "Info",
-      "date": "2026-12-08",
-      "published_at": "2026-12-08T02:00:00Z",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T21:39:33Z",
       "summary": "Updates to NIST Cybersecurity Framework 2.0, NIST SP 800-53, ISO/IEC 27001, EU NIS2/DORA enforcement, SEC cyber disclosure mandates, and AI governance standards.",
       "cvss_score": null,
       "cvss_vector": null,
       "cve_ids": [],
       "cisa_kev": false,
-      "affected_tech": ["Governance Policies", "Audit Controls", "Third-Party Risk"],
+      "affected_tech": [
+        "Governance Policies",
+        "Audit Controls",
+        "Third-Party Risk"
+      ],
       "controls": [
-        { "framework": "NIST CSF 2.0", "id": "GV.RM-01", "title": "Risk Management Objectives" },
-        { "framework": "ISO 27001:2022", "id": "A.5.31", "title": "Legal, statutory, regulatory and contractual requirements" }
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "GV.RM-01",
+          "title": "Risk Management Objectives"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.5.31",
+          "title": "Legal, statutory, regulatory and contractual requirements"
+        }
       ],
       "mitre_ttps": [],
       "remediation": "Map emerging threat advisories directly to control gaps, update incident reporting playbooks, and verify third-party SBOM attestations.",
@@ -147,19 +235,35 @@
       "domain": "domain-endpoint",
       "domain_label": "Endpoint & Network",
       "severity": "High",
-      "date": "2026-12-08",
-      "published_at": "2026-12-08T02:00:00Z",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T21:39:33Z",
       "summary": "Kernel/EDR bypasses, BYOVD driver abuse, Windows/Linux/macOS privilege escalation, DNS/BGP hijacking, and lateral movement detections across corporate networks.",
       "cvss_score": null,
       "cvss_vector": null,
       "cve_ids": [],
       "cisa_kev": false,
-      "affected_tech": ["Windows Kernel", "Linux eBPF", "EDR Agents", "Enterprise Routers"],
-      "controls": [
-        { "framework": "NIST CSF 2.0", "id": "DE.CM-01", "title": "Networks and network services monitored" },
-        { "framework": "ISO 27001:2022", "id": "A.8.20", "title": "Networks security" }
+      "affected_tech": [
+        "Windows Kernel",
+        "Linux eBPF",
+        "EDR Agents",
+        "Enterprise Routers"
       ],
-      "mitre_ttps": ["T1068 - Exploitation for Privilege Escalation", "T1562.001 - Disable or Modify Tools"],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "DE.CM-01",
+          "title": "Networks and network services monitored"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.20",
+          "title": "Networks security"
+        }
+      ],
+      "mitre_ttps": [
+        "T1068 - Exploitation for Privilege Escalation",
+        "T1562.001 - Disable or Modify Tools"
+      ],
       "remediation": "Enable HVCI / Vulnerable Driver Blocklist, enforce network micro-segmentation, and monitor anomalous SMB/WinRM lateral movement.",
       "source_name": "BleepingComputer & THN",
       "source_url": "https://thehackernews.com/"
@@ -171,19 +275,34 @@
       "domain": "domain-threat",
       "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
       "severity": "Critical",
-      "date": "2026-12-08",
-      "published_at": "2026-12-08T02:00:00Z",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T21:39:33Z",
       "summary": "Tracked APT groups, ransomware-as-a-service (RaaS) affiliates, initial access brokers, malware loaders, and emerging MITRE ATT&CK behavioral patterns.",
       "cvss_score": null,
       "cvss_vector": null,
       "cve_ids": [],
       "cisa_kev": false,
-      "affected_tech": ["Identity Providers", "Virtualization Hosts", "Remote Access Tools"],
-      "controls": [
-        { "framework": "NIST CSF 2.0", "id": "DE.AE-02", "title": "Adverse events analyzed to understand attack targets" },
-        { "framework": "ISO 27001:2022", "id": "A.5.24", "title": "Information security incident management planning" }
+      "affected_tech": [
+        "Identity Providers",
+        "Virtualization Hosts",
+        "Remote Access Tools"
       ],
-      "mitre_ttps": ["T1059 - Command and Scripting Interpreter", "T1486 - Data Encrypted for Impact"],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "DE.AE-02",
+          "title": "Adverse events analyzed to understand attack targets"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.5.24",
+          "title": "Information security incident management planning"
+        }
+      ],
+      "mitre_ttps": [
+        "T1059 - Command and Scripting Interpreter",
+        "T1486 - Data Encrypted for Impact"
+      ],
       "remediation": "Hunt for behavioral IOCs across SIEM/EDR, validate immutable offline backups, and block known C2 infrastructure.",
       "source_name": "The Hacker News & CISA",
       "source_url": "https://attack.mitre.org/"
@@ -200,15 +319,35 @@
       "summary": "CISA added CVE-2026-48120 to the KEV catalog following confirmed in-the-wild exploitation of an authentication bypass in Fortinet FortiGate SSL-VPN management portals. Unauthenticated attackers can craft malformed session headers to obtain administrative tokens and deploy persistent webshells.",
       "cvss_score": 9.8,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "cve_ids": ["CVE-2026-48120"],
-      "cisa_kev": true,
-      "affected_tech": ["Fortinet FortiOS 7.4.x", "FortiGate SSL-VPN Appliances"],
-      "controls": [
-        { "framework": "NIST CSF 2.0", "id": "PR.PS-01", "title": "Configuration management & emergency patching" },
-        { "framework": "ISO 27001:2022", "id": "A.8.8", "title": "Management of technical vulnerabilities" },
-        { "framework": "OWASP", "id": "A07:2021", "title": "Identification and Authentication Failures" }
+      "cve_ids": [
+        "CVE-2026-48120"
       ],
-      "mitre_ttps": ["T1190 - Exploit Public-Facing Application", "T1505.003 - Web Shell"],
+      "cisa_kev": true,
+      "affected_tech": [
+        "Fortinet FortiOS 7.4.x",
+        "FortiGate SSL-VPN Appliances"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Configuration management & emergency patching"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of technical vulnerabilities"
+        },
+        {
+          "framework": "OWASP",
+          "id": "A07:2021",
+          "title": "Identification and Authentication Failures"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application",
+        "T1505.003 - Web Shell"
+      ],
       "remediation": "Upgrade immediately to FortiOS 7.4.9+, restrict HTTPS management interfaces to internal jump hosts, and rotate all local and RADIUS/LDAP credentials.",
       "source_name": "CISA KEV",
       "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
@@ -225,14 +364,29 @@
       "summary": "A deserialization flaw in Ivanti Endpoint Manager Mobile (EPMM) allows remote unauthenticated code execution as root over TCP port 443. Threat intelligence telemetry confirms active scanning and post-exploitation reconnaissance targeting enterprise MDM fleets.",
       "cvss_score": 9.4,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:L",
-      "cve_ids": ["CVE-2026-47905"],
-      "cisa_kev": true,
-      "affected_tech": ["Ivanti EPMM 12.1", "Ivanti MobileIron Core"],
-      "controls": [
-        { "framework": "NIST CSF 2.0", "id": "PR.PS-01", "title": "Configuration management & emergency patching" },
-        { "framework": "OWASP", "id": "A08:2021", "title": "Software and Data Integrity Failures" }
+      "cve_ids": [
+        "CVE-2026-47905"
       ],
-      "mitre_ttps": ["T1190 - Exploit Public-Facing Application"],
+      "cisa_kev": true,
+      "affected_tech": [
+        "Ivanti EPMM 12.1",
+        "Ivanti MobileIron Core"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Configuration management & emergency patching"
+        },
+        {
+          "framework": "OWASP",
+          "id": "A08:2021",
+          "title": "Software and Data Integrity Failures"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
       "remediation": "Apply the Ivanti emergency RPM security patch, audit Apache/Tomcat access logs for anomalous POST payloads, and revoke MDM API certificates if compromise is suspected.",
       "source_name": "NVD API",
       "source_url": "https://nvd.nist.gov/"
@@ -251,13 +405,32 @@
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:N",
       "cve_ids": [],
       "cisa_kev": false,
-      "affected_tech": ["MCP Tool Clients", "Autonomous IDE Coding Agents", "Enterprise Agent Gateways"],
-      "controls": [
-        { "framework": "OWASP LLM Top 10", "id": "LLM01:2025", "title": "Prompt Injection" },
-        { "framework": "OWASP LLM Top 10", "id": "LLM07:2025", "title": "Insecure Plugin / Tool Design" },
-        { "framework": "NIST AI RMF", "id": "MAP 5.1", "title": "Third-party AI component risk assessment" }
+      "affected_tech": [
+        "MCP Tool Clients",
+        "Autonomous IDE Coding Agents",
+        "Enterprise Agent Gateways"
       ],
-      "mitre_ttps": ["AML.T0051 - LLM Prompt Injection", "T1552.004 - Private Keys"],
+      "controls": [
+        {
+          "framework": "OWASP LLM Top 10",
+          "id": "LLM01:2025",
+          "title": "Prompt Injection"
+        },
+        {
+          "framework": "OWASP LLM Top 10",
+          "id": "LLM07:2025",
+          "title": "Insecure Plugin / Tool Design"
+        },
+        {
+          "framework": "NIST AI RMF",
+          "id": "MAP 5.1",
+          "title": "Third-party AI component risk assessment"
+        }
+      ],
+      "mitre_ttps": [
+        "AML.T0051 - LLM Prompt Injection",
+        "T1552.004 - Private Keys"
+      ],
       "remediation": "Pin cryptographic hashes of approved MCP server manifests, enforce OS-level sandbox isolation for agent runtimes, and require explicit UI confirmation for cross-server tool chaining.",
       "source_name": "The Hacker News",
       "source_url": "https://thehackernews.com/"
@@ -276,12 +449,26 @@
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
       "cve_ids": [],
       "cisa_kev": false,
-      "affected_tech": ["Enterprise RAG Pipelines", "Vector Databases", "Support Triage Agents"],
-      "controls": [
-        { "framework": "OWASP LLM Top 10", "id": "LLM08:2025", "title": "Vector and Embedding Weaknesses" },
-        { "framework": "ISO 27001:2022", "id": "A.8.24", "title": "Use of cryptography & data integrity" }
+      "affected_tech": [
+        "Enterprise RAG Pipelines",
+        "Vector Databases",
+        "Support Triage Agents"
       ],
-      "mitre_ttps": ["AML.T0051 - LLM Prompt Injection"],
+      "controls": [
+        {
+          "framework": "OWASP LLM Top 10",
+          "id": "LLM08:2025",
+          "title": "Vector and Embedding Weaknesses"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.24",
+          "title": "Use of cryptography & data integrity"
+        }
+      ],
+      "mitre_ttps": [
+        "AML.T0051 - LLM Prompt Injection"
+      ],
       "remediation": "Tag retrieved RAG chunks with strict provenance/ACL metadata, sanitize untrusted external HTML/Markdown prior to indexing, and isolate read-only vs. write-capable agent contexts.",
       "source_name": "BleepingComputer",
       "source_url": "https://www.bleepingcomputer.com/"
@@ -300,12 +487,27 @@
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:N",
       "cve_ids": [],
       "cisa_kev": false,
-      "affected_tech": ["Microsoft Entra ID", "Microsoft 365", "OAuth 2.0 Device Flow"],
-      "controls": [
-        { "framework": "NIST CSF 2.0", "id": "PR.AA-03", "title": "Users, services, and hardware authenticated" },
-        { "framework": "ISO 27001:2022", "id": "A.5.17", "title": "Authentication information" }
+      "affected_tech": [
+        "Microsoft Entra ID",
+        "Microsoft 365",
+        "OAuth 2.0 Device Flow"
       ],
-      "mitre_ttps": ["T1528 - Steal Application Access Token", "T1078.004 - Cloud Accounts"],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AA-03",
+          "title": "Users, services, and hardware authenticated"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.5.17",
+          "title": "Authentication information"
+        }
+      ],
+      "mitre_ttps": [
+        "T1528 - Steal Application Access Token",
+        "T1078.004 - Cloud Accounts"
+      ],
       "remediation": "Block OAuth device-code flow via Conditional Access except for explicitly managed kiosk/meeting-room devices, and enforce Continuous Access Evaluation (CAE).",
       "source_name": "BleepingComputer",
       "source_url": "https://www.bleepingcomputer.com/"
@@ -322,14 +524,30 @@
       "summary": "Improper validation of NGINX Ingress annotation snippets allows cluster users with Ingress creation rights to inject arbitrary directives and extract cluster-admin service account tokens from the ingress-nginx pod.",
       "cvss_score": 9.0,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-      "cve_ids": ["CVE-2026-46312"],
-      "cisa_kev": false,
-      "affected_tech": ["Kubernetes ingress-nginx", "Managed Kubernetes (EKS/AKS/GKE)"],
-      "controls": [
-        { "framework": "NIST CSF 2.0", "id": "PR.AA-05", "title": "Access permissions and least privilege" },
-        { "framework": "OWASP", "id": "A01:2021", "title": "Broken Access Control" }
+      "cve_ids": [
+        "CVE-2026-46312"
       ],
-      "mitre_ttps": ["T1611 - Escape to Host", "T1552.007 - Container API"],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Kubernetes ingress-nginx",
+        "Managed Kubernetes (EKS/AKS/GKE)"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AA-05",
+          "title": "Access permissions and least privilege"
+        },
+        {
+          "framework": "OWASP",
+          "id": "A01:2021",
+          "title": "Broken Access Control"
+        }
+      ],
+      "mitre_ttps": [
+        "T1611 - Escape to Host",
+        "T1552.007 - Container API"
+      ],
       "remediation": "Upgrade ingress-nginx controller, disable allow-snippet-annotations globally, and enforce OPA Gatekeeper / Kyverno admission policies.",
       "source_name": "NVD API",
       "source_url": "https://nvd.nist.gov/"
@@ -348,11 +566,27 @@
       "cvss_vector": null,
       "cve_ids": [],
       "cisa_kev": false,
-      "affected_tech": ["Enterprise Governance", "AI Compliance Programs", "GRC Platforms"],
+      "affected_tech": [
+        "Enterprise Governance",
+        "AI Compliance Programs",
+        "GRC Platforms"
+      ],
       "controls": [
-        { "framework": "NIST CSF 2.0", "id": "GV.OC-03", "title": "Legal, regulatory, and contractual requirements" },
-        { "framework": "NIST AI RMF", "id": "GOVERN 1.2", "title": "AI governance & accountability" },
-        { "framework": "ISO 27001:2022", "id": "A.5.31", "title": "Legal, statutory, regulatory and contractual requirements" }
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "GV.OC-03",
+          "title": "Legal, regulatory, and contractual requirements"
+        },
+        {
+          "framework": "NIST AI RMF",
+          "id": "GOVERN 1.2",
+          "title": "AI governance & accountability"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.5.31",
+          "title": "Legal, statutory, regulatory and contractual requirements"
+        }
       ],
       "mitre_ttps": [],
       "remediation": "Align internal AI acceptable-use and agent authorization policies with the draft NIST CSF 2.0 profile and establish audit trails for autonomous tool invocations.",
@@ -373,10 +607,21 @@
       "cvss_vector": null,
       "cve_ids": [],
       "cisa_kev": false,
-      "affected_tech": ["SOC Incident Playbooks", "Third-Party ICT Vendors"],
+      "affected_tech": [
+        "SOC Incident Playbooks",
+        "Third-Party ICT Vendors"
+      ],
       "controls": [
-        { "framework": "NIST CSF 2.0", "id": "RS.CO-02", "title": "Internal and external incident reporting" },
-        { "framework": "ISO 27001:2022", "id": "A.5.24", "title": "Information security incident management planning" }
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "RS.CO-02",
+          "title": "Internal and external incident reporting"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.5.24",
+          "title": "Information security incident management planning"
+        }
       ],
       "mitre_ttps": [],
       "remediation": "Test 4h/24h/72h regulatory escalation workflows and verify ICT critical vendor exit & continuity plans.",
@@ -395,14 +640,30 @@
       "summary": "Threat actors are weaponizing a newly discovered vulnerable signed Windows storage driver to terminate EDR/AV user-mode and kernel callbacks prior to ransomware deployment.",
       "cvss_score": 8.2,
       "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H",
-      "cve_ids": ["CVE-2026-47510"],
-      "cisa_kev": false,
-      "affected_tech": ["Windows 11 / Server 2022", "Endpoint Detection & Response (EDR)"],
-      "controls": [
-        { "framework": "NIST CSF 2.0", "id": "DE.CM-09", "title": "Computing hardware and software monitored" },
-        { "framework": "ISO 27001:2022", "id": "A.8.7", "title": "Protection against malware" }
+      "cve_ids": [
+        "CVE-2026-47510"
       ],
-      "mitre_ttps": ["T1562.001 - Disable or Modify Tools", "T1068 - Exploitation for Privilege Escalation"],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Windows 11 / Server 2022",
+        "Endpoint Detection & Response (EDR)"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "DE.CM-09",
+          "title": "Computing hardware and software monitored"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.7",
+          "title": "Protection against malware"
+        }
+      ],
+      "mitre_ttps": [
+        "T1562.001 - Disable or Modify Tools",
+        "T1068 - Exploitation for Privilege Escalation"
+      ],
       "remediation": "Enforce Microsoft Vulnerable Driver Blocklist + WDAC policies, enable EDR tamper protection, and alert on anomalous sc.exe driver loads.",
       "source_name": "The Hacker News",
       "source_url": "https://thehackernews.com/"
@@ -419,14 +680,29 @@
       "summary": "Malformed BGP path attributes can trigger route processor daemon restarts on unpatched core edge routers, causing transient WAN outages.",
       "cvss_score": 6.5,
       "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-      "cve_ids": ["CVE-2026-45102"],
-      "cisa_kev": false,
-      "affected_tech": ["Enterprise Border Routers", "BGP Routing Stack"],
-      "controls": [
-        { "framework": "NIST CSF 2.0", "id": "PR.IR-01", "title": "Networks and environments protected from unauthorized logical access" },
-        { "framework": "ISO 27001:2022", "id": "A.8.20", "title": "Networks security" }
+      "cve_ids": [
+        "CVE-2026-45102"
       ],
-      "mitre_ttps": ["T1498 - Network Denial of Service"],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Enterprise Border Routers",
+        "BGP Routing Stack"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.IR-01",
+          "title": "Networks and environments protected from unauthorized logical access"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.20",
+          "title": "Networks security"
+        }
+      ],
+      "mitre_ttps": [
+        "T1498 - Network Denial of Service"
+      ],
       "remediation": "Apply vendor BGP parser patches, enforce RPKI route origin validation, and configure strict GTSM/TTL security on eBGP peers.",
       "source_name": "NVD API",
       "source_url": "https://nvd.nist.gov/"
@@ -443,12 +719,27 @@
       "summary": "CISA and private responders attribute rapid exploitation of CVE-2026-48120 and CVE-2026-47905 to VelvetLynx affiliates, who pivot from edge SSL-VPN gateways into Active Directory within 4 hours using BYOVD EDR killers and stolen OAuth tokens.",
       "cvss_score": null,
       "cvss_vector": null,
-      "cve_ids": ["CVE-2026-48120", "CVE-2026-47905"],
+      "cve_ids": [
+        "CVE-2026-48120",
+        "CVE-2026-47905"
+      ],
       "cisa_kev": true,
-      "affected_tech": ["Fortinet FortiOS 7.4.x", "Ivanti EPMM 12.1", "Microsoft Entra ID"],
+      "affected_tech": [
+        "Fortinet FortiOS 7.4.x",
+        "Ivanti EPMM 12.1",
+        "Microsoft Entra ID"
+      ],
       "controls": [
-        { "framework": "NIST CSF 2.0", "id": "DE.AE-02", "title": "Adverse events analyzed to understand attack targets" },
-        { "framework": "ISO 27001:2022", "id": "A.5.24", "title": "Information security incident management planning" }
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "DE.AE-02",
+          "title": "Adverse events analyzed to understand attack targets"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.5.24",
+          "title": "Information security incident management planning"
+        }
       ],
       "mitre_ttps": [
         "T1190 - Exploit Public-Facing Application",
@@ -472,13 +763,24 @@
       "summary": "Affected edge security vendor referenced across active KEV exploitation advisories (FortiGate SSL-VPN / FortiOS 7.4.x).",
       "cvss_score": 9.8,
       "cvss_vector": null,
-      "cve_ids": ["CVE-2026-48120"],
-      "cisa_kev": true,
-      "affected_tech": ["FortiOS 7.4.x", "FortiGate SSL-VPN"],
-      "controls": [
-        { "framework": "NIST CSF 2.0", "id": "PR.PS-01", "title": "Configuration management & emergency patching" }
+      "cve_ids": [
+        "CVE-2026-48120"
       ],
-      "mitre_ttps": ["T1190 - Exploit Public-Facing Application"],
+      "cisa_kev": true,
+      "affected_tech": [
+        "FortiOS 7.4.x",
+        "FortiGate SSL-VPN"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Configuration management & emergency patching"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
       "remediation": "Verify FortiOS patch level across all perimeter firewalls and disable internet-exposed management ports.",
       "source_name": "CISA KEV",
       "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
@@ -495,13 +797,25 @@
       "summary": "Affected identity and endpoint ecosystem targeted via OAuth device-code phishing and BYOVD kernel driver abuse.",
       "cvss_score": 8.4,
       "cvss_vector": null,
-      "cve_ids": ["CVE-2026-47510"],
-      "cisa_kev": false,
-      "affected_tech": ["Microsoft Entra ID", "Windows 11 / Server 2022"],
-      "controls": [
-        { "framework": "NIST CSF 2.0", "id": "PR.AA-03", "title": "Users, services, and hardware authenticated" }
+      "cve_ids": [
+        "CVE-2026-47510"
       ],
-      "mitre_ttps": ["T1528 - Steal Application Access Token", "T1562.001 - Disable or Modify Tools"],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Microsoft Entra ID",
+        "Windows 11 / Server 2022"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AA-03",
+          "title": "Users, services, and hardware authenticated"
+        }
+      ],
+      "mitre_ttps": [
+        "T1528 - Steal Application Access Token",
+        "T1562.001 - Disable or Modify Tools"
+      ],
       "remediation": "Enforce Conditional Access policies blocking device-code auth and apply WDAC/HVCI driver blocklists.",
       "source_name": "BleepingComputer",
       "source_url": "https://www.bleepingcomputer.com/"
@@ -518,14 +832,31 @@
       "summary": "Adversaries exploit weaknesses in Internet-facing gateways, VPNs, or web applications to establish initial foothold inside enterprise networks.",
       "cvss_score": null,
       "cvss_vector": null,
-      "cve_ids": ["CVE-2026-48120", "CVE-2026-47905"],
-      "cisa_kev": true,
-      "affected_tech": ["Perimeter VPNs", "MDM Portals", "Ingress Controllers"],
-      "controls": [
-        { "framework": "NIST CSF 2.0", "id": "PR.PS-01", "title": "Configuration management & emergency patching" },
-        { "framework": "OWASP", "id": "A06:2021", "title": "Vulnerable and Outdated Components" }
+      "cve_ids": [
+        "CVE-2026-48120",
+        "CVE-2026-47905"
       ],
-      "mitre_ttps": ["T1190 - Exploit Public-Facing Application"],
+      "cisa_kev": true,
+      "affected_tech": [
+        "Perimeter VPNs",
+        "MDM Portals",
+        "Ingress Controllers"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Configuration management & emergency patching"
+        },
+        {
+          "framework": "OWASP",
+          "id": "A06:2021",
+          "title": "Vulnerable and Outdated Components"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
       "remediation": "Reduce external attack surface, place management portals behind Zero Trust Network Access (ZTNA), and deploy WAF virtual patching.",
       "source_name": "MITRE ATT&CK",
       "source_url": "https://attack.mitre.org/techniques/T1190/"
@@ -542,12 +873,26 @@
       "summary": "Mapped governance and engineering control requiring continuous vulnerability identification, configuration hardening, and SLA-bound emergency patching across KEV and Critical CVEs.",
       "cvss_score": null,
       "cvss_vector": null,
-      "cve_ids": ["CVE-2026-48120", "CVE-2026-47905"],
+      "cve_ids": [
+        "CVE-2026-48120",
+        "CVE-2026-47905"
+      ],
       "cisa_kev": false,
-      "affected_tech": ["Patch Management", "Configuration Baselines"],
+      "affected_tech": [
+        "Patch Management",
+        "Configuration Baselines"
+      ],
       "controls": [
-        { "framework": "NIST CSF 2.0", "id": "PR.PS-01", "title": "Configuration management & emergency patching" },
-        { "framework": "ISO 27001:2022", "id": "A.8.8", "title": "Management of technical vulnerabilities" }
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Configuration management & emergency patching"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of technical vulnerabilities"
+        }
       ],
       "mitre_ttps": [],
       "remediation": "Maintain automated vulnerability scanning, enforce 48-hour Critical KEV patch SLAs, and verify remediation via configuration compliance checks.",
@@ -568,54 +913,3653 @@
       "cvss_vector": null,
       "cve_ids": [],
       "cisa_kev": false,
-      "affected_tech": ["MCP Clients", "RAG Pipelines", "Agentic Gateways"],
-      "controls": [
-        { "framework": "OWASP LLM Top 10", "id": "LLM01:2025", "title": "Prompt Injection" },
-        { "framework": "NIST AI RMF", "id": "MEASURE 2.7", "title": "AI System Security & Resilience" }
+      "affected_tech": [
+        "MCP Clients",
+        "RAG Pipelines",
+        "Agentic Gateways"
       ],
-      "mitre_ttps": ["AML.T0051 - LLM Prompt Injection"],
+      "controls": [
+        {
+          "framework": "OWASP LLM Top 10",
+          "id": "LLM01:2025",
+          "title": "Prompt Injection"
+        },
+        {
+          "framework": "NIST AI RMF",
+          "id": "MEASURE 2.7",
+          "title": "AI System Security & Resilience"
+        }
+      ],
+      "mitre_ttps": [
+        "AML.T0051 - LLM Prompt Injection"
+      ],
       "remediation": "Segregate untrusted context from system/tool instructions, enforce schema & capability allowlists, and require human confirmation for high-impact actions.",
       "source_name": "OWASP GenAI Project",
       "source_url": "https://genai.owasp.org/"
+    },
+    {
+      "id": "issue-cve-2026-145693",
+      "label": "CVE-2026-145693: Microsoft Exchange Server OWA XSS Vulnerability",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T00:00:00Z",
+      "summary": "Microsoft Exchange Server contains an improper neutralization of input vulnerability in Outlook on the web allowing unauthenticated attackers to execute scripts via crafted emails. This actively exploited zero-day flaw impacts user sessions and allows reading or sending mail on behalf of the victim. Organizations must apply vendor patches immediately in accordance with CISA BOD 26-04.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-145693"
+      ],
+      "cisa_kev": true,
+      "affected_tech": [
+        "Microsoft Exchange Server"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Configuration Management"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of Technical Vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Apply official Microsoft Exchange updates immediately per CISA BOD 26-04 guidance and review logs for suspicious OWA activity.",
+      "source_name": "CISA KEV",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693"
+    },
+    {
+      "id": "vendor-microsoft",
+      "label": "Vendor: Microsoft",
+      "node_type": "vendor",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T00:00:00Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (Microsoft).",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-145693"
+      ],
+      "cisa_kev": true,
+      "affected_tech": [
+        "Microsoft Exchange Server"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Configuration Management"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of Technical Vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Apply official Microsoft Exchange updates immediately per CISA BOD 26-04 guidance and review logs for suspicious OWA activity.",
+      "source_name": "CISA KEV",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693"
+    },
+    {
+      "id": "ctrl-nist-csf-2-0-pr-ps-01",
+      "label": "Control: PR.PS-01",
+      "node_type": "control",
+      "domain": "domain-grc",
+      "domain_label": "GRC & Regulatory Compliance",
+      "severity": "Info",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T00:00:00Z",
+      "summary": "Mapped security control NIST CSF 2.0 PR.PS-01: Configuration Management.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-145693"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Configuration Management"
+        }
+      ],
+      "mitre_ttps": [],
+      "remediation": "Apply official Microsoft Exchange updates immediately per CISA BOD 26-04 guidance and review logs for suspicious OWA activity.",
+      "source_name": "NIST CSF 2.0",
+      "source_url": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "issue-cve-2026-145767",
+      "label": "CVE-2026-145767: Edimax BR-6288ACL formAccept Command Injection",
+      "node_type": "issue",
+      "domain": "domain-endpoint",
+      "domain_label": "Endpoint & Network",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T00:18:34.550000Z",
+      "summary": "Edimax BR-6288ACL version 1.12 contains a remote command injection vulnerability within the formAccept function via the submit-url parameter. Unauthenticated remote attackers can leverage this flaw to achieve full system compromise. Public exploits are available.",
+      "cvss_score": 9.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "cve_ids": [
+        "CVE-2026-145767"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Edimax BR-6288ACL 1.12"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-01",
+          "title": "Audit and Logging"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of Technical Vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Apply vendor-supplied firmware patches or restrict management access to trusted internal networks.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145767"
+    },
+    {
+      "id": "vendor-edimax",
+      "label": "Vendor: Edimax",
+      "node_type": "vendor",
+      "domain": "domain-endpoint",
+      "domain_label": "Endpoint & Network",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T00:18:34.550000Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (Edimax).",
+      "cvss_score": 9.3,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-145767"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Edimax BR-6288ACL 1.12"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-01",
+          "title": "Audit and Logging"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of Technical Vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Apply vendor-supplied firmware patches or restrict management access to trusted internal networks.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145767"
+    },
+    {
+      "id": "ctrl-nist-csf-2-0-pr-pt-01",
+      "label": "Control: PR.PT-01",
+      "node_type": "control",
+      "domain": "domain-grc",
+      "domain_label": "GRC & Regulatory Compliance",
+      "severity": "Info",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T00:18:34.550000Z",
+      "summary": "Mapped security control NIST CSF 2.0 PR.PT-01: Audit and Logging.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-145767"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-01",
+          "title": "Audit and Logging"
+        }
+      ],
+      "mitre_ttps": [],
+      "remediation": "Apply vendor-supplied firmware patches or restrict management access to trusted internal networks.",
+      "source_name": "NIST CSF 2.0",
+      "source_url": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "issue-cve-2026-145768",
+      "label": "CVE-2026-145768: Edimax BR-6288ACL formAutoFWupgrade Command Injection",
+      "node_type": "issue",
+      "domain": "domain-endpoint",
+      "domain_label": "Endpoint & Network",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T00:18:34.837000Z",
+      "summary": "Edimax BR-6288ACL version 1.12 is vulnerable to remote OS command injection through the tftpsIP parameter in formAutoFWupgrade. Remote attackers can exploit this flaw without authentication. Exploits are currently publicly available.",
+      "cvss_score": 9.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "cve_ids": [
+        "CVE-2026-145768"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Edimax BR-6288ACL 1.12"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-01",
+          "title": "Audit and Logging"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of Technical Vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Update firmware to the latest secure version provided by Edimax.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145768"
+    },
+    {
+      "id": "issue-cve-2026-145769",
+      "label": "CVE-2026-145769: Edimax BR-6288ACL formWlanMP Command Injection",
+      "node_type": "issue",
+      "domain": "domain-endpoint",
+      "domain_label": "Endpoint & Network",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T01:17:31.363000Z",
+      "summary": "Edimax BR-6288ACL up to version 1.12 contains a command injection flaw in the formWlanMP file via the e2pTxFreqOffset argument. Remote unauthenticated actors can execute arbitrary OS commands. Public exploit code exists.",
+      "cvss_score": 9.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "cve_ids": [
+        "CVE-2026-145769"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Edimax BR-6288ACL <= 1.12"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-01",
+          "title": "Audit and Logging"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of Technical Vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Upgrade affected router firmware or disable external administrative interfaces.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145769"
+    },
+    {
+      "id": "issue-cve-2026-145770",
+      "label": "CVE-2026-145770: Edimax BR-6288ACL formWlbasic Command Injection",
+      "node_type": "issue",
+      "domain": "domain-endpoint",
+      "domain_label": "Endpoint & Network",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T01:17:31.663000Z",
+      "summary": "An OS command injection vulnerability exists in Edimax BR-6288ACL 1.12 within formWlbasic via the repeaterSSID parameter. Remote attackers can leverage this POST request handler bug to execute arbitrary system commands. Publicly available exploits are known.",
+      "cvss_score": 9.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "cve_ids": [
+        "CVE-2026-145770"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Edimax BR-6288ACL 1.12"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-01",
+          "title": "Audit and Logging"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of Technical Vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Apply the latest manufacturer-provided patches.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145770"
+    },
+    {
+      "id": "issue-cve-2026-145771",
+      "label": "CVE-2026-145771: Edimax BR-6288ACL formWlbasic5G Command Injection",
+      "node_type": "issue",
+      "domain": "domain-endpoint",
+      "domain_label": "Endpoint & Network",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T01:17:31.980000Z",
+      "summary": "Edimax BR-6288ACL up to version 1.12 suffers from remote command injection in wlgetHiddenSSIDinfo5g via the repeaterSSID argument. Unauthenticated attackers can exploit this vulnerability to take full control of the device. Public exploits have been released.",
+      "cvss_score": 9.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "cve_ids": [
+        "CVE-2026-145771"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Edimax BR-6288ACL <= 1.12"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-01",
+          "title": "Audit and Logging"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of Technical Vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Upgrade to an unvulnerable firmware version or isolate the router from the public internet.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145771"
+    },
+    {
+      "id": "issue-cve-2026-103639",
+      "label": "CVE-2026-103639: Genians Genian ZTNA Authentication Bypass & Privilege Escalation",
+      "node_type": "issue",
+      "domain": "domain-cloud",
+      "domain_label": "Cloud & SaaS Security",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T02:18:13.197000Z",
+      "summary": "An improper input validation vulnerability in Genians Genian ZTNA V6.0 allows authentication bypass and privilege escalation across multiple LTS and release revisions. Unauthenticated remote actors can exploit this flaw to compromise ZTNA security controls. Affected versions must be updated to patched revisions.",
+      "cvss_score": 9.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "cve_ids": [
+        "CVE-2026-103639"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Genians Genian ZTNA V6.0"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AC-01",
+          "title": "Identity Management, Authentication and Access Control"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.9.4",
+          "title": "Access Control"
+        }
+      ],
+      "mitre_ttps": [
+        "T1548 - Abuse Elevation Control Mechanism"
+      ],
+      "remediation": "Update Genian ZTNA V6.0 to the corresponding fixed revision levels provided by Genians.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-103639"
+    },
+    {
+      "id": "vendor-genians",
+      "label": "Vendor: Genians",
+      "node_type": "vendor",
+      "domain": "domain-cloud",
+      "domain_label": "Cloud & SaaS Security",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T02:18:13.197000Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (Genians).",
+      "cvss_score": 9.3,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-103639"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Genians Genian ZTNA V6.0"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AC-01",
+          "title": "Identity Management, Authentication and Access Control"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.9.4",
+          "title": "Access Control"
+        }
+      ],
+      "mitre_ttps": [
+        "T1548 - Abuse Elevation Control Mechanism"
+      ],
+      "remediation": "Update Genian ZTNA V6.0 to the corresponding fixed revision levels provided by Genians.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-103639"
+    },
+    {
+      "id": "ttp-t1548",
+      "label": "MITRE T1548 - Abuse Elevation Control Mech",
+      "node_type": "ttp",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T02:18:13.197000Z",
+      "summary": "Adversary technique observed in active threats: T1548 - Abuse Elevation Control Mechanism.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-103639"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Genians Genian ZTNA V6.0"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AC-01",
+          "title": "Identity Management, Authentication and Access Control"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.9.4",
+          "title": "Access Control"
+        }
+      ],
+      "mitre_ttps": [
+        "T1548 - Abuse Elevation Control Mechanism"
+      ],
+      "remediation": "Update Genian ZTNA V6.0 to the corresponding fixed revision levels provided by Genians.",
+      "source_name": "MITRE ATT&CK",
+      "source_url": "https://attack.mitre.org/techniques/T1548/"
+    },
+    {
+      "id": "ctrl-nist-csf-2-0-pr-ac-01",
+      "label": "Control: PR.AC-01",
+      "node_type": "control",
+      "domain": "domain-grc",
+      "domain_label": "GRC & Regulatory Compliance",
+      "severity": "Info",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T02:18:13.197000Z",
+      "summary": "Mapped security control NIST CSF 2.0 PR.AC-01: Identity Management, Authentication and Access Control.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-103639"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AC-01",
+          "title": "Identity Management, Authentication and Access Control"
+        }
+      ],
+      "mitre_ttps": [],
+      "remediation": "Update Genian ZTNA V6.0 to the corresponding fixed revision levels provided by Genians.",
+      "source_name": "NIST CSF 2.0",
+      "source_url": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "issue-cve-2026-144700",
+      "label": "CVE-2026-144700: Octopus Server Active Directory Authentication SSRF",
+      "node_type": "issue",
+      "domain": "domain-cloud",
+      "domain_label": "Cloud & SaaS Security",
+      "severity": "High",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T00:18:33.817000Z",
+      "summary": "Octopus Server has insufficient validation of login usernames when Active Directory authentication is enabled, allowing unauthenticated users to control outbound connections during login. This flaw enables internal network reconnaissance and potential exposure of service account credentials. Administrators should apply official patches.",
+      "cvss_score": 8.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "cve_ids": [
+        "CVE-2026-144700"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Octopus Server"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-05",
+          "title": "Network Security"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.13.1",
+          "title": "Network Security Management"
+        }
+      ],
+      "mitre_ttps": [
+        "T1590 - Gather Victim Network Information"
+      ],
+      "remediation": "Update Octopus Server to the patched version addressing AD authentication login validation.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144700"
+    },
+    {
+      "id": "vendor-octopus-deploy",
+      "label": "Vendor: Octopus Deploy",
+      "node_type": "vendor",
+      "domain": "domain-cloud",
+      "domain_label": "Cloud & SaaS Security",
+      "severity": "High",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T00:18:33.817000Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (Octopus Deploy).",
+      "cvss_score": 8.3,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-144700"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Octopus Server"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-05",
+          "title": "Network Security"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.13.1",
+          "title": "Network Security Management"
+        }
+      ],
+      "mitre_ttps": [
+        "T1590 - Gather Victim Network Information"
+      ],
+      "remediation": "Update Octopus Server to the patched version addressing AD authentication login validation.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144700"
+    },
+    {
+      "id": "ttp-t1590",
+      "label": "MITRE T1590 - Gather Victim Network Inform",
+      "node_type": "ttp",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "High",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T00:18:33.817000Z",
+      "summary": "Adversary technique observed in active threats: T1590 - Gather Victim Network Information.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-144700"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Octopus Server"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-05",
+          "title": "Network Security"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.13.1",
+          "title": "Network Security Management"
+        }
+      ],
+      "mitre_ttps": [
+        "T1590 - Gather Victim Network Information"
+      ],
+      "remediation": "Update Octopus Server to the patched version addressing AD authentication login validation.",
+      "source_name": "MITRE ATT&CK",
+      "source_url": "https://attack.mitre.org/techniques/T1590/"
+    },
+    {
+      "id": "ctrl-nist-csf-2-0-pr-pt-05",
+      "label": "Control: PR.PT-05",
+      "node_type": "control",
+      "domain": "domain-grc",
+      "domain_label": "GRC & Regulatory Compliance",
+      "severity": "Info",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T00:18:33.817000Z",
+      "summary": "Mapped security control NIST CSF 2.0 PR.PT-05: Network Security.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-144700"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-05",
+          "title": "Network Security"
+        }
+      ],
+      "mitre_ttps": [],
+      "remediation": "Update Octopus Server to the patched version addressing AD authentication login validation.",
+      "source_name": "NIST CSF 2.0",
+      "source_url": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "issue-cve-2026-143466",
+      "label": "CVE-2026-143466: Linux Kernel IPV6_ADDRFORM Vulnerability",
+      "node_type": "issue",
+      "domain": "domain-endpoint",
+      "domain_label": "Endpoint & Network",
+      "severity": "High",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T02:18:14.260000Z",
+      "summary": "The Linux kernel has removed IPV6_ADDRFORM due to historical design issues and multiple AI-driven bug reports targeting TCP/IP fast paths. Removing this obsolete socket option prevents potential use-after-free conditions and kernel instability. Modern dual-stack applications should utilize standard socket options.",
+      "cvss_score": 7.8,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "cve_ids": [
+        "CVE-2026-143466"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Linux Kernel"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-02",
+          "title": "Software Maintenance"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.14.2",
+          "title": "Security in Development and Support"
+        }
+      ],
+      "mitre_ttps": [
+        "T1068 - Exploitation for Privilege Escalation"
+      ],
+      "remediation": "Update the Linux kernel to a version containing the patch removing IPV6_ADDRFORM.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143466"
+    },
+    {
+      "id": "vendor-linux",
+      "label": "Vendor: Linux",
+      "node_type": "vendor",
+      "domain": "domain-endpoint",
+      "domain_label": "Endpoint & Network",
+      "severity": "High",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T02:18:14.260000Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (Linux).",
+      "cvss_score": 7.8,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-143466"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Linux Kernel"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-02",
+          "title": "Software Maintenance"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.14.2",
+          "title": "Security in Development and Support"
+        }
+      ],
+      "mitre_ttps": [
+        "T1068 - Exploitation for Privilege Escalation"
+      ],
+      "remediation": "Update the Linux kernel to a version containing the patch removing IPV6_ADDRFORM.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143466"
+    },
+    {
+      "id": "ttp-t1068",
+      "label": "MITRE T1068 - Exploitation for Privilege E",
+      "node_type": "ttp",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "High",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T02:18:14.260000Z",
+      "summary": "Adversary technique observed in active threats: T1068 - Exploitation for Privilege Escalation.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-143466"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Linux Kernel"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-02",
+          "title": "Software Maintenance"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.14.2",
+          "title": "Security in Development and Support"
+        }
+      ],
+      "mitre_ttps": [
+        "T1068 - Exploitation for Privilege Escalation"
+      ],
+      "remediation": "Update the Linux kernel to a version containing the patch removing IPV6_ADDRFORM.",
+      "source_name": "MITRE ATT&CK",
+      "source_url": "https://attack.mitre.org/techniques/T1068/"
+    },
+    {
+      "id": "ctrl-nist-csf-2-0-pr-ps-02",
+      "label": "Control: PR.PS-02",
+      "node_type": "control",
+      "domain": "domain-grc",
+      "domain_label": "GRC & Regulatory Compliance",
+      "severity": "Info",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T02:18:14.260000Z",
+      "summary": "Mapped security control NIST CSF 2.0 PR.PS-02: Software Maintenance.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-143466"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-02",
+          "title": "Software Maintenance"
+        }
+      ],
+      "mitre_ttps": [],
+      "remediation": "Update the Linux kernel to a version containing the patch removing IPV6_ADDRFORM.",
+      "source_name": "NIST CSF 2.0",
+      "source_url": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "issue-cve-2026-143471",
+      "label": "CVE-2026-143471: Linux Kernel IPVS Connection Deletion Race Condition",
+      "node_type": "issue",
+      "domain": "domain-endpoint",
+      "domain_label": "Endpoint & Network",
+      "severity": "High",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T02:18:14.793000Z",
+      "summary": "A race condition during connection deletion within IPVS in the Linux kernel can lead to use-after-free vulnerabilities. The issue arises when timer callbacks and deletion threads execute concurrently without proper RCU synchronization and refcounting. Updating the kernel resolves this memory safety issue.",
+      "cvss_score": 7.8,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "cve_ids": [
+        "CVE-2026-143471"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Linux Kernel IPVS"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-02",
+          "title": "Software Maintenance"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.14.2",
+          "title": "Security in Development and Support"
+        }
+      ],
+      "mitre_ttps": [
+        "T1068 - Exploitation for Privilege Escalation"
+      ],
+      "remediation": "Apply the latest Linux kernel updates featuring the updated IPVS reference counting and timer safety logic.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143471"
+    },
+    {
+      "id": "issue-cve-2026-143475",
+      "label": "Linux Kernel Rocket Accel Driver Use-After-Free Vulnerability",
+      "node_type": "issue",
+      "domain": "domain-endpoint",
+      "domain_label": "Endpoint & Network",
+      "severity": "High",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T02:18:15.237000Z",
+      "summary": "A use-after-free vulnerability exists in the Linux kernel accel/rocket driver caused by improper management of drm_mm and mutex lifetimes relative to in-flight jobs. An attacker with local access can exploit this condition to trigger a kernel crash, denial of service, or potential privilege escalation. The issue has been resolved by moving the drm_mm and mutex structures into a kref-managed rocket_vm object.",
+      "cvss_score": 7.8,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "cve_ids": [
+        "CVE-2026-143475"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Linux kernel accel/rocket driver"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Configuration and Vulnerability Management"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of Technical Vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1068 - Exploitation for Privilege Escalation"
+      ],
+      "remediation": "Update the Linux kernel to a version containing the patch for accel/rocket driver lifetime management.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143475"
+    },
+    {
+      "id": "issue-cve-2026-143477",
+      "label": "Linux Kernel Ext4 Filesystem Out-of-Bounds Memmove Vulnerability",
+      "node_type": "issue",
+      "domain": "domain-endpoint",
+      "domain_label": "Endpoint & Network",
+      "severity": "High",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T02:18:15.443000Z",
+      "summary": "An out-of-bounds memmove flaw exists in the ext4 filesystem implementation of the Linux kernel when processing corrupted inodes with inconsistent inline data and extended attributes. A local attacker or user interacting with a crafted filesystem image can trigger a kernel page fault, resulting in a system crash or denial of service. The vulnerability has been addressed by validating the old value offset and treating missing system.data xattrs as corruption.",
+      "cvss_score": 7.8,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "cve_ids": [
+        "CVE-2026-143477"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Linux kernel ext4 filesystem"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Configuration and Vulnerability Management"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of Technical Vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1202 - Indirect Command Execution"
+      ],
+      "remediation": "Apply the latest Linux kernel security updates that incorporate validation checks within ext4_xattr_set_entry.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143477"
+    },
+    {
+      "id": "ttp-t1202",
+      "label": "MITRE T1202 - Indirect Command Execution",
+      "node_type": "ttp",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "High",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T02:18:15.443000Z",
+      "summary": "Adversary technique observed in active threats: T1202 - Indirect Command Execution.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-143477"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Linux kernel ext4 filesystem"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Configuration and Vulnerability Management"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of Technical Vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1202 - Indirect Command Execution"
+      ],
+      "remediation": "Apply the latest Linux kernel security updates that incorporate validation checks within ext4_xattr_set_entry.",
+      "source_name": "MITRE ATT&CK",
+      "source_url": "https://attack.mitre.org/techniques/T1202/"
+    },
+    {
+      "id": "issue-cve-2026-143480",
+      "label": "Linux Kernel Keys Subsystem Buffer Overflow Vulnerability",
+      "node_type": "issue",
+      "domain": "domain-endpoint",
+      "domain_label": "Endpoint & Network",
+      "severity": "High",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T02:18:15.803000Z",
+      "summary": "A buffer overflow vulnerability exists in the Linux kernel keys subsystem within the keyctl_pkey_e_d_s function. Due to incorrect buffer length handling when copying data back to userspace, a local user can write past the end of the destination buffer and cause a memory corruption or denial of service. The issue is resolved by passing uparams.out_len back and returning -EOVERFLOW when results exceed the buffer limit.",
+      "cvss_score": 7.8,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "cve_ids": [
+        "CVE-2026-143480"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Linux kernel keys subsystem"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Configuration and Vulnerability Management"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of Technical Vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1202 - Indirect Command Execution"
+      ],
+      "remediation": "Apply kernel updates containing the corrected length checking for keyctl_pkey_e_d_s.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143480"
+    },
+    {
+      "id": "issue-ai-assisted-threat-actor-breaches-apereo-c",
+      "label": "AI-Assisted Threat Actor Breaches Apereo CAS and Steals MFA Secrets",
+      "node_type": "issue",
+      "domain": "domain-ai",
+      "domain_label": "AI & Agentic Security",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T17:50:04Z",
+      "summary": "An unknown threat actor leveraged an LLM-assisted workflow to conduct sophisticated human-guided agentic attacks against multiple entities. Between October 4 and 9, 2026, the attacker successfully compromised Apereo CAS servers and stole approximately 9,000 MFA secrets. This campaign highlights the increasing velocity and technical complexity of attacks utilizing artificial intelligence in adversary operations.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Apereo CAS"
+      ],
+      "controls": [
+        {
+          "framework": "NIST AI RMF",
+          "id": "MAP-1.0",
+          "title": "Contextualize AI Risks"
+        },
+        {
+          "framework": "OWASP LLM Top 10",
+          "id": "LLM06:2025",
+          "title": "Excessive Agency"
+        }
+      ],
+      "mitre_ttps": [
+        "T1588 - Obtain Capabilities",
+        "T1566 - Phishing"
+      ],
+      "remediation": "Review access controls on authentication servers, monitor for automated enumeration patterns, and enforce robust multi-factor authentication policies.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html"
+    },
+    {
+      "id": "vendor-apereo",
+      "label": "Vendor: Apereo",
+      "node_type": "vendor",
+      "domain": "domain-ai",
+      "domain_label": "AI & Agentic Security",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T17:50:04Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (Apereo).",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Apereo CAS"
+      ],
+      "controls": [
+        {
+          "framework": "NIST AI RMF",
+          "id": "MAP-1.0",
+          "title": "Contextualize AI Risks"
+        },
+        {
+          "framework": "OWASP LLM Top 10",
+          "id": "LLM06:2025",
+          "title": "Excessive Agency"
+        }
+      ],
+      "mitre_ttps": [
+        "T1588 - Obtain Capabilities",
+        "T1566 - Phishing"
+      ],
+      "remediation": "Review access controls on authentication servers, monitor for automated enumeration patterns, and enforce robust multi-factor authentication policies.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html"
+    },
+    {
+      "id": "ttp-t1588",
+      "label": "MITRE T1588 - Obtain Capabilities",
+      "node_type": "ttp",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T17:50:04Z",
+      "summary": "Adversary technique observed in active threats: T1588 - Obtain Capabilities.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Apereo CAS"
+      ],
+      "controls": [
+        {
+          "framework": "NIST AI RMF",
+          "id": "MAP-1.0",
+          "title": "Contextualize AI Risks"
+        },
+        {
+          "framework": "OWASP LLM Top 10",
+          "id": "LLM06:2025",
+          "title": "Excessive Agency"
+        }
+      ],
+      "mitre_ttps": [
+        "T1588 - Obtain Capabilities"
+      ],
+      "remediation": "Review access controls on authentication servers, monitor for automated enumeration patterns, and enforce robust multi-factor authentication policies.",
+      "source_name": "MITRE ATT&CK",
+      "source_url": "https://attack.mitre.org/techniques/T1588/"
+    },
+    {
+      "id": "ttp-t1566",
+      "label": "MITRE T1566 - Phishing",
+      "node_type": "ttp",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T17:50:04Z",
+      "summary": "Adversary technique observed in active threats: T1566 - Phishing.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Apereo CAS"
+      ],
+      "controls": [
+        {
+          "framework": "NIST AI RMF",
+          "id": "MAP-1.0",
+          "title": "Contextualize AI Risks"
+        },
+        {
+          "framework": "OWASP LLM Top 10",
+          "id": "LLM06:2025",
+          "title": "Excessive Agency"
+        }
+      ],
+      "mitre_ttps": [
+        "T1566 - Phishing"
+      ],
+      "remediation": "Review access controls on authentication servers, monitor for automated enumeration patterns, and enforce robust multi-factor authentication policies.",
+      "source_name": "MITRE ATT&CK",
+      "source_url": "https://attack.mitre.org/techniques/T1566/"
+    },
+    {
+      "id": "ctrl-nist-ai-rmf-map-1-0",
+      "label": "Control: MAP-1.0",
+      "node_type": "control",
+      "domain": "domain-grc",
+      "domain_label": "GRC & Regulatory Compliance",
+      "severity": "Info",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T17:50:04Z",
+      "summary": "Mapped security control NIST AI RMF MAP-1.0: Contextualize AI Risks.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [],
+      "controls": [
+        {
+          "framework": "NIST AI RMF",
+          "id": "MAP-1.0",
+          "title": "Contextualize AI Risks"
+        }
+      ],
+      "mitre_ttps": [],
+      "remediation": "Review access controls on authentication servers, monitor for automated enumeration patterns, and enforce robust multi-factor authentication policies.",
+      "source_name": "NIST AI RMF",
+      "source_url": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "issue-weekly-threat-recap-exchange-zero-days-ai",
+      "label": "Weekly Threat Recap: Exchange Zero-Days, AI Attacks, and Exploit Kits",
+      "node_type": "issue",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "High",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T16:12:42Z",
+      "summary": "A weekly security roundup highlights a diverse landscape of active campaigns, including Microsoft Exchange zero-days, iPhone exploit kits, AI-powered attacks, and fake Model Context Protocol (MCP) servers. The incidents demonstrate how low-barrier exploits across everyday software and workflows continue to challenge defenders. Organizations must remain vigilant across multiple threat vectors.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Microsoft Exchange",
+        "iOS"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "ID.RA-01",
+          "title": "Vulnerability Identification"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Monitor threat intelligence feeds and ensure comprehensive patching across email servers, endpoints, and developer tooling.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html"
+    },
+    {
+      "id": "ctrl-nist-csf-2-0-id-ra-01",
+      "label": "Control: ID.RA-01",
+      "node_type": "control",
+      "domain": "domain-grc",
+      "domain_label": "GRC & Regulatory Compliance",
+      "severity": "Info",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T16:12:42Z",
+      "summary": "Mapped security control NIST CSF 2.0 ID.RA-01: Vulnerability Identification.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "ID.RA-01",
+          "title": "Vulnerability Identification"
+        }
+      ],
+      "mitre_ttps": [],
+      "remediation": "Monitor threat intelligence feeds and ensure comprehensive patching across email servers, endpoints, and developer tooling.",
+      "source_name": "NIST CSF 2.0",
+      "source_url": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "issue-addressing-the-detection-gap-exploited-by",
+      "label": "Addressing the Detection Gap Exploited by AI-Driven Attackers",
+      "node_type": "issue",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "Medium",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T13:44:30Z",
+      "summary": "AI-driven attackers are successfully bypassing single-stage security detections by shifting tactics mid-intrusion, operating slowly, and distributing anomalous behavior across separate telemetry streams. Security operations centers must evolve beyond isolated indicators to correlate behaviors across the entire attack chain. Implementing holistic context-aware detection is essential to uncovering sophisticated automated adversaries.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "SIEM",
+        "SOC Detection Systems"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "DE.CM-01",
+          "title": "Monitoring for Anomalous Behavior"
+        }
+      ],
+      "mitre_ttps": [
+        "T1078 - Valid Accounts"
+      ],
+      "remediation": "Enhance SOC detection rules to correlate low-and-slow telemetry anomalies and integrate behavioral analytics across network and endpoint layers.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/the-detection-gap-ai-driven-attackers.html"
+    },
+    {
+      "id": "ttp-t1078",
+      "label": "MITRE T1078 - Valid Accounts",
+      "node_type": "ttp",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "Medium",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T13:44:30Z",
+      "summary": "Adversary technique observed in active threats: T1078 - Valid Accounts.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "SIEM",
+        "SOC Detection Systems"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "DE.CM-01",
+          "title": "Monitoring for Anomalous Behavior"
+        }
+      ],
+      "mitre_ttps": [
+        "T1078 - Valid Accounts"
+      ],
+      "remediation": "Enhance SOC detection rules to correlate low-and-slow telemetry anomalies and integrate behavioral analytics across network and endpoint layers.",
+      "source_name": "MITRE ATT&CK",
+      "source_url": "https://attack.mitre.org/techniques/T1078/"
+    },
+    {
+      "id": "ctrl-nist-csf-2-0-de-cm-01",
+      "label": "Control: DE.CM-01",
+      "node_type": "control",
+      "domain": "domain-grc",
+      "domain_label": "GRC & Regulatory Compliance",
+      "severity": "Info",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T13:44:30Z",
+      "summary": "Mapped security control NIST CSF 2.0 DE.CM-01: Monitoring for Anomalous Behavior.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "DE.CM-01",
+          "title": "Monitoring for Anomalous Behavior"
+        }
+      ],
+      "mitre_ttps": [],
+      "remediation": "Enhance SOC detection rules to correlate low-and-slow telemetry anomalies and integrate behavioral analytics across network and endpoint layers.",
+      "source_name": "NIST CSF 2.0",
+      "source_url": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "issue-cve-2026-125690",
+      "label": "TeamViewer Critical Remote Code Execution Vulnerability CVE-2026-125690",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T12:56:26Z",
+      "summary": "TeamViewer has released critical security updates addressing a vulnerability chain tracked as CVE-2026-125690 with a maximum CVSS score of 10.0. Successful exploitation of this flaw allows unauthenticated remote attackers to execute arbitrary code across a network on affected devices. Immediate patching is strongly advised for all deployments.",
+      "cvss_score": 10.0,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+      "cve_ids": [
+        "CVE-2026-125690"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "TeamViewer all supported platforms"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Configuration and Vulnerability Management"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Upgrade TeamViewer immediately to the latest patched version across all supported platforms.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html"
+    },
+    {
+      "id": "vendor-teamviewer",
+      "label": "Vendor: TeamViewer",
+      "node_type": "vendor",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T12:56:26Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (TeamViewer).",
+      "cvss_score": 10.0,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-125690"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "TeamViewer all supported platforms"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Configuration and Vulnerability Management"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Upgrade TeamViewer immediately to the latest patched version across all supported platforms.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html"
+    },
+    {
+      "id": "issue-nso-group-had-full-access-to-data-gathered",
+      "label": "NSO Group Had Full Access to Data Gathered via Pegasus Spyware in Poland",
+      "node_type": "issue",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "Info",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T11:39:40Z",
+      "summary": "Polish Prime Minister Donald Tusk disclosed that NSO Group retained complete access to private data collected via Pegasus spyware during political espionage against opponents of the former government. The revelations underscore significant privacy and governance risks associated with commercial surveillance vendors. Investigations into the extent of data exposure and political targeting remain ongoing.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Pegasus Spyware"
+      ],
+      "controls": [
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.5.33",
+          "title": "Protection of Records"
+        }
+      ],
+      "mitre_ttps": [
+        "T1588 - Obtain Capabilities"
+      ],
+      "remediation": "Audit organizational mobile device fleets for signs of sophisticated spyware compromise and review threat intelligence regarding commercial surveillance tools.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/polands-pm-says-nso-group-had-full.html"
+    },
+    {
+      "id": "vendor-nso-group",
+      "label": "Vendor: NSO Group",
+      "node_type": "vendor",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "Info",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T11:39:40Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (NSO Group).",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Pegasus Spyware"
+      ],
+      "controls": [
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.5.33",
+          "title": "Protection of Records"
+        }
+      ],
+      "mitre_ttps": [
+        "T1588 - Obtain Capabilities"
+      ],
+      "remediation": "Audit organizational mobile device fleets for signs of sophisticated spyware compromise and review threat intelligence regarding commercial surveillance tools.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/polands-pm-says-nso-group-had-full.html"
+    },
+    {
+      "id": "ctrl-iso-27001-2022-a-5-33",
+      "label": "Control: A.5.33",
+      "node_type": "control",
+      "domain": "domain-grc",
+      "domain_label": "GRC & Regulatory Compliance",
+      "severity": "Info",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T11:39:40Z",
+      "summary": "Mapped security control ISO 27001:2022 A.5.33: Protection of Records.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [],
+      "controls": [
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.5.33",
+          "title": "Protection of Records"
+        }
+      ],
+      "mitre_ttps": [],
+      "remediation": "Audit organizational mobile device fleets for signs of sophisticated spyware compromise and review threat intelligence regarding commercial surveillance tools.",
+      "source_name": "ISO 27001:2022",
+      "source_url": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "issue-patchwork-threat-group-targets-123-organiz",
+      "label": "Patchwork Threat Group Targets 123 Organizations with BADNEWS Backdoor",
+      "node_type": "issue",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "High",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T08:28:10Z",
+      "summary": "The India-nexus threat actor Patchwork (also known as Chinastrats or Dropping Elephant) has been linked to multiple cyber espionage campaigns targeting 123 government, telecommunication, and strategic entities in Pakistan, China, and Sri Lanka. The attacks rely on spear-phishing lures to deploy the BADNEWS backdoor for persistent intelligence gathering. Organizations in the region should verify email security controls and endpoint monitoring.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Windows"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-01",
+          "title": "Audit and Logging"
+        }
+      ],
+      "mitre_ttps": [
+        "T1566 - Phishing",
+        "T1071 - Application Layer Protocol"
+      ],
+      "remediation": "Implement strict email filtering rules to block spear-phishing attachments and deploy endpoint detection mechanisms looking for BADNEWS backdoor signatures.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/patchwork-hackers-target-123.html"
+    },
+    {
+      "id": "ttp-t1071",
+      "label": "MITRE T1071 - Application Layer Protocol",
+      "node_type": "ttp",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "High",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T08:28:10Z",
+      "summary": "Adversary technique observed in active threats: T1071 - Application Layer Protocol.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Windows"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-01",
+          "title": "Audit and Logging"
+        }
+      ],
+      "mitre_ttps": [
+        "T1071 - Application Layer Protocol"
+      ],
+      "remediation": "Implement strict email filtering rules to block spear-phishing attachments and deploy endpoint detection mechanisms looking for BADNEWS backdoor signatures.",
+      "source_name": "MITRE ATT&CK",
+      "source_url": "https://attack.mitre.org/techniques/T1071/"
+    },
+    {
+      "id": "issue-cve-2026-145693-21cec6",
+      "label": "Microsoft Exchange Outlook Web Access Zero-Day CVE-2026-145693 Under Active Attack",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T06:16:21Z",
+      "summary": "Microsoft has warned that a previously unknown zero-day vulnerability in Outlook Web Access for on-premises Microsoft Exchange Server is actively exploited in the wild. Tracked as CVE-2026-145693 with a CVSS score of 9.3, the flaw allows attackers to execute malicious JavaScript within a victim's webmail session when a specially crafted email is opened. No official patch is currently available, requiring administrators to implement mitigating workarounds.",
+      "cvss_score": 9.3,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
+      "cve_ids": [
+        "CVE-2026-145693"
+      ],
+      "cisa_kev": true,
+      "affected_tech": [
+        "Microsoft Exchange Server"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "RS.MI-02",
+          "title": "Mitigation Execution"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Apply Microsoft's recommended mitigations and workarounds for Outlook Web Access immediately until an official security patch is released.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html"
+    },
+    {
+      "id": "ctrl-nist-csf-2-0-rs-mi-02",
+      "label": "Control: RS.MI-02",
+      "node_type": "control",
+      "domain": "domain-grc",
+      "domain_label": "GRC & Regulatory Compliance",
+      "severity": "Info",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T06:16:21Z",
+      "summary": "Mapped security control NIST CSF 2.0 RS.MI-02: Mitigation Execution.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-145693"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "RS.MI-02",
+          "title": "Mitigation Execution"
+        }
+      ],
+      "mitre_ttps": [],
+      "remediation": "Apply Microsoft's recommended mitigations and workarounds for Outlook Web Access immediately until an official security patch is released.",
+      "source_name": "NIST CSF 2.0",
+      "source_url": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "issue-cve-2026-129817",
+      "label": "Apache Submarine Critical API Authentication Bypass Vulnerability",
+      "node_type": "issue",
+      "domain": "domain-ai",
+      "domain_label": "AI & Agentic Security",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T05:42:14Z",
+      "summary": "Apache has disclosed a critical unpatched authentication bypass vulnerability in Apache Submarine, a machine learning platform. Tracked as CVE-2026-129817 with a CVSS score of 9.8, the flaw allows malicious actors to sidestep API access restrictions. Since no official patch is planned, organizations must implement strict network segmentation and compensatory controls.",
+      "cvss_score": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "cve_ids": [
+        "CVE-2026-129817"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Apache Submarine"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-01",
+          "title": "Auditability"
+        },
+        {
+          "framework": "OWASP LLM Top 10",
+          "id": "LLM06:2025",
+          "title": "Excessive Agency"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Restrict external network access to Apache Submarine API endpoints and enforce strict reverse proxy authentication until alternative mitigation guidance is provided.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html"
+    },
+    {
+      "id": "vendor-apache-software-foundation",
+      "label": "Vendor: Apache Software Foundation",
+      "node_type": "vendor",
+      "domain": "domain-ai",
+      "domain_label": "AI & Agentic Security",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T05:42:14Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (Apache Software Foundation).",
+      "cvss_score": 9.8,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-129817"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Apache Submarine"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-01",
+          "title": "Auditability"
+        },
+        {
+          "framework": "OWASP LLM Top 10",
+          "id": "LLM06:2025",
+          "title": "Excessive Agency"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Restrict external network access to Apache Submarine API endpoints and enforce strict reverse proxy authentication until alternative mitigation guidance is provided.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html"
+    },
+    {
+      "id": "issue-lg-energy-solution-suspends-production-fol",
+      "label": "LG Energy Solution Suspends Production Following Cyberattack",
+      "node_type": "issue",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T20:30:40Z",
+      "summary": "LG Energy Solution Co. has suspended production operations across its global manufacturing facilities as a precautionary containment measure following an active cyberattack. The incident highlights ongoing risks to industrial and manufacturing environments from disruptive threat actors. Incident response teams are currently investigating the scope of intrusion and data exfiltration.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Global manufacturing systems"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "RS.RP-01",
+          "title": "Incident Response Plan Execution"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.5.24",
+          "title": "Information security incident management planning and preparation"
+        }
+      ],
+      "mitre_ttps": [
+        "T1489 - Service Stop"
+      ],
+      "remediation": "Execute incident response playbooks, isolate affected manufacturing segments, and engage third-party forensics experts to scope the intrusion.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/"
+    },
+    {
+      "id": "vendor-lg-energy-solution",
+      "label": "Vendor: LG Energy Solution",
+      "node_type": "vendor",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T20:30:40Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (LG Energy Solution).",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Global manufacturing systems"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "RS.RP-01",
+          "title": "Incident Response Plan Execution"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.5.24",
+          "title": "Information security incident management planning and preparation"
+        }
+      ],
+      "mitre_ttps": [
+        "T1489 - Service Stop"
+      ],
+      "remediation": "Execute incident response playbooks, isolate affected manufacturing segments, and engage third-party forensics experts to scope the intrusion.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/"
+    },
+    {
+      "id": "ttp-t1489",
+      "label": "MITRE T1489 - Service Stop",
+      "node_type": "ttp",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T20:30:40Z",
+      "summary": "Adversary technique observed in active threats: T1489 - Service Stop.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Global manufacturing systems"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "RS.RP-01",
+          "title": "Incident Response Plan Execution"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.5.24",
+          "title": "Information security incident management planning and preparation"
+        }
+      ],
+      "mitre_ttps": [
+        "T1489 - Service Stop"
+      ],
+      "remediation": "Execute incident response playbooks, isolate affected manufacturing segments, and engage third-party forensics experts to scope the intrusion.",
+      "source_name": "MITRE ATT&CK",
+      "source_url": "https://attack.mitre.org/techniques/T1489/"
+    },
+    {
+      "id": "ctrl-nist-csf-2-0-rs-rp-01",
+      "label": "Control: RS.RP-01",
+      "node_type": "control",
+      "domain": "domain-grc",
+      "domain_label": "GRC & Regulatory Compliance",
+      "severity": "Info",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T20:30:40Z",
+      "summary": "Mapped security control NIST CSF 2.0 RS.RP-01: Incident Response Plan Execution.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "RS.RP-01",
+          "title": "Incident Response Plan Execution"
+        }
+      ],
+      "mitre_ttps": [],
+      "remediation": "Execute incident response playbooks, isolate affected manufacturing segments, and engage third-party forensics experts to scope the intrusion.",
+      "source_name": "NIST CSF 2.0",
+      "source_url": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "issue-hashicorp-github-compromise-exposes-softwa",
+      "label": "HashiCorp GitHub Compromise Exposes Software Publishing Keys",
+      "node_type": "issue",
+      "domain": "domain-cloud",
+      "domain_label": "Cloud & SaaS Security",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T18:25:28Z",
+      "summary": "Threat actors successfully compromised two HashiCorp bot accounts to execute credential-stealing workflows across 12 repositories, including core Vault and Terraform providers. The breach likely compromised sensitive software release-signing credentials, creating supply chain risks for downstream users. HashiCorp has revoked the compromised credentials and launched an internal investigation.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Terraform",
+        "HashiCorp Vault repositories"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.DS-06",
+          "title": "Integrity Checking"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.33",
+          "title": "Test information"
+        }
+      ],
+      "mitre_ttps": [
+        "T1584 - Compromise Infrastructure"
+      ],
+      "remediation": "Audit GitHub repository workflows, rotate all bot tokens and signing keys, and verify software artifact cryptographic signatures.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/"
+    },
+    {
+      "id": "vendor-hashicorp",
+      "label": "Vendor: HashiCorp",
+      "node_type": "vendor",
+      "domain": "domain-cloud",
+      "domain_label": "Cloud & SaaS Security",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T18:25:28Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (HashiCorp).",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Terraform",
+        "HashiCorp Vault repositories"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.DS-06",
+          "title": "Integrity Checking"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.33",
+          "title": "Test information"
+        }
+      ],
+      "mitre_ttps": [
+        "T1584 - Compromise Infrastructure"
+      ],
+      "remediation": "Audit GitHub repository workflows, rotate all bot tokens and signing keys, and verify software artifact cryptographic signatures.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/"
+    },
+    {
+      "id": "vendor-github",
+      "label": "Vendor: GitHub",
+      "node_type": "vendor",
+      "domain": "domain-cloud",
+      "domain_label": "Cloud & SaaS Security",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T18:25:28Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (GitHub).",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Terraform",
+        "HashiCorp Vault repositories"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.DS-06",
+          "title": "Integrity Checking"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.33",
+          "title": "Test information"
+        }
+      ],
+      "mitre_ttps": [
+        "T1584 - Compromise Infrastructure"
+      ],
+      "remediation": "Audit GitHub repository workflows, rotate all bot tokens and signing keys, and verify software artifact cryptographic signatures.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/"
+    },
+    {
+      "id": "ttp-t1584",
+      "label": "MITRE T1584 - Compromise Infrastructure",
+      "node_type": "ttp",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T18:25:28Z",
+      "summary": "Adversary technique observed in active threats: T1584 - Compromise Infrastructure.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Terraform",
+        "HashiCorp Vault repositories"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.DS-06",
+          "title": "Integrity Checking"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.33",
+          "title": "Test information"
+        }
+      ],
+      "mitre_ttps": [
+        "T1584 - Compromise Infrastructure"
+      ],
+      "remediation": "Audit GitHub repository workflows, rotate all bot tokens and signing keys, and verify software artifact cryptographic signatures.",
+      "source_name": "MITRE ATT&CK",
+      "source_url": "https://attack.mitre.org/techniques/T1584/"
+    },
+    {
+      "id": "ctrl-nist-csf-2-0-pr-ds-06",
+      "label": "Control: PR.DS-06",
+      "node_type": "control",
+      "domain": "domain-grc",
+      "domain_label": "GRC & Regulatory Compliance",
+      "severity": "Info",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T18:25:28Z",
+      "summary": "Mapped security control NIST CSF 2.0 PR.DS-06: Integrity Checking.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.DS-06",
+          "title": "Integrity Checking"
+        }
+      ],
+      "mitre_ttps": [],
+      "remediation": "Audit GitHub repository workflows, rotate all bot tokens and signing keys, and verify software artifact cryptographic signatures.",
+      "source_name": "NIST CSF 2.0",
+      "source_url": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "issue-grand-theft-access-gta-vi-hype-leveraged-i",
+      "label": "Grand Theft Access: GTA VI Hype Leveraged in Cybercrime Campaigns",
+      "node_type": "issue",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "High",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T15:00:10Z",
+      "summary": "Cybercriminals are aggressively weaponizing consumer interest surrounding the upcoming release of Grand Theft Auto VI (GTA VI) to distribute infostealers and remote access trojans (RATs). These malicious lures trick users into downloading fake installers that compromise personal endpoints and exfiltrate corporate credentials stored on shared machines. Organizations must reinforce security awareness training regarding software downloads.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Gaming endpoints",
+        "Consumer software"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AT-01",
+          "title": "Awareness and Training"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.6.3",
+          "title": "Information security awareness, education and training"
+        }
+      ],
+      "mitre_ttps": [
+        "T1204 - User Execution"
+      ],
+      "remediation": "Block unauthorized software installations on corporate endpoints, monitor for infostealer communications, and conduct targeted phishing/social engineering awareness training.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/grand-theft-access-how-gta-vi-became-a-lure-in-a-cybercrime-ecosystem/"
+    },
+    {
+      "id": "vendor-rockstar-games",
+      "label": "Vendor: Rockstar Games",
+      "node_type": "vendor",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "High",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T15:00:10Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (Rockstar Games).",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Gaming endpoints",
+        "Consumer software"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AT-01",
+          "title": "Awareness and Training"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.6.3",
+          "title": "Information security awareness, education and training"
+        }
+      ],
+      "mitre_ttps": [
+        "T1204 - User Execution"
+      ],
+      "remediation": "Block unauthorized software installations on corporate endpoints, monitor for infostealer communications, and conduct targeted phishing/social engineering awareness training.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/grand-theft-access-how-gta-vi-became-a-lure-in-a-cybercrime-ecosystem/"
+    },
+    {
+      "id": "ttp-t1204",
+      "label": "MITRE T1204 - User Execution",
+      "node_type": "ttp",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "High",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T15:00:10Z",
+      "summary": "Adversary technique observed in active threats: T1204 - User Execution.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Gaming endpoints",
+        "Consumer software"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AT-01",
+          "title": "Awareness and Training"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.6.3",
+          "title": "Information security awareness, education and training"
+        }
+      ],
+      "mitre_ttps": [
+        "T1204 - User Execution"
+      ],
+      "remediation": "Block unauthorized software installations on corporate endpoints, monitor for infostealer communications, and conduct targeted phishing/social engineering awareness training.",
+      "source_name": "MITRE ATT&CK",
+      "source_url": "https://attack.mitre.org/techniques/T1204/"
+    },
+    {
+      "id": "ctrl-nist-csf-2-0-pr-at-01",
+      "label": "Control: PR.AT-01",
+      "node_type": "control",
+      "domain": "domain-grc",
+      "domain_label": "GRC & Regulatory Compliance",
+      "severity": "Info",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T15:00:10Z",
+      "summary": "Mapped security control NIST CSF 2.0 PR.AT-01: Awareness and Training.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AT-01",
+          "title": "Awareness and Training"
+        }
+      ],
+      "mitre_ttps": [],
+      "remediation": "Block unauthorized software installations on corporate endpoints, monitor for infostealer communications, and conduct targeted phishing/social engineering awareness training.",
+      "source_name": "NIST CSF 2.0",
+      "source_url": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "issue-doordash-breach-exposes-274-million-email",
+      "label": "DoorDash Breach Exposes 274 Million Email Addresses",
+      "node_type": "issue",
+      "domain": "domain-grc",
+      "domain_label": "GRC & Regulatory Compliance",
+      "severity": "High",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T14:51:42Z",
+      "summary": "Breach notification services have integrated a massive dataset comprising 274 million unique email addresses allegedly leaked during a prior DoorDash security incident. The exposure of such extensive consumer contact records elevates risks of downstream credential stuffing and targeted phishing campaigns. Regulators are likely to scrutinize the scale of data mishandling.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Customer database systems"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "DE.CM-01",
+          "title": "Networks and Environment Monitoring"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.5.33",
+          "title": "Protection of records"
+        }
+      ],
+      "mitre_ttps": [
+        "T1589 - Gather Victim Identity Information"
+      ],
+      "remediation": "Notify affected users, monitor for related credential stuffing attacks, and review database access controls and data retention policies.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/doordash-hack-allegedly-exposed-274-million-email-addresses/"
+    },
+    {
+      "id": "vendor-doordash",
+      "label": "Vendor: DoorDash",
+      "node_type": "vendor",
+      "domain": "domain-grc",
+      "domain_label": "GRC & Regulatory Compliance",
+      "severity": "High",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T14:51:42Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (DoorDash).",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Customer database systems"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "DE.CM-01",
+          "title": "Networks and Environment Monitoring"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.5.33",
+          "title": "Protection of records"
+        }
+      ],
+      "mitre_ttps": [
+        "T1589 - Gather Victim Identity Information"
+      ],
+      "remediation": "Notify affected users, monitor for related credential stuffing attacks, and review database access controls and data retention policies.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/doordash-hack-allegedly-exposed-274-million-email-addresses/"
+    },
+    {
+      "id": "ttp-t1589",
+      "label": "MITRE T1589 - Gather Victim Identity Infor",
+      "node_type": "ttp",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "High",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T14:51:42Z",
+      "summary": "Adversary technique observed in active threats: T1589 - Gather Victim Identity Information.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Customer database systems"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "DE.CM-01",
+          "title": "Networks and Environment Monitoring"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.5.33",
+          "title": "Protection of records"
+        }
+      ],
+      "mitre_ttps": [
+        "T1589 - Gather Victim Identity Information"
+      ],
+      "remediation": "Notify affected users, monitor for related credential stuffing attacks, and review database access controls and data retention policies.",
+      "source_name": "MITRE ATT&CK",
+      "source_url": "https://attack.mitre.org/techniques/T1589/"
+    },
+    {
+      "id": "issue-teamviewer-urges-immediate-patching-for-ma",
+      "label": "TeamViewer Urges Immediate Patching for Max Severity RCE Chain",
+      "node_type": "issue",
+      "domain": "domain-endpoint",
+      "domain_label": "Endpoint & Network",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T12:21:42Z",
+      "summary": "TeamViewer has issued urgent warnings advising customers to immediately apply security patches for a critical vulnerability chain enabling remote code execution (RCE) on unpatched instances. Attackers could exploit the chain to compromise underlying host operating systems. Administrators must prioritize updates across all deployed endpoints.",
+      "cvss_score": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "TeamViewer client and server software"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-02",
+          "title": "Software Maintenance"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of technical vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1210 - Exploitation of Remote Services"
+      ],
+      "remediation": "Update TeamViewer software to the latest patched version across all endpoints immediately.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/"
+    },
+    {
+      "id": "ttp-t1210",
+      "label": "MITRE T1210 - Exploitation of Remote Servi",
+      "node_type": "ttp",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T12:21:42Z",
+      "summary": "Adversary technique observed in active threats: T1210 - Exploitation of Remote Services.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "TeamViewer client and server software"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-02",
+          "title": "Software Maintenance"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of technical vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1210 - Exploitation of Remote Services"
+      ],
+      "remediation": "Update TeamViewer software to the latest patched version across all endpoints immediately.",
+      "source_name": "MITRE ATT&CK",
+      "source_url": "https://attack.mitre.org/techniques/T1210/"
+    },
+    {
+      "id": "issue-nrg-energy-discloses-customer-data-breach",
+      "label": "NRG Energy Discloses Customer Data Breach Incident",
+      "node_type": "issue",
+      "domain": "domain-grc",
+      "domain_label": "GRC & Regulatory Compliance",
+      "severity": "High",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T11:18:27Z",
+      "summary": "Fortune 500 energy provider NRG Energy has formally disclosed a data breach involving the unauthorized access and theft of personal information belonging to its customers. The company is actively working with external cybersecurity investigators to determine the exact extent of data compromised. Regulatory notifications are underway in compliance with applicable mandates.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Customer data management systems"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "RS.CO-02",
+          "title": "Information Sharing"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.5.28",
+          "title": "Collection of evidence"
+        }
+      ],
+      "mitre_ttps": [
+        "T1567 - Exfiltration Over Web Service"
+      ],
+      "remediation": "Provide timely notifications to affected customers, enhance monitoring of customer account portals, and comply with state and federal breach reporting obligations.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information/"
+    },
+    {
+      "id": "vendor-nrg-energy",
+      "label": "Vendor: NRG Energy",
+      "node_type": "vendor",
+      "domain": "domain-grc",
+      "domain_label": "GRC & Regulatory Compliance",
+      "severity": "High",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T11:18:27Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (NRG Energy).",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Customer data management systems"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "RS.CO-02",
+          "title": "Information Sharing"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.5.28",
+          "title": "Collection of evidence"
+        }
+      ],
+      "mitre_ttps": [
+        "T1567 - Exfiltration Over Web Service"
+      ],
+      "remediation": "Provide timely notifications to affected customers, enhance monitoring of customer account portals, and comply with state and federal breach reporting obligations.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information/"
+    },
+    {
+      "id": "ttp-t1567",
+      "label": "MITRE T1567 - Exfiltration Over Web Servic",
+      "node_type": "ttp",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "High",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T11:18:27Z",
+      "summary": "Adversary technique observed in active threats: T1567 - Exfiltration Over Web Service.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Customer data management systems"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "RS.CO-02",
+          "title": "Information Sharing"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.5.28",
+          "title": "Collection of evidence"
+        }
+      ],
+      "mitre_ttps": [
+        "T1567 - Exfiltration Over Web Service"
+      ],
+      "remediation": "Provide timely notifications to affected customers, enhance monitoring of customer account portals, and comply with state and federal breach reporting obligations.",
+      "source_name": "MITRE ATT&CK",
+      "source_url": "https://attack.mitre.org/techniques/T1567/"
+    },
+    {
+      "id": "ctrl-nist-csf-2-0-rs-co-02",
+      "label": "Control: RS.CO-02",
+      "node_type": "control",
+      "domain": "domain-grc",
+      "domain_label": "GRC & Regulatory Compliance",
+      "severity": "Info",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T11:18:27Z",
+      "summary": "Mapped security control NIST CSF 2.0 RS.CO-02: Information Sharing.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "RS.CO-02",
+          "title": "Information Sharing"
+        }
+      ],
+      "mitre_ttps": [],
+      "remediation": "Provide timely notifications to affected customers, enhance monitoring of customer account portals, and comply with state and federal breach reporting obligations.",
+      "source_name": "NIST CSF 2.0",
+      "source_url": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "issue-cve-2026-139934",
+      "label": "CISA Orders Action on Actively Exploited Microsoft Azure API Flaw",
+      "node_type": "issue",
+      "domain": "domain-cloud",
+      "domain_label": "Cloud & SaaS Security",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T09:34:17Z",
+      "summary": "CISA has issued an emergency directive requiring federal agencies to mitigate a critical Microsoft Azure API Management (APIM) vulnerability tracked as CVE-2026-139934. Threat actors are actively exploiting this flaw in the wild to steal sensitive API credentials and compromise cloud environments. Organizations must apply recommended mitigations immediately.",
+      "cvss_score": 9.3,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "cve_ids": [
+        "CVE-2026-139934"
+      ],
+      "cisa_kev": true,
+      "affected_tech": [
+        "Azure API Management (APIM)"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AA-05",
+          "title": "Access Control"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.5.15",
+          "title": "Access control"
+        }
+      ],
+      "mitre_ttps": [
+        "T1539 - Steal Web Session Cookie"
+      ],
+      "remediation": "Apply Microsoft patch guidance for CVE-2026-139934 and rotate all potentially exposed Azure APIM access keys and secrets.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-microsoft-azure-vulnerability-exploited-in-attacks/"
+    },
+    {
+      "id": "ttp-t1539",
+      "label": "MITRE T1539 - Steal Web Session Cookie",
+      "node_type": "ttp",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T09:34:17Z",
+      "summary": "Adversary technique observed in active threats: T1539 - Steal Web Session Cookie.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-139934"
+      ],
+      "cisa_kev": true,
+      "affected_tech": [
+        "Azure API Management (APIM)"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AA-05",
+          "title": "Access Control"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.5.15",
+          "title": "Access control"
+        }
+      ],
+      "mitre_ttps": [
+        "T1539 - Steal Web Session Cookie"
+      ],
+      "remediation": "Apply Microsoft patch guidance for CVE-2026-139934 and rotate all potentially exposed Azure APIM access keys and secrets.",
+      "source_name": "MITRE ATT&CK",
+      "source_url": "https://attack.mitre.org/techniques/T1539/"
+    },
+    {
+      "id": "ctrl-nist-csf-2-0-pr-aa-05",
+      "label": "Control: PR.AA-05",
+      "node_type": "control",
+      "domain": "domain-grc",
+      "domain_label": "GRC & Regulatory Compliance",
+      "severity": "Info",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T09:34:17Z",
+      "summary": "Mapped security control NIST CSF 2.0 PR.AA-05: Access Control.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-139934"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AA-05",
+          "title": "Access Control"
+        }
+      ],
+      "mitre_ttps": [],
+      "remediation": "Apply Microsoft patch guidance for CVE-2026-139934 and rotate all potentially exposed Azure APIM access keys and secrets.",
+      "source_name": "NIST CSF 2.0",
+      "source_url": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "issue-microsoft-warns-of-active-exchange-server",
+      "label": "Microsoft Warns of Active Exchange Server OWA Zero-Day",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "Critical",
+      "date": "2026-12-07",
+      "published_at": "2026-12-07T08:30:41Z",
+      "summary": "Microsoft has issued an advisory and emergency mitigations for a critical Exchange Server zero-day vulnerability currently being exploited in targeted cross-site scripting (XSS) attacks against Outlook Web Access (OWA) users. Attackers leverage the flaw to execute malicious scripts within authenticated user sessions. Administrators must apply emergency URL rewrite rules or security configurations immediately.",
+      "cvss_score": 8.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:N",
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Microsoft Exchange Server",
+        "Outlook Web Access (OWA)"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-01",
+          "title": "Protective Technology"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of technical vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Apply the official Microsoft workaround mitigations for Exchange Server OWA and monitor logs for suspicious script execution.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/"
     }
   ],
   "edges": [
-    { "id": "e-root-vuln", "source": "root", "target": "domain-vuln", "relation": "has_domain", "label": "domain" },
-    { "id": "e-root-ai", "source": "root", "target": "domain-ai", "relation": "has_domain", "label": "domain" },
-    { "id": "e-root-cloud", "source": "root", "target": "domain-cloud", "relation": "has_domain", "label": "domain" },
-    { "id": "e-root-grc", "source": "root", "target": "domain-grc", "relation": "has_domain", "label": "domain" },
-    { "id": "e-root-endpoint", "source": "root", "target": "domain-endpoint", "relation": "has_domain", "label": "domain" },
-    { "id": "e-root-threat", "source": "root", "target": "domain-threat", "relation": "has_domain", "label": "domain" },
-
-    { "id": "e-vuln-48120", "source": "domain-vuln", "target": "issue-cve-2026-48120", "relation": "reports_issue", "label": "advisory" },
-    { "id": "e-vuln-47905", "source": "domain-vuln", "target": "issue-cve-2026-47905", "relation": "reports_issue", "label": "advisory" },
-    { "id": "e-ai-mcp", "source": "domain-ai", "target": "issue-ai-mcp-tool-poisoning", "relation": "reports_issue", "label": "advisory" },
-    { "id": "e-ai-rag", "source": "domain-ai", "target": "issue-ai-rag-exfil", "relation": "reports_issue", "label": "advisory" },
-    { "id": "e-cloud-oauth", "source": "domain-cloud", "target": "issue-cloud-oauth-token-theft", "relation": "reports_issue", "label": "advisory" },
-    { "id": "e-cloud-k8s", "source": "domain-cloud", "target": "issue-cloud-k8s-ingress-cve", "relation": "reports_issue", "label": "advisory" },
-    { "id": "e-grc-nist", "source": "domain-grc", "target": "issue-grc-nist-ai-csf-profile", "relation": "reports_issue", "label": "policy" },
-    { "id": "e-grc-dora", "source": "domain-grc", "target": "issue-grc-dora-incident-sla", "relation": "reports_issue", "label": "policy" },
-    { "id": "e-endpoint-byovd", "source": "domain-endpoint", "target": "issue-endpoint-byovd-edr-killer", "relation": "reports_issue", "label": "advisory" },
-    { "id": "e-endpoint-bgp", "source": "domain-endpoint", "target": "issue-endpoint-bgp-rpki-hijack", "relation": "reports_issue", "label": "advisory" },
-    { "id": "e-threat-velvet", "source": "domain-threat", "target": "issue-threat-velvet-lynx-apt", "relation": "reports_issue", "label": "campaign" },
-
-    { "id": "e-48120-fortinet", "source": "issue-cve-2026-48120", "target": "vendor-fortinet", "relation": "affects_vendor", "label": "affects" },
-    { "id": "e-48120-t1190", "source": "issue-cve-2026-48120", "target": "ttp-t1190", "relation": "uses_ttp", "label": "exploited via" },
-    { "id": "e-48120-ctrl", "source": "issue-cve-2026-48120", "target": "ctrl-nist-pr-ps-01", "relation": "mitigated_by", "label": "mitigated by" },
-
-    { "id": "e-47905-t1190", "source": "issue-cve-2026-47905", "target": "ttp-t1190", "relation": "uses_ttp", "label": "exploited via" },
-    { "id": "e-47905-ctrl", "source": "issue-cve-2026-47905", "target": "ctrl-nist-pr-ps-01", "relation": "mitigated_by", "label": "mitigated by" },
-
-    { "id": "e-velvet-48120", "source": "issue-threat-velvet-lynx-apt", "target": "issue-cve-2026-48120", "relation": "related_to", "label": "exploits" },
-    { "id": "e-velvet-47905", "source": "issue-threat-velvet-lynx-apt", "target": "issue-cve-2026-47905", "relation": "related_to", "label": "exploits" },
-    { "id": "e-velvet-byovd", "source": "issue-threat-velvet-lynx-apt", "target": "issue-endpoint-byovd-edr-killer", "relation": "related_to", "label": "deploys" },
-    { "id": "e-velvet-t1190", "source": "issue-threat-velvet-lynx-apt", "target": "ttp-t1190", "relation": "uses_ttp", "label": "uses TTP" },
-
-    { "id": "e-oauth-ms", "source": "issue-cloud-oauth-token-theft", "target": "vendor-microsoft-entra", "relation": "affects_vendor", "label": "targets" },
-    { "id": "e-byovd-ms", "source": "issue-endpoint-byovd-edr-killer", "target": "vendor-microsoft-entra", "relation": "affects_vendor", "label": "targets OS" },
-
-    { "id": "e-mcp-owasp", "source": "issue-ai-mcp-tool-poisoning", "target": "ctrl-owasp-llm01", "relation": "mitigated_by", "label": "mitigated by" },
-    { "id": "e-rag-owasp", "source": "issue-ai-rag-exfil", "target": "ctrl-owasp-llm01", "relation": "mitigated_by", "label": "mitigated by" },
-    { "id": "e-grc-nist-owasp", "source": "issue-grc-nist-ai-csf-profile", "target": "ctrl-owasp-llm01", "relation": "related_to", "label": "aligns with" }
+    {
+      "id": "e-root-vuln",
+      "source": "root",
+      "target": "domain-vuln",
+      "relation": "has_domain",
+      "label": "domain"
+    },
+    {
+      "id": "e-root-ai",
+      "source": "root",
+      "target": "domain-ai",
+      "relation": "has_domain",
+      "label": "domain"
+    },
+    {
+      "id": "e-root-cloud",
+      "source": "root",
+      "target": "domain-cloud",
+      "relation": "has_domain",
+      "label": "domain"
+    },
+    {
+      "id": "e-root-grc",
+      "source": "root",
+      "target": "domain-grc",
+      "relation": "has_domain",
+      "label": "domain"
+    },
+    {
+      "id": "e-root-endpoint",
+      "source": "root",
+      "target": "domain-endpoint",
+      "relation": "has_domain",
+      "label": "domain"
+    },
+    {
+      "id": "e-root-threat",
+      "source": "root",
+      "target": "domain-threat",
+      "relation": "has_domain",
+      "label": "domain"
+    },
+    {
+      "id": "e-vuln-48120",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-48120",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-vuln-47905",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-47905",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-ai-mcp",
+      "source": "domain-ai",
+      "target": "issue-ai-mcp-tool-poisoning",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-ai-rag",
+      "source": "domain-ai",
+      "target": "issue-ai-rag-exfil",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-cloud-oauth",
+      "source": "domain-cloud",
+      "target": "issue-cloud-oauth-token-theft",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-cloud-k8s",
+      "source": "domain-cloud",
+      "target": "issue-cloud-k8s-ingress-cve",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-grc-nist",
+      "source": "domain-grc",
+      "target": "issue-grc-nist-ai-csf-profile",
+      "relation": "reports_issue",
+      "label": "policy"
+    },
+    {
+      "id": "e-grc-dora",
+      "source": "domain-grc",
+      "target": "issue-grc-dora-incident-sla",
+      "relation": "reports_issue",
+      "label": "policy"
+    },
+    {
+      "id": "e-endpoint-byovd",
+      "source": "domain-endpoint",
+      "target": "issue-endpoint-byovd-edr-killer",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-endpoint-bgp",
+      "source": "domain-endpoint",
+      "target": "issue-endpoint-bgp-rpki-hijack",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-threat-velvet",
+      "source": "domain-threat",
+      "target": "issue-threat-velvet-lynx-apt",
+      "relation": "reports_issue",
+      "label": "campaign"
+    },
+    {
+      "id": "e-48120-fortinet",
+      "source": "issue-cve-2026-48120",
+      "target": "vendor-fortinet",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-48120-t1190",
+      "source": "issue-cve-2026-48120",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "exploited via"
+    },
+    {
+      "id": "e-48120-ctrl",
+      "source": "issue-cve-2026-48120",
+      "target": "ctrl-nist-pr-ps-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-47905-t1190",
+      "source": "issue-cve-2026-47905",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "exploited via"
+    },
+    {
+      "id": "e-47905-ctrl",
+      "source": "issue-cve-2026-47905",
+      "target": "ctrl-nist-pr-ps-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-velvet-48120",
+      "source": "issue-threat-velvet-lynx-apt",
+      "target": "issue-cve-2026-48120",
+      "relation": "related_to",
+      "label": "exploits"
+    },
+    {
+      "id": "e-velvet-47905",
+      "source": "issue-threat-velvet-lynx-apt",
+      "target": "issue-cve-2026-47905",
+      "relation": "related_to",
+      "label": "exploits"
+    },
+    {
+      "id": "e-velvet-byovd",
+      "source": "issue-threat-velvet-lynx-apt",
+      "target": "issue-endpoint-byovd-edr-killer",
+      "relation": "related_to",
+      "label": "deploys"
+    },
+    {
+      "id": "e-velvet-t1190",
+      "source": "issue-threat-velvet-lynx-apt",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-oauth-ms",
+      "source": "issue-cloud-oauth-token-theft",
+      "target": "vendor-microsoft-entra",
+      "relation": "affects_vendor",
+      "label": "targets"
+    },
+    {
+      "id": "e-byovd-ms",
+      "source": "issue-endpoint-byovd-edr-killer",
+      "target": "vendor-microsoft-entra",
+      "relation": "affects_vendor",
+      "label": "targets OS"
+    },
+    {
+      "id": "e-mcp-owasp",
+      "source": "issue-ai-mcp-tool-poisoning",
+      "target": "ctrl-owasp-llm01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-rag-owasp",
+      "source": "issue-ai-rag-exfil",
+      "target": "ctrl-owasp-llm01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-grc-nist-owasp",
+      "source": "issue-grc-nist-ai-csf-profile",
+      "target": "ctrl-owasp-llm01",
+      "relation": "related_to",
+      "label": "aligns with"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-14569-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-145693",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-14569-vendor-microsoft-affects-vend",
+      "source": "issue-cve-2026-145693",
+      "target": "vendor-microsoft",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-14569-ttp-t1190-uses-ttp",
+      "source": "issue-cve-2026-145693",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-14569-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-145693",
+      "target": "ctrl-nist-csf-2-0-pr-ps-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-endpoint-issue-cve-2026-14576-reports-issu",
+      "source": "domain-endpoint",
+      "target": "issue-cve-2026-145767",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-14576-vendor-edimax-affects-vend",
+      "source": "issue-cve-2026-145767",
+      "target": "vendor-edimax",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-14576-ttp-t1190-uses-ttp",
+      "source": "issue-cve-2026-145767",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-14576-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-145767",
+      "target": "ctrl-nist-csf-2-0-pr-pt-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-endpoint-issue-cve-2026-14576-reports-issu",
+      "source": "domain-endpoint",
+      "target": "issue-cve-2026-145768",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-14576-vendor-edimax-affects-vend",
+      "source": "issue-cve-2026-145768",
+      "target": "vendor-edimax",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-14576-ttp-t1190-uses-ttp",
+      "source": "issue-cve-2026-145768",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-14576-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-145768",
+      "target": "ctrl-nist-csf-2-0-pr-pt-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-endpoint-issue-cve-2026-14576-reports-issu",
+      "source": "domain-endpoint",
+      "target": "issue-cve-2026-145769",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-14576-vendor-edimax-affects-vend",
+      "source": "issue-cve-2026-145769",
+      "target": "vendor-edimax",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-14576-ttp-t1190-uses-ttp",
+      "source": "issue-cve-2026-145769",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-14576-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-145769",
+      "target": "ctrl-nist-csf-2-0-pr-pt-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-endpoint-issue-cve-2026-14577-reports-issu",
+      "source": "domain-endpoint",
+      "target": "issue-cve-2026-145770",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-14577-vendor-edimax-affects-vend",
+      "source": "issue-cve-2026-145770",
+      "target": "vendor-edimax",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-14577-ttp-t1190-uses-ttp",
+      "source": "issue-cve-2026-145770",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-14577-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-145770",
+      "target": "ctrl-nist-csf-2-0-pr-pt-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-endpoint-issue-cve-2026-14577-reports-issu",
+      "source": "domain-endpoint",
+      "target": "issue-cve-2026-145771",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-14577-vendor-edimax-affects-vend",
+      "source": "issue-cve-2026-145771",
+      "target": "vendor-edimax",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-14577-ttp-t1190-uses-ttp",
+      "source": "issue-cve-2026-145771",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-14577-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-145771",
+      "target": "ctrl-nist-csf-2-0-pr-pt-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-cloud-issue-cve-2026-10363-reports-issu",
+      "source": "domain-cloud",
+      "target": "issue-cve-2026-103639",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-10363-vendor-genians-affects-vend",
+      "source": "issue-cve-2026-103639",
+      "target": "vendor-genians",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-10363-ttp-t1548-uses-ttp",
+      "source": "issue-cve-2026-103639",
+      "target": "ttp-t1548",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-10363-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-103639",
+      "target": "ctrl-nist-csf-2-0-pr-ac-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-cloud-issue-cve-2026-14470-reports-issu",
+      "source": "domain-cloud",
+      "target": "issue-cve-2026-144700",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-14470-vendor-octopus-deplo-affects-vend",
+      "source": "issue-cve-2026-144700",
+      "target": "vendor-octopus-deploy",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-14470-ttp-t1590-uses-ttp",
+      "source": "issue-cve-2026-144700",
+      "target": "ttp-t1590",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-14470-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-144700",
+      "target": "ctrl-nist-csf-2-0-pr-pt-05",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-endpoint-issue-cve-2026-14346-reports-issu",
+      "source": "domain-endpoint",
+      "target": "issue-cve-2026-143466",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-14346-vendor-linux-affects-vend",
+      "source": "issue-cve-2026-143466",
+      "target": "vendor-linux",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-14346-ttp-t1068-uses-ttp",
+      "source": "issue-cve-2026-143466",
+      "target": "ttp-t1068",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-14346-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-143466",
+      "target": "ctrl-nist-csf-2-0-pr-ps-02",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-endpoint-issue-cve-2026-14347-reports-issu",
+      "source": "domain-endpoint",
+      "target": "issue-cve-2026-143471",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-14347-vendor-linux-affects-vend",
+      "source": "issue-cve-2026-143471",
+      "target": "vendor-linux",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-14347-ttp-t1068-uses-ttp",
+      "source": "issue-cve-2026-143471",
+      "target": "ttp-t1068",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-14347-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-143471",
+      "target": "ctrl-nist-csf-2-0-pr-ps-02",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-endpoint-issue-cve-2026-14347-reports-issu",
+      "source": "domain-endpoint",
+      "target": "issue-cve-2026-143475",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-14347-vendor-linux-affects-vend",
+      "source": "issue-cve-2026-143475",
+      "target": "vendor-linux",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-14347-ttp-t1068-uses-ttp",
+      "source": "issue-cve-2026-143475",
+      "target": "ttp-t1068",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-14347-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-143475",
+      "target": "ctrl-nist-csf-2-0-pr-ps-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-endpoint-issue-cve-2026-14347-reports-issu",
+      "source": "domain-endpoint",
+      "target": "issue-cve-2026-143477",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-14347-vendor-linux-affects-vend",
+      "source": "issue-cve-2026-143477",
+      "target": "vendor-linux",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-14347-ttp-t1202-uses-ttp",
+      "source": "issue-cve-2026-143477",
+      "target": "ttp-t1202",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-14347-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-143477",
+      "target": "ctrl-nist-csf-2-0-pr-ps-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-endpoint-issue-cve-2026-14348-reports-issu",
+      "source": "domain-endpoint",
+      "target": "issue-cve-2026-143480",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-14348-vendor-linux-affects-vend",
+      "source": "issue-cve-2026-143480",
+      "target": "vendor-linux",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-14348-ttp-t1202-uses-ttp",
+      "source": "issue-cve-2026-143480",
+      "target": "ttp-t1202",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-14348-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-143480",
+      "target": "ctrl-nist-csf-2-0-pr-ps-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-ai-issue-ai-assisted-th-reports-issu",
+      "source": "domain-ai",
+      "target": "issue-ai-assisted-threat-actor-breaches-apereo-c",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-ai-assisted-th-vendor-apereo-affects-vend",
+      "source": "issue-ai-assisted-threat-actor-breaches-apereo-c",
+      "target": "vendor-apereo",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-ai-assisted-th-ttp-t1588-uses-ttp",
+      "source": "issue-ai-assisted-threat-actor-breaches-apereo-c",
+      "target": "ttp-t1588",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-ai-assisted-th-ttp-t1566-uses-ttp",
+      "source": "issue-ai-assisted-threat-actor-breaches-apereo-c",
+      "target": "ttp-t1566",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-ai-assisted-th-ctrl-nist-ai-rmf-map-mitigated-by",
+      "source": "issue-ai-assisted-threat-actor-breaches-apereo-c",
+      "target": "ctrl-nist-ai-rmf-map-1-0",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-threat-issue-weekly-threat-reports-issu",
+      "source": "domain-threat",
+      "target": "issue-weekly-threat-recap-exchange-zero-days-ai",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-weekly-threat-vendor-microsoft-affects-vend",
+      "source": "issue-weekly-threat-recap-exchange-zero-days-ai",
+      "target": "vendor-microsoft",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-weekly-threat-ttp-t1190-uses-ttp",
+      "source": "issue-weekly-threat-recap-exchange-zero-days-ai",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-weekly-threat-ctrl-nist-csf-2-0-id-mitigated-by",
+      "source": "issue-weekly-threat-recap-exchange-zero-days-ai",
+      "target": "ctrl-nist-csf-2-0-id-ra-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-threat-issue-addressing-the-reports-issu",
+      "source": "domain-threat",
+      "target": "issue-addressing-the-detection-gap-exploited-by",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-addressing-the-ttp-t1078-uses-ttp",
+      "source": "issue-addressing-the-detection-gap-exploited-by",
+      "target": "ttp-t1078",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-addressing-the-ctrl-nist-csf-2-0-de-mitigated-by",
+      "source": "issue-addressing-the-detection-gap-exploited-by",
+      "target": "ctrl-nist-csf-2-0-de-cm-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-12569-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-125690",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-12569-vendor-teamviewer-affects-vend",
+      "source": "issue-cve-2026-125690",
+      "target": "vendor-teamviewer",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-12569-ttp-t1190-uses-ttp",
+      "source": "issue-cve-2026-125690",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-12569-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-125690",
+      "target": "ctrl-nist-csf-2-0-pr-ps-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-threat-issue-nso-group-had-reports-issu",
+      "source": "domain-threat",
+      "target": "issue-nso-group-had-full-access-to-data-gathered",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-nso-group-had-vendor-nso-group-affects-vend",
+      "source": "issue-nso-group-had-full-access-to-data-gathered",
+      "target": "vendor-nso-group",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-nso-group-had-ttp-t1588-uses-ttp",
+      "source": "issue-nso-group-had-full-access-to-data-gathered",
+      "target": "ttp-t1588",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-nso-group-had-ctrl-iso-27001-2022-mitigated-by",
+      "source": "issue-nso-group-had-full-access-to-data-gathered",
+      "target": "ctrl-iso-27001-2022-a-5-33",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-threat-issue-patchwork-thre-reports-issu",
+      "source": "domain-threat",
+      "target": "issue-patchwork-threat-group-targets-123-organiz",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-patchwork-thre-ttp-t1566-uses-ttp",
+      "source": "issue-patchwork-threat-group-targets-123-organiz",
+      "target": "ttp-t1566",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-patchwork-thre-ttp-t1071-uses-ttp",
+      "source": "issue-patchwork-threat-group-targets-123-organiz",
+      "target": "ttp-t1071",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-patchwork-thre-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-patchwork-threat-group-targets-123-organiz",
+      "target": "ctrl-nist-csf-2-0-pr-pt-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-14569-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-145693-21cec6",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-14569-vendor-microsoft-affects-vend",
+      "source": "issue-cve-2026-145693-21cec6",
+      "target": "vendor-microsoft",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-14569-ttp-t1190-uses-ttp",
+      "source": "issue-cve-2026-145693-21cec6",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-14569-ctrl-nist-csf-2-0-rs-mitigated-by",
+      "source": "issue-cve-2026-145693-21cec6",
+      "target": "ctrl-nist-csf-2-0-rs-mi-02",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-ai-issue-cve-2026-12981-reports-issu",
+      "source": "domain-ai",
+      "target": "issue-cve-2026-129817",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-12981-vendor-apache-softwa-affects-vend",
+      "source": "issue-cve-2026-129817",
+      "target": "vendor-apache-software-foundation",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-12981-ttp-t1190-uses-ttp",
+      "source": "issue-cve-2026-129817",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-12981-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-129817",
+      "target": "ctrl-nist-csf-2-0-pr-pt-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-threat-issue-lg-energy-solu-reports-issu",
+      "source": "domain-threat",
+      "target": "issue-lg-energy-solution-suspends-production-fol",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-lg-energy-solu-vendor-lg-energy-sol-affects-vend",
+      "source": "issue-lg-energy-solution-suspends-production-fol",
+      "target": "vendor-lg-energy-solution",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-lg-energy-solu-ttp-t1489-uses-ttp",
+      "source": "issue-lg-energy-solution-suspends-production-fol",
+      "target": "ttp-t1489",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-lg-energy-solu-ctrl-nist-csf-2-0-rs-mitigated-by",
+      "source": "issue-lg-energy-solution-suspends-production-fol",
+      "target": "ctrl-nist-csf-2-0-rs-rp-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-cloud-issue-hashicorp-gith-reports-issu",
+      "source": "domain-cloud",
+      "target": "issue-hashicorp-github-compromise-exposes-softwa",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-hashicorp-gith-vendor-hashicorp-affects-vend",
+      "source": "issue-hashicorp-github-compromise-exposes-softwa",
+      "target": "vendor-hashicorp",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-hashicorp-gith-vendor-github-affects-vend",
+      "source": "issue-hashicorp-github-compromise-exposes-softwa",
+      "target": "vendor-github",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-hashicorp-gith-ttp-t1584-uses-ttp",
+      "source": "issue-hashicorp-github-compromise-exposes-softwa",
+      "target": "ttp-t1584",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-hashicorp-gith-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-hashicorp-github-compromise-exposes-softwa",
+      "target": "ctrl-nist-csf-2-0-pr-ds-06",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-threat-issue-grand-theft-ac-reports-issu",
+      "source": "domain-threat",
+      "target": "issue-grand-theft-access-gta-vi-hype-leveraged-i",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-grand-theft-ac-vendor-rockstar-game-affects-vend",
+      "source": "issue-grand-theft-access-gta-vi-hype-leveraged-i",
+      "target": "vendor-rockstar-games",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-grand-theft-ac-ttp-t1204-uses-ttp",
+      "source": "issue-grand-theft-access-gta-vi-hype-leveraged-i",
+      "target": "ttp-t1204",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-grand-theft-ac-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-grand-theft-access-gta-vi-hype-leveraged-i",
+      "target": "ctrl-nist-csf-2-0-pr-at-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-grc-issue-doordash-breac-reports-issu",
+      "source": "domain-grc",
+      "target": "issue-doordash-breach-exposes-274-million-email",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-doordash-breac-vendor-doordash-affects-vend",
+      "source": "issue-doordash-breach-exposes-274-million-email",
+      "target": "vendor-doordash",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-doordash-breac-ttp-t1589-uses-ttp",
+      "source": "issue-doordash-breach-exposes-274-million-email",
+      "target": "ttp-t1589",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-doordash-breac-ctrl-nist-csf-2-0-de-mitigated-by",
+      "source": "issue-doordash-breach-exposes-274-million-email",
+      "target": "ctrl-nist-csf-2-0-de-cm-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-endpoint-issue-teamviewer-urg-reports-issu",
+      "source": "domain-endpoint",
+      "target": "issue-teamviewer-urges-immediate-patching-for-ma",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-teamviewer-urg-vendor-teamviewer-affects-vend",
+      "source": "issue-teamviewer-urges-immediate-patching-for-ma",
+      "target": "vendor-teamviewer",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-teamviewer-urg-ttp-t1210-uses-ttp",
+      "source": "issue-teamviewer-urges-immediate-patching-for-ma",
+      "target": "ttp-t1210",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-teamviewer-urg-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-teamviewer-urges-immediate-patching-for-ma",
+      "target": "ctrl-nist-csf-2-0-pr-ps-02",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-grc-issue-nrg-energy-dis-reports-issu",
+      "source": "domain-grc",
+      "target": "issue-nrg-energy-discloses-customer-data-breach",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-nrg-energy-dis-vendor-nrg-energy-affects-vend",
+      "source": "issue-nrg-energy-discloses-customer-data-breach",
+      "target": "vendor-nrg-energy",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-nrg-energy-dis-ttp-t1567-uses-ttp",
+      "source": "issue-nrg-energy-discloses-customer-data-breach",
+      "target": "ttp-t1567",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-nrg-energy-dis-ctrl-nist-csf-2-0-rs-mitigated-by",
+      "source": "issue-nrg-energy-discloses-customer-data-breach",
+      "target": "ctrl-nist-csf-2-0-rs-co-02",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-cloud-issue-cve-2026-13993-reports-issu",
+      "source": "domain-cloud",
+      "target": "issue-cve-2026-139934",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-13993-vendor-microsoft-affects-vend",
+      "source": "issue-cve-2026-139934",
+      "target": "vendor-microsoft",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-13993-ttp-t1539-uses-ttp",
+      "source": "issue-cve-2026-139934",
+      "target": "ttp-t1539",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-13993-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-139934",
+      "target": "ctrl-nist-csf-2-0-pr-aa-05",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-microsoft-warn-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-microsoft-warns-of-active-exchange-server",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-microsoft-warn-vendor-microsoft-affects-vend",
+      "source": "issue-microsoft-warns-of-active-exchange-server",
+      "target": "vendor-microsoft",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-microsoft-warn-ttp-t1190-uses-ttp",
+      "source": "issue-microsoft-warns-of-active-exchange-server",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-microsoft-warn-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-microsoft-warns-of-active-exchange-server",
+      "target": "ctrl-nist-csf-2-0-pr-pt-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-issue-cve-2026-48120-issue-threat-velvet-related-to",
+      "source": "issue-cve-2026-48120",
+      "target": "issue-threat-velvet-lynx-apt",
+      "relation": "related_to",
+      "label": "shared CVE"
+    },
+    {
+      "id": "e-issue-cve-2026-47905-issue-threat-velvet-related-to",
+      "source": "issue-cve-2026-47905",
+      "target": "issue-threat-velvet-lynx-apt",
+      "relation": "related_to",
+      "label": "shared CVE"
+    },
+    {
+      "id": "e-issue-cve-2026-14569-issue-cve-2026-14569-related-to",
+      "source": "issue-cve-2026-145693",
+      "target": "issue-cve-2026-145693-21cec6",
+      "relation": "related_to",
+      "label": "shared CVE"
+    }
   ]
 }
