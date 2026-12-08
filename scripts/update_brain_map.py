@@ -390,6 +390,8 @@ For every item:
 DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
 FALLBACK_GEMINI_MODELS = (
     "gemini-3.5-flash-lite",
+    "gemini-3.5-flash",
+    "gemini-3-flash",
     "gemini-3-flash-preview",
     "gemini-2.5-flash-lite",
     "gemini-2.5-flash",
@@ -400,10 +402,11 @@ def _generate_batch_with_retry(
     client: genai.Client,
     contents: str,
     model_candidates: list[str],
-    max_retries_per_model: int = 3,
+    max_retries_per_model: int = 5,
 ) -> Any:
+    primary_error: Optional[Exception] = None
     last_error: Optional[Exception] = None
-    for candidate in model_candidates:
+    for idx, candidate in enumerate(model_candidates):
         for attempt in range(1, max_retries_per_model + 1):
             try:
                 return client.models.generate_content(
@@ -418,13 +421,15 @@ def _generate_batch_with_retry(
                 )
             except (genai_errors.ServerError, genai_errors.ClientError) as exc:
                 last_error = exc
+                if idx == 0:
+                    primary_error = exc
                 code = getattr(exc, "code", None)
                 if code == 404:
                     logger.warning("Model %s returned 404 NOT_FOUND; trying next fallback model.", candidate)
                     break
                 if code in (429, 500, 502, 503, 504) or isinstance(exc, genai_errors.ServerError):
                     if attempt < max_retries_per_model:
-                        delay = (2 ** attempt) * 3 + random.uniform(0.5, 2.0)
+                        delay = min(45.0, (2 ** attempt) * 2.5) + random.uniform(0.5, 2.0)
                         logger.warning(
                             "Transient API error (%s) on %s (attempt %d/%d); retrying in %.1fs...",
                             code or type(exc).__name__,
@@ -438,6 +443,8 @@ def _generate_batch_with_retry(
                     logger.warning("Model %s failed after %d attempts (%s); trying fallback if available.", candidate, max_retries_per_model, exc)
                     break
                 raise
+    if primary_error and getattr(last_error, "code", None) == 404:
+        raise primary_error
     if last_error:
         raise last_error
     raise RuntimeError("No Gemini model candidates available.")
@@ -447,16 +454,19 @@ def classify_with_gemini(
     raw_items: list[dict[str, Any]],
     api_key: str,
     model_name: str = DEFAULT_GEMINI_MODEL,
-    batch_size: int = 10,
+    batch_size: int = 15,
 ) -> list[ClassifiedAdvisory]:
     if not raw_items:
         return []
 
     client = genai.Client(api_key=api_key)
     classified: list[ClassifiedAdvisory] = []
+    first_error: Optional[Exception] = None
     model_candidates = list(dict.fromkeys([model_name, *FALLBACK_GEMINI_MODELS]))
 
     for idx in range(0, len(raw_items), batch_size):
+        if idx > 0:
+            time.sleep(2.0)
         batch = raw_items[idx : idx + batch_size]
         prompt_payload = [
             {
@@ -474,14 +484,25 @@ def classify_with_gemini(
         ]
 
         logger.info("Classifying batch of %d items via %s...", len(batch), model_candidates[0])
-        response = _generate_batch_with_retry(
-            client=client,
-            contents=(
-                "Analyze and classify the following cybersecurity advisories into the structured schema:\n"
-                + json.dumps(prompt_payload, indent=2)
-            ),
-            model_candidates=model_candidates,
-        )
+        try:
+            response = _generate_batch_with_retry(
+                client=client,
+                contents=(
+                    "Analyze and classify the following cybersecurity advisories into the structured schema:\n"
+                    + json.dumps(prompt_payload, indent=2)
+                ),
+                model_candidates=model_candidates,
+            )
+        except Exception as exc:
+            if first_error is None:
+                first_error = exc
+            logger.warning(
+                "Batch starting at index %d failed (%s); continuing with %d classified items so far.",
+                idx,
+                exc,
+                len(classified),
+            )
+            continue
 
         parsed_batch: Optional[ClassifiedAdvisoryBatch] = getattr(response, "parsed", None)
         if parsed_batch is None and response.text:
@@ -489,6 +510,9 @@ def classify_with_gemini(
 
         if parsed_batch and parsed_batch.items:
             classified.extend(parsed_batch.items)
+
+    if not classified and first_error is not None:
+        raise first_error
 
     return classified
 
