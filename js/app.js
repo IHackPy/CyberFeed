@@ -2,22 +2,42 @@
   'use strict';
 
   const DATA_URL = 'public/data/brain-map.json';
+  const THEME_STORAGE_KEY = 'cyberfeed-theme';
 
   const DOMAIN_COLORS = {
-    'root': '#38bdf8',
-    'domain-vuln': '#f43f5e',
-    'domain-ai': '#a855f7',
-    'domain-cloud': '#06b6d4',
-    'domain-grc': '#14b8a6',
-    'domain-endpoint': '#f97316',
-    'domain-threat': '#ec4899'
+    dark: {
+      'root': '#38bdf8',
+      'domain-vuln': '#f43f5e',
+      'domain-ai': '#a855f7',
+      'domain-cloud': '#06b6d4',
+      'domain-grc': '#14b8a6',
+      'domain-endpoint': '#f97316',
+      'domain-threat': '#ec4899'
+    },
+    light: {
+      'root': '#0284c7',
+      'domain-vuln': '#e11d48',
+      'domain-ai': '#7c3aed',
+      'domain-cloud': '#0891b2',
+      'domain-grc': '#0d9488',
+      'domain-endpoint': '#ea580c',
+      'domain-threat': '#db2777'
+    }
   };
 
   const SEVERITY_COLORS = {
-    Critical: '#f43f5e',
-    High: '#f97316',
-    Medium: '#eab308',
-    Info: '#38bdf8'
+    dark: {
+      Critical: '#f43f5e',
+      High: '#f97316',
+      Medium: '#eab308',
+      Info: '#38bdf8'
+    },
+    light: {
+      Critical: '#e11d48',
+      High: '#ea580c',
+      Medium: '#ca8a04',
+      Info: '#0284c7'
+    }
   };
 
   // Angles in radians for balanced 16:9 radial brain map
@@ -36,6 +56,7 @@
   const state = {
     raw: null,
     cy: null,
+    theme: 'dark',            // 'dark' | 'light'
     viewMode: 'radial',       // 'radial' | 'tree' | 'graph'
     entityMode: 'focused',    // 'focused' | 'all'
     severityFilter: 'All',
@@ -59,6 +80,10 @@
     btnRadialView: document.getElementById('btn-radial-view'),
     btnTreeView: document.getElementById('btn-tree-view'),
     btnGraphView: document.getElementById('btn-graph-view'),
+    btnThemeToggle: document.getElementById('btn-theme-toggle'),
+    themeIconSun: document.getElementById('theme-icon-sun'),
+    themeIconMoon: document.getElementById('theme-icon-moon'),
+    themeToggleLabel: document.getElementById('theme-toggle-label'),
     btnZoomIn: document.getElementById('btn-zoom-in'),
     btnZoomOut: document.getElementById('btn-zoom-out'),
     btnFit: document.getElementById('btn-fit'),
@@ -506,6 +531,21 @@
   }
 
   function getNodeColor(node) {
+    if (state.theme === 'light') {
+      if (node.node_type === 'root') return '#e0f2fe';
+      if (node.node_type === 'domain') return '#ffffff';
+      if (node.node_type === 'vendor') return '#f3e8ff';
+      if (node.node_type === 'ttp') return '#fce7f3';
+      if (node.node_type === 'control') return '#ccfbf1';
+
+      switch (node.severity) {
+        case 'Critical': return '#ffe4e6';
+        case 'High': return '#ffedd5';
+        case 'Medium': return '#fef3c7';
+        default: return '#e0f2fe';
+      }
+    }
+
     if (node.node_type === 'root') return '#0c233c';
     if (node.node_type === 'domain') return '#131f38';
     if (node.node_type === 'vendor') return '#2e1647';
@@ -521,33 +561,46 @@
   }
 
   function getNodeBorder(node) {
-    if (node.node_type === 'root') return '#38bdf8';
-    if (node.node_type === 'domain') return DOMAIN_COLORS[node.id] || '#818cf8';
-    if (node.node_type === 'vendor') return '#a855f7';
-    if (node.node_type === 'ttp') return '#ec4899';
-    if (node.node_type === 'control') return '#14b8a6';
-    return SEVERITY_COLORS[node.severity] || '#38bdf8';
+    const domPalette = DOMAIN_COLORS[state.theme];
+    const sevPalette = SEVERITY_COLORS[state.theme];
+    if (node.node_type === 'root') return domPalette.root;
+    if (node.node_type === 'domain') return domPalette[node.id] || '#6366f1';
+    if (node.node_type === 'vendor') return state.theme === 'light' ? '#7c3aed' : '#a855f7';
+    if (node.node_type === 'ttp') return state.theme === 'light' ? '#db2777' : '#ec4899';
+    if (node.node_type === 'control') return state.theme === 'light' ? '#0d9488' : '#14b8a6';
+    return sevPalette[node.severity] || sevPalette.Info;
   }
 
   function getCytoscapeStyles() {
     const isGraph = state.viewMode === 'graph';
+    const isLight = state.theme === 'light';
+    const labelColor = isLight ? '#0f172a' : '#e2e8f0';
+    const labelBg = isLight ? '#f1f5f9' : '#070b14';
+    const rootText = isLight ? '#0c4a6e' : '#f8fafc';
+    const domainText = isLight ? '#0f172a' : '#f1f5f9';
+    const edgeBase = isLight ? 'rgba(71, 85, 105, 0.34)' : 'rgba(148, 163, 184, 0.25)';
+    const edgeArrow = isLight ? 'rgba(71, 85, 105, 0.5)' : 'rgba(148, 163, 184, 0.38)';
+    const edgeDomain = isLight ? 'rgba(2, 132, 199, 0.48)' : 'rgba(56, 189, 248, 0.42)';
+    const edgeIssue = isLight ? 'rgba(71, 85, 105, 0.34)' : 'rgba(148, 163, 184, 0.28)';
+    const accent = isLight ? '#0284c7' : '#38bdf8';
+
     return [
       {
         selector: 'node',
         style: {
           'label': 'data(displayLabel)',
-          'color': '#e2e8f0',
+          'color': labelColor,
           'font-family': 'Inter, sans-serif',
           'font-size': '11px',
-          'font-weight': '500',
+          'font-weight': isLight ? '600' : '500',
           'text-valign': isGraph ? 'bottom' : 'data(labelValign)',
           'text-halign': isGraph ? 'center' : 'data(labelHalign)',
           'text-margin-x': 'data(marginX)',
           'text-margin-y': 'data(marginY)',
           'text-wrap': 'wrap',
           'text-max-width': '165px',
-          'text-background-color': '#070b14',
-          'text-background-opacity': 0.85,
+          'text-background-color': labelBg,
+          'text-background-opacity': 0.88,
           'text-background-padding': '3px',
           'text-background-shape': 'roundrectangle',
           'background-color': 'data(color)',
@@ -573,10 +626,10 @@
           'text-margin-x': 0,
           'text-margin-y': 0,
           'text-background-opacity': 0,
-          'color': '#f8fafc',
-          'shadow-blur': 22,
-          'shadow-color': '#38bdf8',
-          'shadow-opacity': 0.35
+          'color': rootText,
+          'shadow-blur': isLight ? 14 : 22,
+          'shadow-color': accent,
+          'shadow-opacity': isLight ? 0.2 : 0.35
         }
       },
       {
@@ -594,7 +647,7 @@
           'text-margin-y': 0,
           'text-max-width': '195px',
           'text-background-opacity': 0,
-          'color': '#f1f5f9'
+          'color': domainText
         }
       },
       {
@@ -616,7 +669,7 @@
       {
         selector: 'node[node_type="issue"][?cisa_kev]',
         style: {
-          'border-color': '#fb7185',
+          'border-color': isLight ? '#e11d48' : '#fb7185',
           'border-width': 3.5
         }
       },
@@ -627,7 +680,7 @@
           'width': 18,
           'height': 18,
           'font-size': '10px',
-          'color': '#d8b4fe'
+          'color': isLight ? '#6b21a8' : '#d8b4fe'
         }
       },
       {
@@ -637,7 +690,7 @@
           'width': 18,
           'height': 18,
           'font-size': '10px',
-          'color': '#f9a8d4'
+          'color': isLight ? '#9d174d' : '#f9a8d4'
         }
       },
       {
@@ -647,15 +700,15 @@
           'width': 18,
           'height': 18,
           'font-size': '10px',
-          'color': '#99f6e4'
+          'color': isLight ? '#115e59' : '#99f6e4'
         }
       },
       {
         selector: 'edge',
         style: {
           'width': 1.4,
-          'line-color': 'rgba(148, 163, 184, 0.25)',
-          'target-arrow-color': 'rgba(148, 163, 184, 0.38)',
+          'line-color': edgeBase,
+          'target-arrow-color': edgeArrow,
           'target-arrow-shape': isGraph ? 'triangle' : 'none',
           'arrow-scale': 0.75,
           'curve-style': 'bezier'
@@ -665,56 +718,56 @@
         selector: 'edge[relation="has_domain"]',
         style: {
           'width': 2.2,
-          'line-color': 'rgba(56, 189, 248, 0.42)'
+          'line-color': edgeDomain
         }
       },
       {
         selector: 'edge[relation="reports_issue"]',
         style: {
           'width': 1.5,
-          'line-color': 'rgba(148, 163, 184, 0.28)'
+          'line-color': edgeIssue
         }
       },
       {
         selector: 'edge[relation="related_to"]',
         style: {
           'line-style': 'dashed',
-          'line-color': 'rgba(244, 63, 94, 0.52)',
-          'target-arrow-color': 'rgba(244, 63, 94, 0.72)',
+          'line-color': isLight ? 'rgba(225, 29, 72, 0.52)' : 'rgba(244, 63, 94, 0.52)',
+          'target-arrow-color': isLight ? 'rgba(225, 29, 72, 0.75)' : 'rgba(244, 63, 94, 0.72)',
           'label': 'data(label)',
           'font-size': '9px',
-          'color': '#fda4af',
+          'color': isLight ? '#be123c' : '#fda4af',
           'text-rotation': 'autorotate',
-          'text-background-color': '#070b14',
-          'text-background-opacity': 0.85,
+          'text-background-color': labelBg,
+          'text-background-opacity': 0.88,
           'text-background-padding': '2px'
         }
       },
       {
         selector: 'edge[relation="mitigated_by"]',
         style: {
-          'line-color': 'rgba(20, 184, 166, 0.45)',
-          'target-arrow-color': 'rgba(20, 184, 166, 0.7)'
+          'line-color': isLight ? 'rgba(13, 148, 136, 0.55)' : 'rgba(20, 184, 166, 0.45)',
+          'target-arrow-color': isLight ? 'rgba(13, 148, 136, 0.8)' : 'rgba(20, 184, 166, 0.7)'
         }
       },
       {
         selector: 'edge[relation="uses_ttp"]',
         style: {
-          'line-color': 'rgba(236, 72, 153, 0.45)',
-          'target-arrow-color': 'rgba(236, 72, 153, 0.7)'
+          'line-color': isLight ? 'rgba(219, 39, 119, 0.55)' : 'rgba(236, 72, 153, 0.45)',
+          'target-arrow-color': isLight ? 'rgba(219, 39, 119, 0.8)' : 'rgba(236, 72, 153, 0.7)'
         }
       },
       {
         selector: 'edge[relation="affects_vendor"]',
         style: {
-          'line-color': 'rgba(168, 85, 247, 0.45)',
-          'target-arrow-color': 'rgba(168, 85, 247, 0.7)'
+          'line-color': isLight ? 'rgba(124, 58, 237, 0.55)' : 'rgba(168, 85, 247, 0.45)',
+          'target-arrow-color': isLight ? 'rgba(124, 58, 237, 0.8)' : 'rgba(168, 85, 247, 0.7)'
         }
       },
       {
         selector: '.dimmed',
         style: {
-          'opacity': 0.14
+          'opacity': isLight ? 0.2 : 0.14
         }
       },
       {
@@ -730,15 +783,15 @@
         style: {
           'opacity': 1,
           'width': 2.6,
-          'line-color': '#38bdf8',
-          'target-arrow-color': '#38bdf8',
+          'line-color': accent,
+          'target-arrow-color': accent,
           'z-index': 98
         }
       },
       {
         selector: 'node:selected',
         style: {
-          'border-color': '#ffffff',
+          'border-color': isLight ? '#0f172a' : '#ffffff',
           'border-width': 3.5
         }
       }
@@ -1180,7 +1233,9 @@
     dom.drawer.classList.add('closed');
     dom.drawer.setAttribute('aria-hidden', 'true');
     setTimeout(() => {
-      if (state.cy) state.cy.resize();
+      if (!state.cy) return;
+      state.cy.resize();
+      state.cy.animate({ fit: { padding: 46 }, duration: 200 });
     }, 220);
   }
 
@@ -1216,7 +1271,44 @@
     renderGraph();
   }
 
+  function applyTheme(theme, { reRender = false } = {}) {
+    state.theme = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = state.theme;
+
+    const isLight = state.theme === 'light';
+    if (dom.themeIconSun && dom.themeIconMoon && dom.themeToggleLabel && dom.btnThemeToggle) {
+      dom.themeIconSun.classList.toggle('hidden', !isLight);
+      dom.themeIconMoon.classList.toggle('hidden', isLight);
+      dom.themeToggleLabel.textContent = isLight ? 'Light' : 'Dark';
+      dom.btnThemeToggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+    }
+
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, state.theme);
+    } catch (_) { /* ignore storage errors */ }
+
+    if (reRender && state.cy) {
+      renderGraph({ preserveViewport: true });
+    }
+  }
+
+  function loadInitialTheme() {
+    try {
+      const saved = localStorage.getItem(THEME_STORAGE_KEY);
+      if (saved === 'light' || saved === 'dark') {
+        return saved;
+      }
+    } catch (_) { /* ignore storage errors */ }
+    return 'dark';
+  }
+
   function bindEvents() {
+    if (dom.btnThemeToggle) {
+      dom.btnThemeToggle.addEventListener('click', () => {
+        applyTheme(state.theme === 'dark' ? 'light' : 'dark', { reRender: true });
+      });
+    }
+
     dom.btnRadialView.addEventListener('click', () => setViewMode('radial'));
     dom.btnTreeView.addEventListener('click', () => setViewMode('tree'));
     dom.btnGraphView.addEventListener('click', () => setViewMode('graph'));
@@ -1322,6 +1414,7 @@
   }
 
   async function init() {
+    applyTheme(loadInitialTheme());
     registerCytoscapePlugins();
     bindEvents();
 
