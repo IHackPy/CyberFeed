@@ -49,7 +49,7 @@
       "domain_label": "Cybersecurity Landscape",
       "severity": "Info",
       "date": "2026-12-09",
-      "published_at": "2026-12-09T14:23:00Z",
+      "published_at": "2026-12-09T20:08:30Z",
       "summary": "Central command-center taxonomy aggregating daily threat intelligence, actively exploited vulnerabilities, AI/agentic security risks, cloud posture advisories, regulatory updates, endpoint telemetry, and MITRE ATT&CK adversary TTPs across a rolling 30-day archive.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -85,7 +85,7 @@
       "domain_label": "Vulnerabilities & Exploits",
       "severity": "Critical",
       "date": "2026-12-09",
-      "published_at": "2026-12-09T14:23:00Z",
+      "published_at": "2026-12-09T20:08:30Z",
       "summary": "Zero-days, CISA Known Exploited Vulnerabilities (KEV), high-CVSS NVD disclosures, and active weaponized exploits targeting edge appliances, hypervisors, and enterprise software.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -123,7 +123,7 @@
       "domain_label": "AI & Agentic Security",
       "severity": "Critical",
       "date": "2026-12-09",
-      "published_at": "2026-12-09T14:23:00Z",
+      "published_at": "2026-12-09T20:08:30Z",
       "summary": "Threats targeting LLM applications, autonomous coding/enterprise agents, Model Context Protocol (MCP) tool servers, indirect prompt injection, RAG poisoning, and AI supply chain compromises.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -161,7 +161,7 @@
       "domain_label": "Cloud & SaaS Security",
       "severity": "High",
       "date": "2026-12-09",
-      "published_at": "2026-12-09T14:23:00Z",
+      "published_at": "2026-12-09T20:08:30Z",
       "summary": "IAM privilege escalation paths, OAuth/SSO token abuse, Kubernetes & container escapes, CI/CD secret exfiltration, and multi-tenant SaaS misconfigurations.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -201,7 +201,7 @@
       "domain_label": "GRC & Regulatory Compliance",
       "severity": "Info",
       "date": "2026-12-09",
-      "published_at": "2026-12-09T14:23:00Z",
+      "published_at": "2026-12-09T20:08:30Z",
       "summary": "Updates to NIST Cybersecurity Framework 2.0, NIST SP 800-53, ISO/IEC 27001, EU NIS2/DORA enforcement, SEC cyber disclosure mandates, and AI governance standards.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -237,7 +237,7 @@
       "domain_label": "Endpoint & Network",
       "severity": "High",
       "date": "2026-12-09",
-      "published_at": "2026-12-09T14:23:00Z",
+      "published_at": "2026-12-09T20:08:30Z",
       "summary": "Kernel/EDR bypasses, BYOVD driver abuse, Windows/Linux/macOS privilege escalation, DNS/BGP hijacking, and lateral movement detections across corporate networks.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -277,7 +277,7 @@
       "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
       "severity": "Critical",
       "date": "2026-12-09",
-      "published_at": "2026-12-09T14:23:00Z",
+      "published_at": "2026-12-09T20:08:30Z",
       "summary": "Tracked APT groups, ransomware-as-a-service (RaaS) affiliates, initial access brokers, malware loaders, and emerging MITRE ATT&CK behavioral patterns.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -8038,6 +8038,49 @@
       "remediation": "Update gVisor container runtime to the latest patched version released by Google.",
       "source_name": "MITRE ATT&CK",
       "source_url": "https://attack.mitre.org/techniques/T1611/"
+    },
+    {
+      "id": "tool-scopeguard",
+      "label": "ScopeGuard by CyberFeed (MCP Auditor)",
+      "node_type": "tool",
+      "domain": "domain-ai",
+      "domain_label": "AI & Agentic Security",
+      "severity": "Info",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T20:08:30Z",
+      "summary": "Zero-Trust AI Agent & MCP Permission Auditor by CyberFeed (100% client-side, connect-src none CSP). Parses mcp.json, Claude/Cursor/Antigravity/Zed configs, agent YAML manifests, and OpenAPI specs to compute a 0-100 risk score, map toxic tool combinations, and generate hardened configs + GRC reviews.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "mcp.json Configurations",
+        "AI Agent Manifests",
+        "OpenAPI 3.x Tool Specs"
+      ],
+      "controls": [
+        {
+          "framework": "OWASP Agentic Top 10 (2026)",
+          "id": "ASI01-ASI09",
+          "title": "Toxic tool chains, privilege abuse, supply chain & HITL"
+        },
+        {
+          "framework": "OWASP LLM Top 10 (2026)",
+          "id": "LLM01 / LLM07",
+          "title": "Prompt Injection & Insecure Tool Design"
+        },
+        {
+          "framework": "MCP Security Best Practices",
+          "id": "MCP-2026",
+          "title": "Least-privilege mounts, OAuth 2.1 PKCE & pinned packages"
+        }
+      ],
+      "mitre_ttps": [
+        "AML.T0051 - LLM Prompt Injection"
+      ],
+      "remediation": "Paste or upload mcp.json or AI agent manifests into ScopeGuard to detect toxic tool chains and apply Hardened Configs.",
+      "source_name": "CyberFeed Suite • ScopeGuard",
+      "source_url": "https://ihackpy.github.io/ScopeGuard/"
     }
   ],
   "edges": [
@@ -11127,6 +11170,139 @@
       "target": "ctrl-nist-csf-2-0-pr-ps-01",
       "relation": "mitigated_by",
       "label": "mitigated by"
+    },
+    {
+      "id": "e-ai-tool-scopeguard",
+      "source": "domain-ai",
+      "target": "tool-scopeguard",
+      "relation": "provides_tool",
+      "label": "defense tool"
+    },
+    {
+      "id": "e-issue-ai-mcp-tool-po-tool-scopeguard-mitigated-by",
+      "source": "issue-ai-mcp-tool-poisoning",
+      "target": "tool-scopeguard",
+      "relation": "mitigated_by",
+      "label": "audit via ScopeGuard"
+    },
+    {
+      "id": "e-issue-ai-rag-exfil-tool-scopeguard-mitigated-by",
+      "source": "issue-ai-rag-exfil",
+      "target": "tool-scopeguard",
+      "relation": "mitigated_by",
+      "label": "audit via ScopeGuard"
+    },
+    {
+      "id": "e-issue-ai-assisted-th-tool-scopeguard-mitigated-by",
+      "source": "issue-ai-assisted-threat-actor-breaches-apereo-c",
+      "target": "tool-scopeguard",
+      "relation": "mitigated_by",
+      "label": "audit via ScopeGuard"
+    },
+    {
+      "id": "e-issue-cve-2026-12981-tool-scopeguard-mitigated-by",
+      "source": "issue-cve-2026-129817",
+      "target": "tool-scopeguard",
+      "relation": "mitigated_by",
+      "label": "audit via ScopeGuard"
+    },
+    {
+      "id": "e-issue-threat-report-tool-scopeguard-mitigated-by",
+      "source": "issue-threat-report-operational-ai-agent-attacks",
+      "target": "tool-scopeguard",
+      "relation": "mitigated_by",
+      "label": "audit via ScopeGuard"
+    },
+    {
+      "id": "e-issue-fortra-revokes-tool-scopeguard-mitigated-by",
+      "source": "issue-fortra-revokes-cobalt-strike-licenses-afte",
+      "target": "tool-scopeguard",
+      "relation": "mitigated_by",
+      "label": "audit via ScopeGuard"
+    },
+    {
+      "id": "e-issue-aarp-takes-mem-tool-scopeguard-mitigated-by",
+      "source": "issue-aarp-takes-member-portals-offline-over-ai",
+      "target": "tool-scopeguard",
+      "relation": "mitigated_by",
+      "label": "audit via ScopeGuard"
+    },
+    {
+      "id": "e-issue-cve-2026-10096-tool-scopeguard-mitigated-by",
+      "source": "issue-cve-2026-100964",
+      "target": "tool-scopeguard",
+      "relation": "mitigated_by",
+      "label": "audit via ScopeGuard"
+    },
+    {
+      "id": "e-issue-cve-2026-10096-tool-scopeguard-mitigated-by",
+      "source": "issue-cve-2026-100966",
+      "target": "tool-scopeguard",
+      "relation": "mitigated_by",
+      "label": "audit via ScopeGuard"
+    },
+    {
+      "id": "e-issue-cve-2026-10098-tool-scopeguard-mitigated-by",
+      "source": "issue-cve-2026-100984",
+      "target": "tool-scopeguard",
+      "relation": "mitigated_by",
+      "label": "audit via ScopeGuard"
+    },
+    {
+      "id": "e-issue-cve-2026-11034-tool-scopeguard-mitigated-by",
+      "source": "issue-cve-2026-110341",
+      "target": "tool-scopeguard",
+      "relation": "mitigated_by",
+      "label": "audit via ScopeGuard"
+    },
+    {
+      "id": "e-issue-cve-2026-11034-tool-scopeguard-mitigated-by",
+      "source": "issue-cve-2026-110343",
+      "target": "tool-scopeguard",
+      "relation": "mitigated_by",
+      "label": "audit via ScopeGuard"
+    },
+    {
+      "id": "e-issue-ai-penetration-tool-scopeguard-mitigated-by",
+      "source": "issue-ai-penetration-testing-trends-and-predicti",
+      "target": "tool-scopeguard",
+      "relation": "mitigated_by",
+      "label": "audit via ScopeGuard"
+    },
+    {
+      "id": "e-issue-anthropic-upda-tool-scopeguard-mitigated-by",
+      "source": "issue-anthropic-updates-policy-to-restrict-claud",
+      "target": "tool-scopeguard",
+      "relation": "mitigated_by",
+      "label": "audit via ScopeGuard"
+    },
+    {
+      "id": "e-issue-anthropic-rest-tool-scopeguard-mitigated-by",
+      "source": "issue-anthropic-restricts-ai-cryptanalysis-amid",
+      "target": "tool-scopeguard",
+      "relation": "mitigated_by",
+      "label": "audit via ScopeGuard"
+    },
+    {
+      "id": "e-issue-cve-2026-14726-tool-scopeguard-mitigated-by",
+      "source": "issue-cve-2026-147268",
+      "target": "tool-scopeguard",
+      "relation": "mitigated_by",
+      "label": "audit via ScopeGuard"
+    },
+    {
+      "id": "e-issue-cve-2026-14726-tool-scopeguard-mitigated-by",
+      "source": "issue-cve-2026-147269",
+      "target": "tool-scopeguard",
+      "relation": "mitigated_by",
+      "label": "audit via ScopeGuard"
+    },
+    {
+      "id": "e-issue-cve-2026-14727-tool-scopeguard-mitigated-by",
+      "source": "issue-cve-2026-147270",
+      "target": "tool-scopeguard",
+      "relation": "mitigated_by",
+      "label": "audit via ScopeGuard"
     }
   ]
 }

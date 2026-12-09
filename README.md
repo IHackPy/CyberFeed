@@ -7,6 +7,22 @@ CyberFeed is a self-updating, static cybersecurity command-center dashboard that
 
 ---
 
+## CyberFeed Security Suite
+
+CyberFeed serves as the unified umbrella for two complementary open-source security platforms:
+
+| Module | Purpose | Live App | Repository |
+| :--- | :--- | :--- | :--- |
+| **Threat Brain Map** | Daily AI-classified threat intelligence graph across 6 core cybersecurity domains | https://ihackpy.github.io/CyberFeed/ | https://github.com/IHackPy/CyberFeed |
+| **ScopeGuard *by CyberFeed*** | Zero-trust, 100% client-side AI Agent & MCP Permission Auditor (`mcp.json`, Agent manifests, OpenAPI) | https://ihackpy.github.io/ScopeGuard/ | https://github.com/IHackPy/ScopeGuard |
+
+Inside the CyberFeed UI, ScopeGuard is integrated via:
+1. **Header Suite Switcher (`CyberFeed Suite`)**: One-click overview modal & launcher for ScopeGuard right from the command bar.
+2. **Native Brain Map Defense Node (`ScopeGuard • MCP Auditor`)**: Anchored directly under **AI & Agentic Security** and cross-linked to daily AI/MCP advisories.
+3. **Contextual Drawer Action**: Selecting any AI/MCP/Agentic threat node displays a direct **Audit MCP / Agent Config in ScopeGuard** action card.
+
+---
+
 ## What It Does
 
 Every day, an automated pipeline ingests the last 24 hours of cybersecurity intelligence from 5 authoritative feeds, classifies and enriches each item with Google Gemini (`google-genai` SDK with Structured Outputs), links related CVEs, vendors, MITRE ATT&CK TTPs, and NIST/ISO/OWASP controls, and merges everything into a rolling **30-day archive** (`public/data/brain-map.json`).

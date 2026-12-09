@@ -122,7 +122,12 @@
     drawerRemediation: document.getElementById('drawer-remediation'),
     sectionRelated: document.getElementById('section-related'),
     drawerRelated: document.getElementById('drawer-related'),
-    drawerSourceLink: document.getElementById('drawer-source-link')
+    drawerSourceLink: document.getElementById('drawer-source-link'),
+    btnOpenScopeGuard: document.getElementById('btn-open-scopeguard'),
+    btnCloseScopeGuard: document.getElementById('btn-close-scopeguard'),
+    sgModal: document.getElementById('scopeguard-modal'),
+    sgModalBackdrop: document.getElementById('sg-modal-backdrop'),
+    btnFocusAiDomain: document.getElementById('btn-focus-ai-domain')
   };
 
   function registerCytoscapePlugins() {
@@ -295,11 +300,19 @@
       }
     }
 
-    // Step 3: Visible structural nodes
+    // Step 3: Visible structural nodes + Defense tools (ScopeGuard)
     const visibleIds = new Set(['root']);
     for (const node of allNodes) {
       if (node.node_type === 'domain') {
         if (state.domainFilter === 'all' || state.domainFilter === node.id) {
+          visibleIds.add(node.id);
+        }
+      } else if (node.node_type === 'tool') {
+        const domainVisible = state.domainFilter === 'all' || state.domainFilter === node.domain;
+        const domainOpen = !state.collapsedDomains.has(node.domain);
+        const queryMatch = !query || matchesSearch(node, query);
+        const sevMatch = matchesSeverity(node);
+        if (domainVisible && domainOpen && queryMatch && sevMatch) {
           visibleIds.add(node.id);
         }
       }
@@ -349,6 +362,7 @@
     const domainNodes = visibleNodes.filter(n => n.node_type === 'domain');
     const issueNodes = visibleNodes.filter(n => n.node_type === 'issue');
     const entityNodes = visibleNodes.filter(n => ['vendor', 'ttp', 'control'].includes(n.node_type));
+    const toolNodes = visibleNodes.filter(n => n.node_type === 'tool');
 
     const issuesByDomain = new Map();
     for (const d of domainNodes) issuesByDomain.set(d.id, []);
@@ -400,6 +414,16 @@
       });
     }
 
+    // Place defense tool nodes (e.g. ScopeGuard) as a mid-ring shield anchor under their domain
+    for (const tool of toolNodes) {
+      const dAngle = isSingleDomain ? 0 : (DOMAIN_RADIAL_ANGLES[tool.domain] ?? -Math.PI / 3);
+      const tAngle = dAngle + 0.34;
+      const tx = (isSingleDomain ? -120 : 0) + Math.cos(tAngle) * 440;
+      const ty = Math.sin(tAngle) * 265;
+      positions.set(tool.id, { x: tx, y: ty });
+      labelMeta.set(tool.id, { halign: 'center', valign: 'center' });
+    }
+
     // Place entity satellites radiating outward from their first visible parent issue
     const entitiesByParent = new Map();
     const placedEntities = new Set();
@@ -441,6 +465,7 @@
     const domainNodes = visibleNodes.filter(n => n.node_type === 'domain');
     const issueNodes = visibleNodes.filter(n => n.node_type === 'issue');
     const entityNodes = visibleNodes.filter(n => ['vendor', 'ttp', 'control'].includes(n.node_type));
+    const toolNodes = visibleNodes.filter(n => n.node_type === 'tool');
 
     const issuesByDomain = new Map();
     for (const d of domainNodes) issuesByDomain.set(d.id, []);
@@ -494,6 +519,14 @@
     layoutWing(leftDomains, -1);
     layoutWing([...rightDomains, ...otherDomains], 1);
 
+    for (const tool of toolNodes) {
+      const dPos = positions.get(tool.domain);
+      if (!dPos) continue;
+      const dir = dPos.x >= 0 ? 1 : -1;
+      positions.set(tool.id, { x: dPos.x + dir * 20, y: dPos.y - 62 });
+      labelMeta.set(tool.id, { halign: 'center', valign: 'center' });
+    }
+
     // Place attached entities further outward on their wing
     const placedEntities = new Set();
     const entitiesByParent = new Map();
@@ -525,6 +558,7 @@
       const count = domainIssueCounts.get(node.id) || 0;
       return `${node.label} (${count})`;
     }
+    if (node.node_type === 'tool') return 'ScopeGuard • MCP Auditor';
     const maxLen = 30;
     if (node.label.length <= maxLen) return node.label;
     return node.label.slice(0, maxLen - 1) + '…';
@@ -534,6 +568,7 @@
     if (state.theme === 'light') {
       if (node.node_type === 'root') return '#e0f2fe';
       if (node.node_type === 'domain') return '#ffffff';
+      if (node.node_type === 'tool') return '#ecfdf5';
       if (node.node_type === 'vendor') return '#f3e8ff';
       if (node.node_type === 'ttp') return '#fce7f3';
       if (node.node_type === 'control') return '#ccfbf1';
@@ -548,6 +583,7 @@
 
     if (node.node_type === 'root') return '#0c233c';
     if (node.node_type === 'domain') return '#131f38';
+    if (node.node_type === 'tool') return '#092e29';
     if (node.node_type === 'vendor') return '#2e1647';
     if (node.node_type === 'ttp') return '#42142f';
     if (node.node_type === 'control') return '#102f32';
@@ -565,6 +601,7 @@
     const sevPalette = SEVERITY_COLORS[state.theme];
     if (node.node_type === 'root') return domPalette.root;
     if (node.node_type === 'domain') return domPalette[node.id] || '#6366f1';
+    if (node.node_type === 'tool') return state.theme === 'light' ? '#059669' : '#34d399';
     if (node.node_type === 'vendor') return state.theme === 'light' ? '#7c3aed' : '#a855f7';
     if (node.node_type === 'ttp') return state.theme === 'light' ? '#db2777' : '#ec4899';
     if (node.node_type === 'control') return state.theme === 'light' ? '#0d9488' : '#14b8a6';
@@ -701,6 +738,35 @@
           'height': 18,
           'font-size': '10px',
           'color': isLight ? '#115e59' : '#99f6e4'
+        }
+      },
+      {
+        selector: 'node[node_type="tool"]',
+        style: {
+          'shape': 'round-rectangle',
+          'width': 176,
+          'height': 32,
+          'font-size': '11px',
+          'font-weight': '700',
+          'border-width': 2.2,
+          'text-valign': 'center',
+          'text-halign': 'center',
+          'text-margin-x': 0,
+          'text-margin-y': 0,
+          'text-max-width': '165px',
+          'text-background-opacity': 0,
+          'color': isLight ? '#065f46' : '#a7f3d0',
+          'shadow-blur': 14,
+          'shadow-color': isLight ? '#059669' : '#34d399',
+          'shadow-opacity': isLight ? 0.2 : 0.32
+        }
+      },
+      {
+        selector: 'edge[relation="provides_tool"]',
+        style: {
+          'width': 2,
+          'line-style': 'dashed',
+          'line-color': isLight ? 'rgba(5, 150, 105, 0.65)' : 'rgba(52, 211, 153, 0.55)'
         }
       },
       {
@@ -1054,7 +1120,8 @@
       issue: 'THREAT ADVISORY',
       vendor: 'AFFECTED VENDOR',
       ttp: 'MITRE ATT&CK TTP',
-      control: 'GRC CONTROL'
+      control: 'GRC CONTROL',
+      tool: 'CYBERFEED SUITE TOOL'
     };
     dom.drawerBadges.appendChild(createEl('span', 'badge badge-type', typeLabels[node.node_type] || node.node_type));
 
@@ -1100,6 +1167,34 @@
         openDrawer(node);
       });
       dom.drawerActionsBar.appendChild(isolateBtn);
+    }
+
+    const isAiRelated =
+      node.id === 'tool-scopeguard' ||
+      node.domain === 'domain-ai' ||
+      /\b(mcp|agent|agentic|llm|prompt injection|rag)\b/i.test(`${node.label} ${node.summary || ''}`);
+
+    if (isAiRelated) {
+      const sgCard = createEl('div', 'sg-drawer-cta');
+      const head = createEl('div', 'sg-drawer-cta-head');
+      head.appendChild(createEl('span', null, 'ScopeGuard by CyberFeed'));
+      head.appendChild(createEl('span', 'badge badge-type', 'ZERO-TRUST AUDITOR'));
+      sgCard.appendChild(head);
+      sgCard.appendChild(
+        createEl(
+          'p',
+          null,
+          node.id === 'tool-scopeguard'
+            ? 'Audit mcp.json, AI Agent manifests, and OpenAPI tool specs 100% client-side with zero telemetry.'
+            : 'Check if your own mcp.json or AI agent manifest is exposed to this threat class — 100% client-side.'
+        )
+      );
+      const sgLink = createEl('a', 'sg-drawer-cta-link', 'Audit MCP / Agent Config in ScopeGuard ↗');
+      sgLink.href = 'https://ihackpy.github.io/ScopeGuard/';
+      sgLink.target = '_blank';
+      sgLink.rel = 'noopener noreferrer';
+      sgCard.appendChild(sgLink);
+      dom.drawerActionsBar.appendChild(sgCard);
     }
 
     // CVSS Score Card
@@ -1211,6 +1306,8 @@
 
     if (node.source_url) {
       dom.drawerSourceLink.href = node.source_url;
+      dom.drawerSourceLink.textContent =
+        node.id === 'tool-scopeguard' ? 'Launch ScopeGuard Auditor ↗' : 'Open Primary Source Advisory ↗';
       dom.drawerSourceLink.classList.remove('hidden');
     } else {
       dom.drawerSourceLink.classList.add('hidden');
@@ -1402,11 +1499,35 @@
 
     dom.resetFiltersBtn.addEventListener('click', resetAllFilters);
 
+    const openScopeGuardModal = () => {
+      if (dom.sgModal) dom.sgModal.classList.remove('hidden');
+    };
+    const closeScopeGuardModal = () => {
+      if (dom.sgModal) dom.sgModal.classList.add('hidden');
+    };
+
+    if (dom.btnOpenScopeGuard) dom.btnOpenScopeGuard.addEventListener('click', openScopeGuardModal);
+    if (dom.btnCloseScopeGuard) dom.btnCloseScopeGuard.addEventListener('click', closeScopeGuardModal);
+    if (dom.sgModalBackdrop) dom.sgModalBackdrop.addEventListener('click', closeScopeGuardModal);
+    if (dom.btnFocusAiDomain) {
+      dom.btnFocusAiDomain.addEventListener('click', () => {
+        closeScopeGuardModal();
+        state.domainFilter = 'domain-ai';
+        state.collapsedDomains.delete('domain-ai');
+        dom.domainQuickbar.querySelectorAll('.domain-chip').forEach(c => {
+          c.classList.toggle('active', c.dataset.domain === 'domain-ai');
+        });
+        renderGraph();
+        selectNode('tool-scopeguard');
+      });
+    }
+
     document.addEventListener('keydown', (e) => {
       if (e.key === '/' && document.activeElement !== dom.searchInput) {
         e.preventDefault();
         dom.searchInput.focus();
       } else if (e.key === 'Escape') {
+        closeScopeGuardModal();
         clearHighlight();
         closeDrawer();
       }

@@ -595,6 +595,52 @@ def ensure_core_skeleton(nodes_by_id: dict[str, dict[str, Any]], edges_by_key: d
             },
         )
 
+    # Ensure CyberFeed Suite defense tool node (ScopeGuard) remains integrated under AI & Agentic Security
+    if "tool-scopeguard" not in nodes_by_id:
+        nodes_by_id["tool-scopeguard"] = {
+            "id": "tool-scopeguard",
+            "label": "ScopeGuard by CyberFeed (MCP Auditor)",
+            "node_type": "tool",
+            "domain": "domain-ai",
+            "domain_label": DOMAIN_DEFINITIONS["domain-ai"]["label"],
+            "severity": "Info",
+            "date": today_str,
+            "published_at": now_iso,
+            "summary": (
+                "Zero-Trust AI Agent & MCP Permission Auditor by CyberFeed (100% client-side, connect-src none CSP). "
+                "Parses mcp.json, Claude/Cursor/Antigravity/Zed configs, agent YAML manifests, and OpenAPI specs to "
+                "compute a 0-100 risk score, map toxic tool combinations, and generate hardened configs + GRC reviews."
+            ),
+            "cvss_score": None,
+            "cvss_vector": None,
+            "cve_ids": [],
+            "cisa_kev": False,
+            "affected_tech": ["mcp.json Configurations", "AI Agent Manifests", "OpenAPI 3.x Tool Specs"],
+            "controls": [
+                {"framework": "OWASP Agentic Top 10 (2026)", "id": "ASI01-ASI09", "title": "Toxic tool chains, privilege abuse, supply chain & HITL"},
+                {"framework": "OWASP LLM Top 10 (2026)", "id": "LLM01 / LLM07", "title": "Prompt Injection & Insecure Tool Design"},
+                {"framework": "MCP Security Best Practices", "id": "MCP-2026", "title": "Least-privilege mounts, OAuth 2.1 PKCE & pinned packages"},
+            ],
+            "mitre_ttps": ["AML.T0051 - LLM Prompt Injection"],
+            "remediation": "Paste or upload mcp.json or AI agent manifests into ScopeGuard to detect toxic tool chains and apply Hardened Configs.",
+            "source_name": "CyberFeed Suite • ScopeGuard",
+            "source_url": "https://ihackpy.github.io/ScopeGuard/",
+        }
+    else:
+        nodes_by_id["tool-scopeguard"]["date"] = today_str
+        nodes_by_id["tool-scopeguard"]["published_at"] = now_iso
+
+    edges_by_key.setdefault(
+        ("domain-ai", "tool-scopeguard", "provides_tool"),
+        {
+            "id": "e-ai-tool-scopeguard",
+            "source": "domain-ai",
+            "target": "tool-scopeguard",
+            "relation": "provides_tool",
+            "label": "defense tool",
+        },
+    )
+
 
 def add_edge(edges_by_key: dict[tuple[str, str, str], dict[str, Any]], source: str, target: str, relation: str, label: str) -> None:
     if source == target:
@@ -833,7 +879,7 @@ def merge_and_prune(
     # Rolling 30-day archive pruning
     archive_cutoff = now - timedelta(days=archive_days)
     surviving_issues: set[str] = set()
-    surviving_ids: set[str] = {"root", *DOMAIN_DEFINITIONS.keys()}
+    surviving_ids: set[str] = {"root", *DOMAIN_DEFINITIONS.keys(), "tool-scopeguard"}
 
     for node_id, node in list(nodes_by_id.items()):
         node.pop("_keywords", None)
@@ -842,6 +888,8 @@ def merge_and_prune(
             if dt and dt >= archive_cutoff:
                 surviving_issues.add(node_id)
                 surviving_ids.add(node_id)
+                if node.get("domain") == "domain-ai":
+                    add_edge(edges_by_key, node_id, "tool-scopeguard", "mitigated_by", "audit via ScopeGuard")
 
     # Keep entity nodes only if referenced by at least one surviving issue
     for (src, tgt, rel) in list(edges_by_key.keys()):
