@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "CyberFeed — Daily Threat Intelligence Brain Map",
-    "generated_at": "2026-12-08T13:13:27Z",
+    "generated_at": "2026-12-09T12:31:56Z",
     "archive_window_days": 30,
     "sources": [
       {
@@ -31,6 +31,7 @@
       }
     ],
     "available_dates": [
+      "2026-12-09",
       "2026-12-08",
       "2026-12-07",
       "2026-12-05",
@@ -47,8 +48,8 @@
       "domain": "root",
       "domain_label": "Cybersecurity Landscape",
       "severity": "Info",
-      "date": "2026-12-08",
-      "published_at": "2026-12-08T13:13:27Z",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T12:31:56Z",
       "summary": "Central command-center taxonomy aggregating daily threat intelligence, actively exploited vulnerabilities, AI/agentic security risks, cloud posture advisories, regulatory updates, endpoint telemetry, and MITRE ATT&CK adversary TTPs across a rolling 30-day archive.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -83,8 +84,8 @@
       "domain": "domain-vuln",
       "domain_label": "Vulnerabilities & Exploits",
       "severity": "Critical",
-      "date": "2026-12-08",
-      "published_at": "2026-12-08T13:13:27Z",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T12:31:56Z",
       "summary": "Zero-days, CISA Known Exploited Vulnerabilities (KEV), high-CVSS NVD disclosures, and active weaponized exploits targeting edge appliances, hypervisors, and enterprise software.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -121,8 +122,8 @@
       "domain": "domain-ai",
       "domain_label": "AI & Agentic Security",
       "severity": "Critical",
-      "date": "2026-12-08",
-      "published_at": "2026-12-08T13:13:27Z",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T12:31:56Z",
       "summary": "Threats targeting LLM applications, autonomous coding/enterprise agents, Model Context Protocol (MCP) tool servers, indirect prompt injection, RAG poisoning, and AI supply chain compromises.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -159,8 +160,8 @@
       "domain": "domain-cloud",
       "domain_label": "Cloud & SaaS Security",
       "severity": "High",
-      "date": "2026-12-08",
-      "published_at": "2026-12-08T13:13:27Z",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T12:31:56Z",
       "summary": "IAM privilege escalation paths, OAuth/SSO token abuse, Kubernetes & container escapes, CI/CD secret exfiltration, and multi-tenant SaaS misconfigurations.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -199,8 +200,8 @@
       "domain": "domain-grc",
       "domain_label": "GRC & Regulatory Compliance",
       "severity": "Info",
-      "date": "2026-12-08",
-      "published_at": "2026-12-08T13:13:27Z",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T12:31:56Z",
       "summary": "Updates to NIST Cybersecurity Framework 2.0, NIST SP 800-53, ISO/IEC 27001, EU NIS2/DORA enforcement, SEC cyber disclosure mandates, and AI governance standards.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -235,8 +236,8 @@
       "domain": "domain-endpoint",
       "domain_label": "Endpoint & Network",
       "severity": "High",
-      "date": "2026-12-08",
-      "published_at": "2026-12-08T13:13:27Z",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T12:31:56Z",
       "summary": "Kernel/EDR bypasses, BYOVD driver abuse, Windows/Linux/macOS privilege escalation, DNS/BGP hijacking, and lateral movement detections across corporate networks.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -275,8 +276,8 @@
       "domain": "domain-threat",
       "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
       "severity": "Critical",
-      "date": "2026-12-08",
-      "published_at": "2026-12-08T13:13:27Z",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T12:31:56Z",
       "summary": "Tracked APT groups, ransomware-as-a-service (RaaS) affiliates, initial access brokers, malware loaders, and emerging MITRE ATT&CK behavioral patterns.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -5805,6 +5806,1372 @@
       "remediation": "Update NVIDIA display and GPU compute drivers on all host hypervisor nodes and perform isolation audits on virtualized workloads.",
       "source_name": "BleepingComputer",
       "source_url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/"
+    },
+    {
+      "id": "issue-cve-2026-121879",
+      "label": "SICAM FCM Configurator Directory Traversal Vulnerability",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "Critical",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T13:18:59.243000Z",
+      "summary": "A directory path traversal vulnerability exists in all versions of Siemens SICAM FCM Configurator. An attacker can exploit this flaw to overwrite local files, which may subsequently result in arbitrary code execution. The vulnerability carries a high CVSS severity score of 9.3.",
+      "cvss_score": 9.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "cve_ids": [
+        "CVE-2026-121879"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "SICAM FCM Configurator All versions"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-01",
+          "title": "Protective Technology"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of Technical Vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Apply vendor-supplied patches or updates for SICAM FCM Configurator as soon as available, and restrict network access to vulnerable instances.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121879"
+    },
+    {
+      "id": "vendor-siemens",
+      "label": "Vendor: Siemens",
+      "node_type": "vendor",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "Critical",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T13:18:59.243000Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (Siemens).",
+      "cvss_score": 9.3,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-121879"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "SICAM FCM Configurator All versions"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-01",
+          "title": "Protective Technology"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of Technical Vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Apply vendor-supplied patches or updates for SICAM FCM Configurator as soon as available, and restrict network access to vulnerable instances.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121879"
+    },
+    {
+      "id": "issue-cve-2026-133110",
+      "label": "SIMATIC Memory Card Filebrowser Access Control Flaw",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T13:19:02.087000Z",
+      "summary": "Affected Siemens products fail to properly restrict file system access within the filebrowser interface. An authenticated attacker with file access permissions can read, write, or delete files stored on the SIMATIC Memory Card, compromising confidentiality, integrity, and availability. Proper access controls should be enforced to prevent unauthorized data tampering.",
+      "cvss_score": 8.9,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "cve_ids": [
+        "CVE-2026-133110"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "SIMATIC Memory Card filebrowser"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AA-01",
+          "title": "Identity Management, Authentication and Access Control"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.9.1",
+          "title": "Access Control Requirements"
+        }
+      ],
+      "mitre_ttps": [
+        "T1068 - Exploitation for Privilege Escalation"
+      ],
+      "remediation": "Review and restrict authenticated user permissions regarding filebrowser operations and update affected SIMATIC firmware.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133110"
+    },
+    {
+      "id": "issue-cve-2026-100964",
+      "label": "NVIDIA NemoClaw Privilege Escalation Vulnerability",
+      "node_type": "issue",
+      "domain": "domain-ai",
+      "domain_label": "AI & Agentic Security",
+      "severity": "High",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T14:18:53.283000Z",
+      "summary": "NVIDIA NemoClaw for Linux contains a vulnerability allowing execution with unnecessary privileges. Exploitation of this flaw can lead to arbitrary code execution, privilege escalation, and data tampering. Security administrators should apply the latest NVIDIA patches immediately.",
+      "cvss_score": 8.8,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+      "cve_ids": [
+        "CVE-2026-100964"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "NVIDIA NemoClaw for Linux"
+      ],
+      "controls": [
+        {
+          "framework": "NIST AI RMF",
+          "id": "MANAGE-2.1",
+          "title": "AI System Security Management"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of Technical Vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1068 - Exploitation for Privilege Escalation"
+      ],
+      "remediation": "Update NVIDIA NemoClaw to the latest patched version and restrict local user execution privileges.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-100964"
+    },
+    {
+      "id": "ctrl-nist-ai-rmf-manage-2-1",
+      "label": "Control: MANAGE-2.1",
+      "node_type": "control",
+      "domain": "domain-grc",
+      "domain_label": "GRC & Regulatory Compliance",
+      "severity": "Info",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T14:18:53.283000Z",
+      "summary": "Mapped security control NIST AI RMF MANAGE-2.1: AI System Security Management.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-100964"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [],
+      "controls": [
+        {
+          "framework": "NIST AI RMF",
+          "id": "MANAGE-2.1",
+          "title": "AI System Security Management"
+        }
+      ],
+      "mitre_ttps": [],
+      "remediation": "Update NVIDIA NemoClaw to the latest patched version and restrict local user execution privileges.",
+      "source_name": "NIST AI RMF",
+      "source_url": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "issue-cve-2026-100966",
+      "label": "NVIDIA NemoClaw Improper Compartmentalization Flaw",
+      "node_type": "issue",
+      "domain": "domain-ai",
+      "domain_label": "AI & Agentic Security",
+      "severity": "High",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T14:18:53.450000Z",
+      "summary": "NVIDIA NemoClaw for Linux suffers from an improper isolation and compartmentalization issue. A successful local exploit can result in code execution, privilege escalation, and sensitive data tampering. Proper sandboxing and container isolation must be validated.",
+      "cvss_score": 8.8,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+      "cve_ids": [
+        "CVE-2026-100966"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "NVIDIA NemoClaw for Linux"
+      ],
+      "controls": [
+        {
+          "framework": "NIST AI RMF",
+          "id": "MANAGE-2.4",
+          "title": "Third-Party and Supply Chain Risk"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.7",
+          "title": "Protection Against Malware"
+        }
+      ],
+      "mitre_ttps": [
+        "T1548 - Abuse Elevation Control Mechanism"
+      ],
+      "remediation": "Apply vendor patches for NVIDIA NemoClaw and enforce strict resource separation guidelines.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-100966"
+    },
+    {
+      "id": "ctrl-nist-ai-rmf-manage-2-4",
+      "label": "Control: MANAGE-2.4",
+      "node_type": "control",
+      "domain": "domain-grc",
+      "domain_label": "GRC & Regulatory Compliance",
+      "severity": "Info",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T14:18:53.450000Z",
+      "summary": "Mapped security control NIST AI RMF MANAGE-2.4: Third-Party and Supply Chain Risk.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-100966"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [],
+      "controls": [
+        {
+          "framework": "NIST AI RMF",
+          "id": "MANAGE-2.4",
+          "title": "Third-Party and Supply Chain Risk"
+        }
+      ],
+      "mitre_ttps": [],
+      "remediation": "Apply vendor patches for NVIDIA NemoClaw and enforce strict resource separation guidelines.",
+      "source_name": "NIST AI RMF",
+      "source_url": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "issue-cve-2026-103862",
+      "label": "Polarion Path Traversal and RCE Vulnerability",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T13:18:54.777000Z",
+      "summary": "Siemens Polarion V2506 prior to version V2506.2610 contains a path traversal vulnerability due to insufficient destination path validation. Authenticated low-privileged users can place arbitrary content into web-accessible locations to execute code with application service privileges. Upgrading to the latest version mitigates this risk.",
+      "cvss_score": 8.7,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "cve_ids": [
+        "CVE-2026-103862"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Polarion V2506 < V2506.2610"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.DS-01",
+          "title": "Data Security"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.14.2",
+          "title": "Security in Development and Support Processes"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Upgrade Polarion V2506 to version V2506.2610 or later.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-103862"
+    },
+    {
+      "id": "issue-cve-2026-147264",
+      "label": "MISP simdjson_plus Memory Safety Denial of Service",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T13:19:13.380000Z",
+      "summary": "MISP versions prior to 2.5.54 are vulnerable to a denial of service caused by a memory safety bug in the simdjson_plus JSON decoder fork. An unauthenticated attacker can send crafted JSON payloads to anonymous endpoints like the CSP report endpoint, causing PHP-FPM workers to crash and exhaust worker pools.",
+      "cvss_score": 8.7,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "cve_ids": [
+        "CVE-2026-147264"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "MISP before 2.5.54",
+        "simdjson_plus"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-01",
+          "title": "Protective Technology"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.12.1",
+          "title": "Operational Procedures and Responsibilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1499 - Endpoint Denial of Service"
+      ],
+      "remediation": "Upgrade MISP to version 2.5.54 or later to patch the JSON decoder memory safety issue.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147264"
+    },
+    {
+      "id": "vendor-misp",
+      "label": "Vendor: MISP",
+      "node_type": "vendor",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T13:19:13.380000Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (MISP).",
+      "cvss_score": 8.7,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-147264"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "MISP before 2.5.54",
+        "simdjson_plus"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-01",
+          "title": "Protective Technology"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.12.1",
+          "title": "Operational Procedures and Responsibilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1499 - Endpoint Denial of Service"
+      ],
+      "remediation": "Upgrade MISP to version 2.5.54 or later to patch the JSON decoder memory safety issue.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147264"
+    },
+    {
+      "id": "issue-cve-2026-33859",
+      "label": "Polarion ZooKeeper Buffer Limit Denial of Service",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T13:19:47.250000Z",
+      "summary": "Siemens Polarion V2506 versions prior to V2506.2512 contain a denial of service vulnerability. An unauthenticated attacker can force the ZooKeeper coordination process to exceed maximum buffer limits, resulting in service failure.",
+      "cvss_score": 8.7,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "cve_ids": [
+        "CVE-2026-33859"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Polarion V2506 < V2506.2512"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-01",
+          "title": "Protective Technology"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.12.6",
+          "title": "Management of Technical Vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1499 - Endpoint Denial of Service"
+      ],
+      "remediation": "Update Polarion V2506 to version V2506.2512 or higher.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-33859"
+    },
+    {
+      "id": "issue-cve-2026-33860",
+      "label": "Polarion Server-Side Request Forgery RCE Vulnerability",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T13:19:47.427000Z",
+      "summary": "Siemens Polarion V2506 before V2506.2610 is susceptible to a server-side request forgery (SSRF) vulnerability. An authenticated attacker can leverage this flaw to execute arbitrary code on the underlying server. Immediate patching is recommended.",
+      "cvss_score": 8.6,
+      "cvss_vector": "CVSS:4.0/AV:A/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "cve_ids": [
+        "CVE-2026-33860"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Polarion V2506 < V2506.2610"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-01",
+          "title": "Protective Technology"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.14.1",
+          "title": "Security Requirements of Information Systems"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Apply the latest security updates provided by Siemens for Polarion V2506.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-33860"
+    },
+    {
+      "id": "issue-cve-2026-100984",
+      "label": "NVIDIA NemoClaw Missing Authorization Vulnerability",
+      "node_type": "issue",
+      "domain": "domain-ai",
+      "domain_label": "AI & Agentic Security",
+      "severity": "High",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T14:18:53.610000Z",
+      "summary": "NVIDIA NemoClaw for Linux contains a missing authorization vulnerability that can be exploited by an attacker to achieve code execution, information disclosure, and denial of service. Strict permission checks should be reviewed across deployments.",
+      "cvss_score": 8.6,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:L",
+      "cve_ids": [
+        "CVE-2026-100984"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "NVIDIA NemoClaw for Linux"
+      ],
+      "controls": [
+        {
+          "framework": "NIST AI RMF",
+          "id": "MANAGE-2.1",
+          "title": "AI System Security Management"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.9.4",
+          "title": "Use of Secret Authentication Information"
+        }
+      ],
+      "mitre_ttps": [
+        "T1078 - Valid Accounts"
+      ],
+      "remediation": "Apply the vendor patch for NVIDIA NemoClaw.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-100984"
+    },
+    {
+      "id": "issue-cve-2026-135681",
+      "label": "Siemens AWP Parameter-Write Request-Origin Verification Flaw",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T13:19:02.817000Z",
+      "summary": "The web server in affected Siemens products lacks sufficient request-origin verification for AWP parameter-write operations. An attacker can trick an authenticated user into visiting a malicious site, resulting in unintended memory write operations on target PLCs.",
+      "cvss_score": 8.5,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:H/VA:H/SC:N/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "cve_ids": [
+        "CVE-2026-135681"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Siemens Web Server AWP"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-01",
+          "title": "Protective Technology"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.13.1",
+          "title": "Network Security Management"
+        }
+      ],
+      "mitre_ttps": [
+        "T1565 - Data Manipulation"
+      ],
+      "remediation": "Apply vendor patches and ensure web interfaces are isolated behind secure proxies.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135681"
+    },
+    {
+      "id": "ttp-t1565",
+      "label": "MITRE T1565 - Data Manipulation",
+      "node_type": "ttp",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "High",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T13:19:02.817000Z",
+      "summary": "Adversary technique observed in active threats: T1565 - Data Manipulation.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-135681"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Siemens Web Server AWP"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-01",
+          "title": "Protective Technology"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.13.1",
+          "title": "Network Security Management"
+        }
+      ],
+      "mitre_ttps": [
+        "T1565 - Data Manipulation"
+      ],
+      "remediation": "Apply vendor patches and ensure web interfaces are isolated behind secure proxies.",
+      "source_name": "MITRE ATT&CK",
+      "source_url": "https://attack.mitre.org/techniques/T1565/"
+    },
+    {
+      "id": "issue-cve-2026-110341",
+      "label": "NVIDIA NemoClaw Secure Failure Handling Vulnerability",
+      "node_type": "issue",
+      "domain": "domain-ai",
+      "domain_label": "AI & Agentic Security",
+      "severity": "High",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T14:18:53.770000Z",
+      "summary": "NVIDIA NemoClaw for Linux contains a security issue where errors are not handled securely, potentially leading to information disclosure, data tampering, and code execution. Upgrading to the latest software release is recommended.",
+      "cvss_score": 8.4,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N",
+      "cve_ids": [
+        "CVE-2026-110341"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "NVIDIA NemoClaw for Linux"
+      ],
+      "controls": [
+        {
+          "framework": "NIST AI RMF",
+          "id": "MANAGE-2.1",
+          "title": "AI System Security Management"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.12.1",
+          "title": "Operational Procedures and Responsibilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1068 - Exploitation for Privilege Escalation"
+      ],
+      "remediation": "Apply vendor patches provided by NVIDIA for NemoClaw.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-110341"
+    },
+    {
+      "id": "issue-cve-2026-110343",
+      "label": "NVIDIA NemoClaw Insecure Default Resource Initialization",
+      "node_type": "issue",
+      "domain": "domain-ai",
+      "domain_label": "AI & Agentic Security",
+      "severity": "High",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T14:18:53.933000Z",
+      "summary": "NVIDIA NemoClaw for Linux suffers from an insecure default resource initialization issue. Exploitation may result in information disclosure, data tampering, and code execution. Administrators should verify system configurations and apply vendor patches.",
+      "cvss_score": 8.4,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N",
+      "cve_ids": [
+        "CVE-2026-110343"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "NVIDIA NemoClaw for Linux"
+      ],
+      "controls": [
+        {
+          "framework": "NIST AI RMF",
+          "id": "MANAGE-2.1",
+          "title": "AI System Security Management"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.9",
+          "title": "Configuration Management"
+        }
+      ],
+      "mitre_ttps": [
+        "T1068 - Exploitation for Privilege Escalation"
+      ],
+      "remediation": "Update to the latest patched version of NVIDIA NemoClaw.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-110343"
+    },
+    {
+      "id": "issue-ai-penetration-testing-trends-and-predicti",
+      "label": "AI Penetration Testing Trends and Predictions for 2027",
+      "node_type": "issue",
+      "domain": "domain-ai",
+      "domain_label": "AI & Agentic Security",
+      "severity": "Info",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T11:30:00Z",
+      "summary": "As the time gap between vulnerability discovery and exploitation shrinks, enterprises must shift from traditional annual security assessments to continuous validation capabilities. AI penetration testing is emerging as a crucial methodology for maintaining accurate security posture snapshots in dynamic environments. Organizations need advanced automated tooling to keep pace with modern attacker velocity.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "AI Pentesting Tools"
+      ],
+      "controls": [
+        {
+          "framework": "NIST AI RMF",
+          "id": "MEASURE-2.3",
+          "title": "AI System Evaluation and Validation"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.12.4",
+          "title": "Logging and Monitoring"
+        }
+      ],
+      "mitre_ttps": [],
+      "remediation": "Adopt continuous security validation frameworks and incorporate AI-driven pentesting tools into regular risk assessments.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/the-top-5-predictions-for-ai.html"
+    },
+    {
+      "id": "ctrl-nist-ai-rmf-measure-2-3",
+      "label": "Control: MEASURE-2.3",
+      "node_type": "control",
+      "domain": "domain-grc",
+      "domain_label": "GRC & Regulatory Compliance",
+      "severity": "Info",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T11:30:00Z",
+      "summary": "Mapped security control NIST AI RMF MEASURE-2.3: AI System Evaluation and Validation.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [],
+      "controls": [
+        {
+          "framework": "NIST AI RMF",
+          "id": "MEASURE-2.3",
+          "title": "AI System Evaluation and Validation"
+        }
+      ],
+      "mitre_ttps": [],
+      "remediation": "Adopt continuous security validation frameworks and incorporate AI-driven pentesting tools into regular risk assessments.",
+      "source_name": "NIST AI RMF",
+      "source_url": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "issue-cve-2026-142748",
+      "label": "Critical ASP.NET NemesIIS Flaw Under Active Exploitation",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "Critical",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T11:26:24Z",
+      "summary": "A critical classic ASP.NET vulnerability tracked as CVE-2026-142748 with a CVSS score of 9.8 is undergoing active exploitation in the wild within hours of public disclosure. The unauthenticated remote code execution flaw impacts Microsoft Internet Information Services (IIS) servers with ASP.NET enabled. Administrators must patch immediately to prevent compromise.",
+      "cvss_score": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "cve_ids": [
+        "CVE-2026-142748"
+      ],
+      "cisa_kev": true,
+      "affected_tech": [
+        "Microsoft IIS",
+        "Classic ASP.NET"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-01",
+          "title": "Protective Technology"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of Technical Vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Apply emergency security patches for CVE-2026-142748 provided by Microsoft and monitor IIS logs for exploitation indicators.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html"
+    },
+    {
+      "id": "issue-wordpress-plugin-notification-feeds-poison",
+      "label": "WordPress Plugin Notification Feeds Poisoned for Admin Creation",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T11:07:42Z",
+      "summary": "Threat actors conducted a software supply chain attack against the ExtendThemes ecosystem by poisoning remote notification feeds for eight WordPress plugins. Rather than altering source code on WordPress.org, the poisoned feeds injected malicious JavaScript designed to create rogue administrator accounts. Security teams should audit admin accounts and review external plugin feed integrations.",
+      "cvss_score": 8.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "ExtendThemes WordPress Plugins"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.DS-06",
+          "title": "Supply Chain Risk Management"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.14.1",
+          "title": "Security Requirements of Information Systems"
+        }
+      ],
+      "mitre_ttps": [
+        "T1195 - Supply Chain Compromise"
+      ],
+      "remediation": "Audit WordPress user accounts for unauthorized administrators, update affected plugins, and monitor outbound connections to notification endpoints.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/hackers-poison-wordpress-plugin.html"
+    },
+    {
+      "id": "vendor-wordpress",
+      "label": "Vendor: WordPress",
+      "node_type": "vendor",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T11:07:42Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (WordPress).",
+      "cvss_score": 8.5,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "ExtendThemes WordPress Plugins"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.DS-06",
+          "title": "Supply Chain Risk Management"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.14.1",
+          "title": "Security Requirements of Information Systems"
+        }
+      ],
+      "mitre_ttps": [
+        "T1195 - Supply Chain Compromise"
+      ],
+      "remediation": "Audit WordPress user accounts for unauthorized administrators, update affected plugins, and monitor outbound connections to notification endpoints.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/hackers-poison-wordpress-plugin.html"
+    },
+    {
+      "id": "issue-iis2bleed-windows-http-sys-flaw-leads-to-m",
+      "label": "IIS2Bleed: Windows HTTP.sys Flaw Leads to Memory Leak & RCE",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T07:04:21Z",
+      "summary": "Researchers discovered an information disclosure flaw in the Windows HTTP.sys driver that can leak server memory over the network. This memory leak exposes critical ASP.NET cryptographic keys, allowing unauthenticated attackers to achieve remote code execution. Microsoft has released security updates to address the vulnerability.",
+      "cvss_score": 7.5,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "HTTP.sys",
+        "Internet Information Services (IIS)"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Configuration Management"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Apply the latest security patches provided by Microsoft to mitigate the HTTP.sys memory disclosure vulnerability.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html"
+    },
+    {
+      "id": "issue-cve-2026-142748-134cf6",
+      "label": "NemesIIS: Critical ASP.NET RCE Vulnerability (CVE-2026-142748)",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "Critical",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T06:42:54Z",
+      "summary": "A critical vulnerability tracked as CVE-2026-142748 in classic ASP.NET allows unauthenticated attackers to execute arbitrary code via a single HTTP request. Dubbed NemesIIS, the flaw impacts Internet Information Services (IIS) servers with ASP.NET enabled. Microsoft patched this issue as part of the monthly security updates.",
+      "cvss_score": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "cve_ids": [
+        "CVE-2026-142748"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "ASP.NET",
+        "Internet Information Services (IIS)"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-01",
+          "title": "Audit and Logging"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Immediately apply Microsoft's security patch addressing CVE-2026-142748 to protect IIS servers against unauthenticated RCE.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/critical-microsoft-aspnet-flaw-enables.html"
+    },
+    {
+      "id": "issue-microsoft-december-2026-patch-tuesday-fixe",
+      "label": "Microsoft December 2026 Patch Tuesday Fixes Record 1,329 Flaws",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T06:22:36Z",
+      "summary": "Microsoft closed out 2026 with an unprecedented update cycle addressing 1,329 security vulnerabilities across Windows, Office, SQL Server, Developer Tools, and SharePoint. The release includes patches for two vulnerabilities that were publicly known at the time of publication. Administrators are urged to prioritize deployment across enterprise estates.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Windows",
+        "Office",
+        "SQL Server",
+        "SharePoint Server"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.IP-12",
+          "title": "Vulnerability Management"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Review Microsoft's December 2026 advisory and roll out system updates systematically to enterprise endpoints and servers.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/microsoft-patches-record-1329-security.html"
+    },
+    {
+      "id": "ctrl-nist-csf-2-0-pr-ip-12",
+      "label": "Control: PR.IP-12",
+      "node_type": "control",
+      "domain": "domain-grc",
+      "domain_label": "GRC & Regulatory Compliance",
+      "severity": "Info",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T06:22:36Z",
+      "summary": "Mapped security control NIST CSF 2.0 PR.IP-12: Vulnerability Management.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.IP-12",
+          "title": "Vulnerability Management"
+        }
+      ],
+      "mitre_ttps": [],
+      "remediation": "Review Microsoft's December 2026 advisory and roll out system updates systematically to enterprise endpoints and servers.",
+      "source_name": "NIST CSF 2.0",
+      "source_url": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "issue-ivanti-sap-and-watchguard-patch-max-severi",
+      "label": "Ivanti, SAP, and WatchGuard Patch Max-Severity CVSS 10.0 Flaws",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "Critical",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T06:22:09Z",
+      "summary": "Ivanti, SAP, and WatchGuard released emergency patches for critical enterprise software flaws, featuring three separate vulnerabilities rated at the maximum 10.0 CVSS score. These bugs permit unauthenticated remote code execution or data modification. Organizations utilizing these platforms should apply fixes immediately.",
+      "cvss_score": 10.0,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Ivanti ITSM",
+        "SAP Commerce Cloud",
+        "WatchGuard Firewalls"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.IP-12",
+          "title": "Vulnerability Management"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Apply vendor-supplied patches for Ivanti IT Service Management, SAP Commerce Cloud, and WatchGuard appliances without delay.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/ivanti-sap-and-watchguard-patch.html"
+    },
+    {
+      "id": "vendor-ivanti",
+      "label": "Vendor: Ivanti",
+      "node_type": "vendor",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "Critical",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T06:22:09Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (Ivanti).",
+      "cvss_score": 10.0,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Ivanti ITSM",
+        "SAP Commerce Cloud",
+        "WatchGuard Firewalls"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.IP-12",
+          "title": "Vulnerability Management"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Apply vendor-supplied patches for Ivanti IT Service Management, SAP Commerce Cloud, and WatchGuard appliances without delay.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/ivanti-sap-and-watchguard-patch.html"
+    },
+    {
+      "id": "vendor-sap",
+      "label": "Vendor: SAP",
+      "node_type": "vendor",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "Critical",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T06:22:09Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (SAP).",
+      "cvss_score": 10.0,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Ivanti ITSM",
+        "SAP Commerce Cloud",
+        "WatchGuard Firewalls"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.IP-12",
+          "title": "Vulnerability Management"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Apply vendor-supplied patches for Ivanti IT Service Management, SAP Commerce Cloud, and WatchGuard appliances without delay.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/ivanti-sap-and-watchguard-patch.html"
+    },
+    {
+      "id": "issue-anthropic-updates-policy-to-restrict-claud",
+      "label": "Anthropic Updates Policy to Restrict Claude for Cryptanalysis Research",
+      "node_type": "issue",
+      "domain": "domain-ai",
+      "domain_label": "AI & Agentic Security",
+      "severity": "Info",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T04:52:38Z",
+      "summary": "Anthropic updated its usage policy to prohibit the use of Claude AI models in developing novel methods to break widely deployed cryptography or solve underlying mathematical problems. The policy change aims to prevent potential misuse of generative AI models in cryptographic attacks. This step reflects broader industry measures to secure advanced AI applications.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Claude AI"
+      ],
+      "controls": [
+        {
+          "framework": "NIST AI RMF",
+          "id": "GOVERN 1.1",
+          "title": "Legal, regulatory, and ethical requirements are understood"
+        }
+      ],
+      "mitre_ttps": [],
+      "remediation": "Ensure organizational AI usage guidelines align with updated provider terms of service regarding sensitive security research.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html"
+    },
+    {
+      "id": "vendor-anthropic",
+      "label": "Vendor: Anthropic",
+      "node_type": "vendor",
+      "domain": "domain-ai",
+      "domain_label": "AI & Agentic Security",
+      "severity": "Info",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T04:52:38Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (Anthropic).",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Claude AI"
+      ],
+      "controls": [
+        {
+          "framework": "NIST AI RMF",
+          "id": "GOVERN 1.1",
+          "title": "Legal, regulatory, and ethical requirements are understood"
+        }
+      ],
+      "mitre_ttps": [],
+      "remediation": "Ensure organizational AI usage guidelines align with updated provider terms of service regarding sensitive security research.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html"
+    },
+    {
+      "id": "issue-microsoft-fixes-sql-server-performance-iss",
+      "label": "Microsoft Fixes SQL Server Performance Issues Tied to Windows Updates",
+      "node_type": "issue",
+      "domain": "domain-endpoint",
+      "domain_label": "Endpoint & Network",
+      "severity": "Medium",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T11:56:28Z",
+      "summary": "Microsoft resolved a persistent issue causing performance degradation and instability on SQL Server instances following the application of Windows updates released since October 2026. The fix restores standard database functionality and operational stability. Database administrators should verify update deployment.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "SQL Server",
+        "Windows"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.IP-12",
+          "title": "Vulnerability Management"
+        }
+      ],
+      "mitre_ttps": [],
+      "remediation": "Install the latest cumulative Windows and SQL Server updates to resolve performance and stability issues.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-resolves-sql-server-issues-caused-by-windows-updates/"
+    },
+    {
+      "id": "issue-emperador-ransomware-deploys-custom-system",
+      "label": "Emperador Ransomware Deploys Custom SystemKiller Tool",
+      "node_type": "issue",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "Critical",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T11:00:00Z",
+      "summary": "The Emperador ransomware operation has been observed utilizing a custom, Microsoft-signed tool named SystemKiller. This utility is designed to terminate security products and defenses from up to 30 different security vendors prior to file encryption. This TTP allows the threat actors to evade detection and ensure successful impact.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Endpoint Security Products"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.DS-01",
+          "title": "Data Security"
+        }
+      ],
+      "mitre_ttps": [
+        "T1562 - Impair Defenses"
+      ],
+      "remediation": "Monitor for unauthorized administrative execution of signing-abused tooling and ensure endpoint detection mechanisms are configured to alert on tampering attempts.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/emperador-ransomware-uses-new-systemkiller-tool-to-disable-security/"
+    },
+    {
+      "id": "ttp-t1562",
+      "label": "MITRE T1562 - Impair Defenses",
+      "node_type": "ttp",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "Critical",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T11:00:00Z",
+      "summary": "Adversary technique observed in active threats: T1562 - Impair Defenses.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Endpoint Security Products"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.DS-01",
+          "title": "Data Security"
+        }
+      ],
+      "mitre_ttps": [
+        "T1562 - Impair Defenses"
+      ],
+      "remediation": "Monitor for unauthorized administrative execution of signing-abused tooling and ensure endpoint detection mechanisms are configured to alert on tampering attempts.",
+      "source_name": "MITRE ATT&CK",
+      "source_url": "https://attack.mitre.org/techniques/T1562/"
+    },
+    {
+      "id": "issue-ivanti-warns-of-max-severity-itsm-remote-c",
+      "label": "Ivanti Warns of Max-Severity ITSM Remote Code Execution Flaw",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "Critical",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T10:50:25Z",
+      "summary": "Ivanti issued urgent alerts and patches regarding a maximum-severity remote code execution vulnerability affecting its IT Service Management (ITSM) platforms. Unauthenticated attackers can exploit the issue to gain full code execution capabilities on susceptible enterprise servers. Immediate patching is critical.",
+      "cvss_score": 10.0,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Ivanti IT Service Management (ITSM)"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.IP-12",
+          "title": "Vulnerability Management"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Apply the official patch provided by Ivanti to eliminate the ITSM remote code execution vulnerability.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/ivanti-warns-of-max-severity-itsm-remote-code-execution-flaw/"
+    },
+    {
+      "id": "issue-microsoft-fixes-windows-boot-issues-caused",
+      "label": "Microsoft Fixes Windows Boot Issues Caused by Legacy PxHlpa64.sys Drivers",
+      "node_type": "issue",
+      "domain": "domain-endpoint",
+      "domain_label": "Endpoint & Network",
+      "severity": "Medium",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T09:44:22Z",
+      "summary": "Microsoft has resolved a known issue where Windows 11 updates released since October 2026 triggered boot failures on machines containing outdated PxHlpa64.sys drivers. The resolution prevents system crashes during startup. IT administrators should verify driver compliance.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Windows 11",
+        "PxHlpa64.sys"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.IP-12",
+          "title": "Vulnerability Management"
+        }
+      ],
+      "mitre_ttps": [],
+      "remediation": "Update third-party drivers prior to installing current Windows 11 cumulative updates to prevent startup failures.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-boot-issues-caused-by-recent-windows-updates/"
+    },
+    {
+      "id": "issue-cve-2026-142748-27bfce",
+      "label": "NemesIIS (CVE-2026-142748) Threatens Microsoft IIS and ASP.NET",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "Critical",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T09:00:37Z",
+      "summary": "A critical zero-click flaw tracked as CVE-2026-142748 and dubbed NemesIIS affects Microsoft Internet Information Services (IIS) and ASP.NET. Attackers can exploit enterprise applications ranging from Exchange to Citrix and RD Web Access using a single unauthenticated HTTP request. Microsoft has released an official patch.",
+      "cvss_score": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "cve_ids": [
+        "CVE-2026-142748"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "IIS",
+        "ASP.NET",
+        "Exchange Server"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.IP-12",
+          "title": "Vulnerability Management"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Apply the December 2026 security updates addressing CVE-2026-142748 across all exposed IIS servers.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/"
+    },
+    {
+      "id": "issue-sap-patches-maximum-severity-flaws-in-comm",
+      "label": "SAP Patches Maximum-Severity Flaws in Commerce Cloud and API Gateway",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "Critical",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T08:25:38Z",
+      "summary": "SAP's December security update addresses 24 vulnerabilities, prominently featuring maximum-severity issues in SAP Commerce Cloud and Kyma API Gateway. These flaws could allow unauthenticated malicious actions if left unmitigated. Organizations must apply the latest patches to maintain security postures.",
+      "cvss_score": 10.0,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "SAP Commerce Cloud",
+        "Kyma API Gateway"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.IP-12",
+          "title": "Vulnerability Management"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Apply SAP's December 2026 patches to Commerce Cloud and API Gateway systems.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/sap-patches-max-severity-flaws-in-commerce-cloud-api-gateway/"
+    },
+    {
+      "id": "issue-anthropic-restricts-ai-cryptanalysis-amid",
+      "label": "Anthropic Restricts AI Cryptanalysis Amid Elliptic Curve Concerns",
+      "node_type": "issue",
+      "domain": "domain-ai",
+      "domain_label": "AI & Agentic Security",
+      "severity": "Info",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T22:56:57Z",
+      "summary": "Anthropic updated its safety policies to prevent Claude models from assisting in breaking conventional cryptography. This preventative measure responds to emerging discussions regarding potential vulnerabilities in elliptic curve cryptography (ECC). The governance update reinforces responsible AI deployment standards.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Claude AI"
+      ],
+      "controls": [
+        {
+          "framework": "NIST AI RMF",
+          "id": "MANAGE 2.1",
+          "title": "Risks associated with third-party entities are managed"
+        }
+      ],
+      "mitre_ttps": [],
+      "remediation": "Review AI system boundaries and ensure enterprise development standards prohibit utilizing LLMs for cryptanalytic attacks.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/anthropic-blocks-ai-assisted-cryptanalysis-amid-fears-of-ecc-weakness/"
+    },
+    {
+      "id": "issue-threat-actors-use-llm-assisted-framework-t",
+      "label": "Threat Actors Use LLM-Assisted Framework to Target Apereo CAS SSO",
+      "node_type": "issue",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "High",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T22:26:09Z",
+      "summary": "A threat actor leveraged an LLM-assisted attack framework to successfully compromise three organizations running Apereo Central Authentication Service (CAS). The attack targeted single sign-on infrastructure to steal authentication secrets. This campaign highlights the growing efficiency of AI-driven attacker workflows.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Apereo CAS SSO"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AA-03",
+          "title": "Identity Management and Access Control"
+        }
+      ],
+      "mitre_ttps": [
+        "T1589 - Gather Victim Identity Information"
+      ],
+      "remediation": "Harden single sign-on deployments, enforce multi-factor authentication, and monitor authentication logs for anomalous token requests.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/ai-assisted-hackers-stole-auth-secrets-in-apereo-cas-attacks/"
     }
   ],
   "edges": [
@@ -7758,6 +9125,776 @@
       "id": "e-issue-cve-2026-14569-issue-cve-2026-14569-related-to",
       "source": "issue-cve-2026-145693-3da0b3",
       "target": "issue-cve-2026-145693-85e6e5",
+      "relation": "related_to",
+      "label": "shared CVE"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-12187-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-121879",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-12187-vendor-siemens-affects-vend",
+      "source": "issue-cve-2026-121879",
+      "target": "vendor-siemens",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-12187-ttp-t1190-uses-ttp",
+      "source": "issue-cve-2026-121879",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-12187-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-121879",
+      "target": "ctrl-nist-csf-2-0-pr-pt-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-13311-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-133110",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-13311-vendor-siemens-affects-vend",
+      "source": "issue-cve-2026-133110",
+      "target": "vendor-siemens",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-13311-ttp-t1068-uses-ttp",
+      "source": "issue-cve-2026-133110",
+      "target": "ttp-t1068",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-13311-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-133110",
+      "target": "ctrl-nist-csf-2-0-pr-aa-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-ai-issue-cve-2026-10096-reports-issu",
+      "source": "domain-ai",
+      "target": "issue-cve-2026-100964",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-10096-vendor-nvidia-affects-vend",
+      "source": "issue-cve-2026-100964",
+      "target": "vendor-nvidia",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-10096-ttp-t1068-uses-ttp",
+      "source": "issue-cve-2026-100964",
+      "target": "ttp-t1068",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-10096-ctrl-nist-ai-rmf-man-mitigated-by",
+      "source": "issue-cve-2026-100964",
+      "target": "ctrl-nist-ai-rmf-manage-2-1",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-ai-issue-cve-2026-10096-reports-issu",
+      "source": "domain-ai",
+      "target": "issue-cve-2026-100966",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-10096-vendor-nvidia-affects-vend",
+      "source": "issue-cve-2026-100966",
+      "target": "vendor-nvidia",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-10096-ttp-t1548-uses-ttp",
+      "source": "issue-cve-2026-100966",
+      "target": "ttp-t1548",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-10096-ctrl-nist-ai-rmf-man-mitigated-by",
+      "source": "issue-cve-2026-100966",
+      "target": "ctrl-nist-ai-rmf-manage-2-4",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-10386-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-103862",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-10386-vendor-siemens-affects-vend",
+      "source": "issue-cve-2026-103862",
+      "target": "vendor-siemens",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-10386-ttp-t1190-uses-ttp",
+      "source": "issue-cve-2026-103862",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-10386-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-103862",
+      "target": "ctrl-nist-csf-2-0-pr-ds-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-14726-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-147264",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-14726-vendor-misp-affects-vend",
+      "source": "issue-cve-2026-147264",
+      "target": "vendor-misp",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-14726-ttp-t1499-uses-ttp",
+      "source": "issue-cve-2026-147264",
+      "target": "ttp-t1499",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-14726-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-147264",
+      "target": "ctrl-nist-csf-2-0-pr-pt-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-33859-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-33859",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-33859-vendor-siemens-affects-vend",
+      "source": "issue-cve-2026-33859",
+      "target": "vendor-siemens",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-33859-ttp-t1499-uses-ttp",
+      "source": "issue-cve-2026-33859",
+      "target": "ttp-t1499",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-33859-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-33859",
+      "target": "ctrl-nist-csf-2-0-pr-pt-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-33860-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-33860",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-33860-vendor-siemens-affects-vend",
+      "source": "issue-cve-2026-33860",
+      "target": "vendor-siemens",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-33860-ttp-t1190-uses-ttp",
+      "source": "issue-cve-2026-33860",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-33860-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-33860",
+      "target": "ctrl-nist-csf-2-0-pr-pt-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-ai-issue-cve-2026-10098-reports-issu",
+      "source": "domain-ai",
+      "target": "issue-cve-2026-100984",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-10098-vendor-nvidia-affects-vend",
+      "source": "issue-cve-2026-100984",
+      "target": "vendor-nvidia",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-10098-ttp-t1078-uses-ttp",
+      "source": "issue-cve-2026-100984",
+      "target": "ttp-t1078",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-10098-ctrl-nist-ai-rmf-man-mitigated-by",
+      "source": "issue-cve-2026-100984",
+      "target": "ctrl-nist-ai-rmf-manage-2-1",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-13568-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-135681",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-13568-vendor-siemens-affects-vend",
+      "source": "issue-cve-2026-135681",
+      "target": "vendor-siemens",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-13568-ttp-t1565-uses-ttp",
+      "source": "issue-cve-2026-135681",
+      "target": "ttp-t1565",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-13568-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-135681",
+      "target": "ctrl-nist-csf-2-0-pr-pt-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-ai-issue-cve-2026-11034-reports-issu",
+      "source": "domain-ai",
+      "target": "issue-cve-2026-110341",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-11034-vendor-nvidia-affects-vend",
+      "source": "issue-cve-2026-110341",
+      "target": "vendor-nvidia",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-11034-ttp-t1068-uses-ttp",
+      "source": "issue-cve-2026-110341",
+      "target": "ttp-t1068",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-11034-ctrl-nist-ai-rmf-man-mitigated-by",
+      "source": "issue-cve-2026-110341",
+      "target": "ctrl-nist-ai-rmf-manage-2-1",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-ai-issue-cve-2026-11034-reports-issu",
+      "source": "domain-ai",
+      "target": "issue-cve-2026-110343",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-11034-vendor-nvidia-affects-vend",
+      "source": "issue-cve-2026-110343",
+      "target": "vendor-nvidia",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-11034-ttp-t1068-uses-ttp",
+      "source": "issue-cve-2026-110343",
+      "target": "ttp-t1068",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-11034-ctrl-nist-ai-rmf-man-mitigated-by",
+      "source": "issue-cve-2026-110343",
+      "target": "ctrl-nist-ai-rmf-manage-2-1",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-ai-issue-ai-penetration-reports-issu",
+      "source": "domain-ai",
+      "target": "issue-ai-penetration-testing-trends-and-predicti",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-ai-penetration-ctrl-nist-ai-rmf-mea-mitigated-by",
+      "source": "issue-ai-penetration-testing-trends-and-predicti",
+      "target": "ctrl-nist-ai-rmf-measure-2-3",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-14274-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-142748",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-14274-vendor-microsoft-affects-vend",
+      "source": "issue-cve-2026-142748",
+      "target": "vendor-microsoft",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-14274-ttp-t1190-uses-ttp",
+      "source": "issue-cve-2026-142748",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-14274-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-142748",
+      "target": "ctrl-nist-csf-2-0-pr-pt-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-wordpress-plug-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-wordpress-plugin-notification-feeds-poison",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-wordpress-plug-vendor-wordpress-affects-vend",
+      "source": "issue-wordpress-plugin-notification-feeds-poison",
+      "target": "vendor-wordpress",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-wordpress-plug-ttp-t1195-uses-ttp",
+      "source": "issue-wordpress-plugin-notification-feeds-poison",
+      "target": "ttp-t1195",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-wordpress-plug-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-wordpress-plugin-notification-feeds-poison",
+      "target": "ctrl-nist-csf-2-0-pr-ds-06",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-iis2bleed-wind-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-iis2bleed-windows-http-sys-flaw-leads-to-m",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-iis2bleed-wind-vendor-microsoft-affects-vend",
+      "source": "issue-iis2bleed-windows-http-sys-flaw-leads-to-m",
+      "target": "vendor-microsoft",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-iis2bleed-wind-ttp-t1190-uses-ttp",
+      "source": "issue-iis2bleed-windows-http-sys-flaw-leads-to-m",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-iis2bleed-wind-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-iis2bleed-windows-http-sys-flaw-leads-to-m",
+      "target": "ctrl-nist-csf-2-0-pr-ps-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-14274-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-142748-134cf6",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-14274-vendor-microsoft-affects-vend",
+      "source": "issue-cve-2026-142748-134cf6",
+      "target": "vendor-microsoft",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-14274-ttp-t1190-uses-ttp",
+      "source": "issue-cve-2026-142748-134cf6",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-14274-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-142748-134cf6",
+      "target": "ctrl-nist-csf-2-0-pr-pt-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-microsoft-dece-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-microsoft-december-2026-patch-tuesday-fixe",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-microsoft-dece-vendor-microsoft-affects-vend",
+      "source": "issue-microsoft-december-2026-patch-tuesday-fixe",
+      "target": "vendor-microsoft",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-microsoft-dece-ttp-t1190-uses-ttp",
+      "source": "issue-microsoft-december-2026-patch-tuesday-fixe",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-microsoft-dece-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-microsoft-december-2026-patch-tuesday-fixe",
+      "target": "ctrl-nist-csf-2-0-pr-ip-12",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-ivanti-sap-and-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-ivanti-sap-and-watchguard-patch-max-severi",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-ivanti-sap-and-vendor-ivanti-affects-vend",
+      "source": "issue-ivanti-sap-and-watchguard-patch-max-severi",
+      "target": "vendor-ivanti",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-ivanti-sap-and-vendor-sap-affects-vend",
+      "source": "issue-ivanti-sap-and-watchguard-patch-max-severi",
+      "target": "vendor-sap",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-ivanti-sap-and-ttp-t1190-uses-ttp",
+      "source": "issue-ivanti-sap-and-watchguard-patch-max-severi",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-ivanti-sap-and-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-ivanti-sap-and-watchguard-patch-max-severi",
+      "target": "ctrl-nist-csf-2-0-pr-ip-12",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-ai-issue-anthropic-upda-reports-issu",
+      "source": "domain-ai",
+      "target": "issue-anthropic-updates-policy-to-restrict-claud",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-anthropic-upda-vendor-anthropic-affects-vend",
+      "source": "issue-anthropic-updates-policy-to-restrict-claud",
+      "target": "vendor-anthropic",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-anthropic-upda-ctrl-nist-ai-rmf-gov-mitigated-by",
+      "source": "issue-anthropic-updates-policy-to-restrict-claud",
+      "target": "ctrl-nist-ai-rmf-govern-1-1",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-endpoint-issue-microsoft-fixe-reports-issu",
+      "source": "domain-endpoint",
+      "target": "issue-microsoft-fixes-sql-server-performance-iss",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-microsoft-fixe-vendor-microsoft-affects-vend",
+      "source": "issue-microsoft-fixes-sql-server-performance-iss",
+      "target": "vendor-microsoft",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-microsoft-fixe-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-microsoft-fixes-sql-server-performance-iss",
+      "target": "ctrl-nist-csf-2-0-pr-ip-12",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-threat-issue-emperador-rans-reports-issu",
+      "source": "domain-threat",
+      "target": "issue-emperador-ransomware-deploys-custom-system",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-emperador-rans-vendor-microsoft-affects-vend",
+      "source": "issue-emperador-ransomware-deploys-custom-system",
+      "target": "vendor-microsoft",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-emperador-rans-ttp-t1562-uses-ttp",
+      "source": "issue-emperador-ransomware-deploys-custom-system",
+      "target": "ttp-t1562",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-emperador-rans-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-emperador-ransomware-deploys-custom-system",
+      "target": "ctrl-nist-csf-2-0-pr-ds-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-ivanti-warns-o-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-ivanti-warns-of-max-severity-itsm-remote-c",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-ivanti-warns-o-vendor-ivanti-affects-vend",
+      "source": "issue-ivanti-warns-of-max-severity-itsm-remote-c",
+      "target": "vendor-ivanti",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-ivanti-warns-o-ttp-t1190-uses-ttp",
+      "source": "issue-ivanti-warns-of-max-severity-itsm-remote-c",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-ivanti-warns-o-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-ivanti-warns-of-max-severity-itsm-remote-c",
+      "target": "ctrl-nist-csf-2-0-pr-ip-12",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-endpoint-issue-microsoft-fixe-reports-issu",
+      "source": "domain-endpoint",
+      "target": "issue-microsoft-fixes-windows-boot-issues-caused",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-microsoft-fixe-vendor-microsoft-affects-vend",
+      "source": "issue-microsoft-fixes-windows-boot-issues-caused",
+      "target": "vendor-microsoft",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-microsoft-fixe-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-microsoft-fixes-windows-boot-issues-caused",
+      "target": "ctrl-nist-csf-2-0-pr-ip-12",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-14274-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-142748-27bfce",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-14274-vendor-microsoft-affects-vend",
+      "source": "issue-cve-2026-142748-27bfce",
+      "target": "vendor-microsoft",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-14274-ttp-t1190-uses-ttp",
+      "source": "issue-cve-2026-142748-27bfce",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-14274-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-142748-27bfce",
+      "target": "ctrl-nist-csf-2-0-pr-ip-12",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-sap-patches-ma-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-sap-patches-maximum-severity-flaws-in-comm",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-sap-patches-ma-vendor-sap-affects-vend",
+      "source": "issue-sap-patches-maximum-severity-flaws-in-comm",
+      "target": "vendor-sap",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-sap-patches-ma-ttp-t1190-uses-ttp",
+      "source": "issue-sap-patches-maximum-severity-flaws-in-comm",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-sap-patches-ma-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-sap-patches-maximum-severity-flaws-in-comm",
+      "target": "ctrl-nist-csf-2-0-pr-ip-12",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-ai-issue-anthropic-rest-reports-issu",
+      "source": "domain-ai",
+      "target": "issue-anthropic-restricts-ai-cryptanalysis-amid",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-anthropic-rest-vendor-anthropic-affects-vend",
+      "source": "issue-anthropic-restricts-ai-cryptanalysis-amid",
+      "target": "vendor-anthropic",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-anthropic-rest-ctrl-nist-ai-rmf-man-mitigated-by",
+      "source": "issue-anthropic-restricts-ai-cryptanalysis-amid",
+      "target": "ctrl-nist-ai-rmf-manage-2-1",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-threat-issue-threat-actors-reports-issu",
+      "source": "domain-threat",
+      "target": "issue-threat-actors-use-llm-assisted-framework-t",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-threat-actors-vendor-apereo-affects-vend",
+      "source": "issue-threat-actors-use-llm-assisted-framework-t",
+      "target": "vendor-apereo",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-threat-actors-ttp-t1589-uses-ttp",
+      "source": "issue-threat-actors-use-llm-assisted-framework-t",
+      "target": "ttp-t1589",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-threat-actors-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-threat-actors-use-llm-assisted-framework-t",
+      "target": "ctrl-nist-csf-2-0-pr-aa-03",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-issue-cve-2026-14274-issue-cve-2026-14274-related-to",
+      "source": "issue-cve-2026-142748",
+      "target": "issue-cve-2026-142748-134cf6",
+      "relation": "related_to",
+      "label": "shared CVE"
+    },
+    {
+      "id": "e-issue-cve-2026-14274-issue-cve-2026-14274-related-to",
+      "source": "issue-cve-2026-142748",
+      "target": "issue-cve-2026-142748-27bfce",
+      "relation": "related_to",
+      "label": "shared CVE"
+    },
+    {
+      "id": "e-issue-cve-2026-14274-issue-cve-2026-14274-related-to",
+      "source": "issue-cve-2026-142748-134cf6",
+      "target": "issue-cve-2026-142748-27bfce",
       "relation": "related_to",
       "label": "shared CVE"
     }
