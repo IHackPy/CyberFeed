@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "CyberFeed — Daily Threat Intelligence Brain Map",
-    "generated_at": "2026-12-09T12:31:56Z",
+    "generated_at": "2026-12-09T14:23:00Z",
     "archive_window_days": 30,
     "sources": [
       {
@@ -49,7 +49,7 @@
       "domain_label": "Cybersecurity Landscape",
       "severity": "Info",
       "date": "2026-12-09",
-      "published_at": "2026-12-09T12:31:56Z",
+      "published_at": "2026-12-09T14:23:00Z",
       "summary": "Central command-center taxonomy aggregating daily threat intelligence, actively exploited vulnerabilities, AI/agentic security risks, cloud posture advisories, regulatory updates, endpoint telemetry, and MITRE ATT&CK adversary TTPs across a rolling 30-day archive.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -85,7 +85,7 @@
       "domain_label": "Vulnerabilities & Exploits",
       "severity": "Critical",
       "date": "2026-12-09",
-      "published_at": "2026-12-09T12:31:56Z",
+      "published_at": "2026-12-09T14:23:00Z",
       "summary": "Zero-days, CISA Known Exploited Vulnerabilities (KEV), high-CVSS NVD disclosures, and active weaponized exploits targeting edge appliances, hypervisors, and enterprise software.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -123,7 +123,7 @@
       "domain_label": "AI & Agentic Security",
       "severity": "Critical",
       "date": "2026-12-09",
-      "published_at": "2026-12-09T12:31:56Z",
+      "published_at": "2026-12-09T14:23:00Z",
       "summary": "Threats targeting LLM applications, autonomous coding/enterprise agents, Model Context Protocol (MCP) tool servers, indirect prompt injection, RAG poisoning, and AI supply chain compromises.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -161,7 +161,7 @@
       "domain_label": "Cloud & SaaS Security",
       "severity": "High",
       "date": "2026-12-09",
-      "published_at": "2026-12-09T12:31:56Z",
+      "published_at": "2026-12-09T14:23:00Z",
       "summary": "IAM privilege escalation paths, OAuth/SSO token abuse, Kubernetes & container escapes, CI/CD secret exfiltration, and multi-tenant SaaS misconfigurations.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -201,7 +201,7 @@
       "domain_label": "GRC & Regulatory Compliance",
       "severity": "Info",
       "date": "2026-12-09",
-      "published_at": "2026-12-09T12:31:56Z",
+      "published_at": "2026-12-09T14:23:00Z",
       "summary": "Updates to NIST Cybersecurity Framework 2.0, NIST SP 800-53, ISO/IEC 27001, EU NIS2/DORA enforcement, SEC cyber disclosure mandates, and AI governance standards.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -237,7 +237,7 @@
       "domain_label": "Endpoint & Network",
       "severity": "High",
       "date": "2026-12-09",
-      "published_at": "2026-12-09T12:31:56Z",
+      "published_at": "2026-12-09T14:23:00Z",
       "summary": "Kernel/EDR bypasses, BYOVD driver abuse, Windows/Linux/macOS privilege escalation, DNS/BGP hijacking, and lateral movement detections across corporate networks.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -277,7 +277,7 @@
       "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
       "severity": "Critical",
       "date": "2026-12-09",
-      "published_at": "2026-12-09T12:31:56Z",
+      "published_at": "2026-12-09T14:23:00Z",
       "summary": "Tracked APT groups, ransomware-as-a-service (RaaS) affiliates, initial access brokers, malware loaders, and emerging MITRE ATT&CK behavioral patterns.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -7172,6 +7172,872 @@
       "remediation": "Harden single sign-on deployments, enforce multi-factor authentication, and monitor authentication logs for anomalous token requests.",
       "source_name": "BleepingComputer",
       "source_url": "https://www.bleepingcomputer.com/news/security/ai-assisted-hackers-stole-auth-secrets-in-apereo-cas-attacks/"
+    },
+    {
+      "id": "issue-cve-2026-126260",
+      "label": "Fortinet FortiAnalyzer/FortiManager OFTP SSRF Vulnerability",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "Critical",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T15:17:44.220000Z",
+      "summary": "A server-side request forgery (SSRF) vulnerability in Fortinet FortiAnalyzer and FortiManager allows unauthenticated attackers with access to the OFTP port to execute requests server-side. Attackers can submit crafted OFTP packets to interact with internal services or restricted endpoints.",
+      "cvss_score": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "cve_ids": [
+        "CVE-2026-126260"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "FortiAnalyzer 8.0.0",
+        "FortiAnalyzer 7.6.0-7.6.7",
+        "FortiAnalyzer 7.4.0-7.4.11",
+        "FortiManager 8.0.0",
+        "FortiManager 7.6.0-7.6.7",
+        "FortiManager 7.4.0-7.4.11"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Software and Hardware Integrity"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of technical vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Upgrade FortiAnalyzer and FortiManager to patched versions and restrict exposure of the OFTP service port to authorized internal networks.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126260"
+    },
+    {
+      "id": "issue-cve-2026-147279",
+      "label": "Atom Custom Components API Authorization Bypass",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "Critical",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T15:17:59.827000Z",
+      "summary": "An authorization bypass vulnerability in Atom's Custom Components API allows attackers to manipulate other users' private components by supplying a target user ID in query parameters. Knowledge of a target's user ID allows attackers to read, create, modify, or delete components rendered on victim canvases.",
+      "cvss_score": 9.1,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "cve_ids": [
+        "CVE-2026-147279"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Atom <= 7.0"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AA-01",
+          "title": "Identity and Access Management"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.3",
+          "title": "Information access restriction"
+        }
+      ],
+      "mitre_ttps": [
+        "T1550 - Use Alternate Authentication Material"
+      ],
+      "remediation": "Apply vendor patches to Atom to enforce strict server-side authorization checks on all /api/components endpoints.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147279"
+    },
+    {
+      "id": "vendor-atom",
+      "label": "Vendor: Atom",
+      "node_type": "vendor",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "Critical",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T15:17:59.827000Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (Atom).",
+      "cvss_score": 9.1,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-147279"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Atom <= 7.0"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AA-01",
+          "title": "Identity and Access Management"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.3",
+          "title": "Information access restriction"
+        }
+      ],
+      "mitre_ttps": [
+        "T1550 - Use Alternate Authentication Material"
+      ],
+      "remediation": "Apply vendor patches to Atom to enforce strict server-side authorization checks on all /api/components endpoints.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147279"
+    },
+    {
+      "id": "ttp-t1550",
+      "label": "MITRE T1550 - Use Alternate Authentication",
+      "node_type": "ttp",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "Critical",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T15:17:59.827000Z",
+      "summary": "Adversary technique observed in active threats: T1550 - Use Alternate Authentication Material.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-147279"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Atom <= 7.0"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AA-01",
+          "title": "Identity and Access Management"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.3",
+          "title": "Information access restriction"
+        }
+      ],
+      "mitre_ttps": [
+        "T1550 - Use Alternate Authentication Material"
+      ],
+      "remediation": "Apply vendor patches to Atom to enforce strict server-side authorization checks on all /api/components endpoints.",
+      "source_name": "MITRE ATT&CK",
+      "source_url": "https://attack.mitre.org/techniques/T1550/"
+    },
+    {
+      "id": "issue-cve-2026-147268",
+      "label": "InternLM LMDeploy Video Frame Sampling Memory Exhaustion DoS",
+      "node_type": "issue",
+      "domain": "domain-ai",
+      "domain_label": "AI & Agentic Security",
+      "severity": "High",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T15:17:57.773000Z",
+      "summary": "A resource consumption flaw in InternLM LMDeploy enables unauthenticated remote attackers to bypass video frame sampling limits via chat completion parameters. By submitting requests with num_frames set to -1, attackers exhaust system memory, crashing the inference server.",
+      "cvss_score": 8.7,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "cve_ids": [
+        "CVE-2026-147268"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "InternLM LMDeploy 0.12.3 through 0.18.0"
+      ],
+      "controls": [
+        {
+          "framework": "OWASP LLM Top 10",
+          "id": "LLM04:2025",
+          "title": "Model Denial of Service"
+        },
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Software and Hardware Integrity"
+        }
+      ],
+      "mitre_ttps": [
+        "T1499 - Endpoint Denial of Service"
+      ],
+      "remediation": "Upgrade LMDeploy past version 0.18.0 and enforce maximum parameter upper bounds for video frame processing.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147268"
+    },
+    {
+      "id": "vendor-internlm",
+      "label": "Vendor: InternLM",
+      "node_type": "vendor",
+      "domain": "domain-ai",
+      "domain_label": "AI & Agentic Security",
+      "severity": "High",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T15:17:57.773000Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (InternLM).",
+      "cvss_score": 8.7,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-147268"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "InternLM LMDeploy 0.12.3 through 0.18.0"
+      ],
+      "controls": [
+        {
+          "framework": "OWASP LLM Top 10",
+          "id": "LLM04:2025",
+          "title": "Model Denial of Service"
+        },
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Software and Hardware Integrity"
+        }
+      ],
+      "mitre_ttps": [
+        "T1499 - Endpoint Denial of Service"
+      ],
+      "remediation": "Upgrade LMDeploy past version 0.18.0 and enforce maximum parameter upper bounds for video frame processing.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147268"
+    },
+    {
+      "id": "ctrl-owasp-llm-top-10-llm04-2025",
+      "label": "Control: LLM04:2025",
+      "node_type": "control",
+      "domain": "domain-grc",
+      "domain_label": "GRC & Regulatory Compliance",
+      "severity": "Info",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T15:17:57.773000Z",
+      "summary": "Mapped security control OWASP LLM Top 10 LLM04:2025: Model Denial of Service.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-147268"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [],
+      "controls": [
+        {
+          "framework": "OWASP LLM Top 10",
+          "id": "LLM04:2025",
+          "title": "Model Denial of Service"
+        }
+      ],
+      "mitre_ttps": [],
+      "remediation": "Upgrade LMDeploy past version 0.18.0 and enforce maximum parameter upper bounds for video frame processing.",
+      "source_name": "OWASP LLM Top 10",
+      "source_url": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "issue-cve-2026-147269",
+      "label": "InternLM LMDeploy Image Upscaling Resource Exhaustion DoS",
+      "node_type": "issue",
+      "domain": "domain-ai",
+      "domain_label": "AI & Agentic Security",
+      "severity": "High",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T15:17:57.973000Z",
+      "summary": "InternLM LMDeploy allows remote attackers to bypass configured image size limits by manipulating multimodal processor keyword arguments. By specifying excessive pixel parameters in chat completions, attackers trigger massive image upscaling that exhausts host and GPU memory.",
+      "cvss_score": 8.7,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "cve_ids": [
+        "CVE-2026-147269"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "InternLM LMDeploy 0.13.0 through 0.18.0"
+      ],
+      "controls": [
+        {
+          "framework": "OWASP LLM Top 10",
+          "id": "LLM04:2025",
+          "title": "Model Denial of Service"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of technical vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1499 - Endpoint Denial of Service"
+      ],
+      "remediation": "Update LMDeploy to fixed versions that disallow override parameters for image resolution limits.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147269"
+    },
+    {
+      "id": "issue-cve-2026-147270",
+      "label": "InternLM LMDeploy Media Fetching Memory Exhaustion DoS",
+      "node_type": "issue",
+      "domain": "domain-ai",
+      "domain_label": "AI & Agentic Security",
+      "severity": "High",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T15:17:58.177000Z",
+      "summary": "An uncontrolled resource consumption vulnerability in InternLM LMDeploy's URL loader permits unauthenticated remote attackers to crash the API server. Providing media URLs returning huge payloads causes the server to load arbitrary data amounts into memory, causing out-of-memory failure.",
+      "cvss_score": 8.7,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "cve_ids": [
+        "CVE-2026-147270"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "InternLM LMDeploy <= 0.18.0"
+      ],
+      "controls": [
+        {
+          "framework": "OWASP LLM Top 10",
+          "id": "LLM04:2025",
+          "title": "Model Denial of Service"
+        },
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Software and Hardware Integrity"
+        }
+      ],
+      "mitre_ttps": [
+        "T1499 - Endpoint Denial of Service"
+      ],
+      "remediation": "Update LMDeploy to a fixed version and configure streaming byte limits on external remote URL fetches.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147270"
+    },
+    {
+      "id": "issue-cve-2026-147276",
+      "label": "ProcessWire Field Authorization Bypass for Image Variations",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T15:17:59.293000Z",
+      "summary": "ProcessWire contains an authorization bypass vulnerability in its image permission checking logic. Attackers with access to view a page can bypass field permissions to download restricted image derivatives by directly requesting filenames of image variations.",
+      "cvss_score": 8.7,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "cve_ids": [
+        "CVE-2026-147276"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "ProcessWire 3.0.166 before 3.0.260"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AA-01",
+          "title": "Identity and Access Management"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.3",
+          "title": "Information access restriction"
+        }
+      ],
+      "mitre_ttps": [
+        "T1213 - Data from Information Repositories"
+      ],
+      "remediation": "Update ProcessWire to version 3.0.260 or later.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147276"
+    },
+    {
+      "id": "vendor-processwire",
+      "label": "Vendor: ProcessWire",
+      "node_type": "vendor",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T15:17:59.293000Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (ProcessWire).",
+      "cvss_score": 8.7,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-147276"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "ProcessWire 3.0.166 before 3.0.260"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AA-01",
+          "title": "Identity and Access Management"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.3",
+          "title": "Information access restriction"
+        }
+      ],
+      "mitre_ttps": [
+        "T1213 - Data from Information Repositories"
+      ],
+      "remediation": "Update ProcessWire to version 3.0.260 or later.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147276"
+    },
+    {
+      "id": "ttp-t1213",
+      "label": "MITRE T1213 - Data from Information Reposi",
+      "node_type": "ttp",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "High",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T15:17:59.293000Z",
+      "summary": "Adversary technique observed in active threats: T1213 - Data from Information Repositories.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-147276"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "ProcessWire 3.0.166 before 3.0.260"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AA-01",
+          "title": "Identity and Access Management"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.3",
+          "title": "Information access restriction"
+        }
+      ],
+      "mitre_ttps": [
+        "T1213 - Data from Information Repositories"
+      ],
+      "remediation": "Update ProcessWire to version 3.0.260 or later.",
+      "source_name": "MITRE ATT&CK",
+      "source_url": "https://attack.mitre.org/techniques/T1213/"
+    },
+    {
+      "id": "issue-cve-2026-144223",
+      "label": "Autodesk Fusion WebView Debugging Access Control Issue",
+      "node_type": "issue",
+      "domain": "domain-endpoint",
+      "domain_label": "Endpoint & Network",
+      "severity": "High",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T15:17:48.467000Z",
+      "summary": "An improper access control vulnerability in Autodesk Fusion's embedded WebView debugging interface allows local processes to execute malicious JavaScript. Attackers can leverage this to read local system files and harvest user authentication tokens.",
+      "cvss_score": 8.6,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
+      "cve_ids": [
+        "CVE-2026-144223"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Autodesk Fusion"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Software and Hardware Integrity"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.9",
+          "title": "Configuration management"
+        }
+      ],
+      "mitre_ttps": [
+        "T1552 - Unsecured Credentials",
+        "T1185 - Browser Session Hijacking"
+      ],
+      "remediation": "Update Autodesk Fusion desktop software to the latest release and disable debugging flags on production WebViews.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144223"
+    },
+    {
+      "id": "vendor-autodesk",
+      "label": "Vendor: Autodesk",
+      "node_type": "vendor",
+      "domain": "domain-endpoint",
+      "domain_label": "Endpoint & Network",
+      "severity": "High",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T15:17:48.467000Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (Autodesk).",
+      "cvss_score": 8.6,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-144223"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Autodesk Fusion"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Software and Hardware Integrity"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.9",
+          "title": "Configuration management"
+        }
+      ],
+      "mitre_ttps": [
+        "T1552 - Unsecured Credentials",
+        "T1185 - Browser Session Hijacking"
+      ],
+      "remediation": "Update Autodesk Fusion desktop software to the latest release and disable debugging flags on production WebViews.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144223"
+    },
+    {
+      "id": "ttp-t1185",
+      "label": "MITRE T1185 - Browser Session Hijacking",
+      "node_type": "ttp",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "High",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T15:17:48.467000Z",
+      "summary": "Adversary technique observed in active threats: T1185 - Browser Session Hijacking.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-144223"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Autodesk Fusion"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Software and Hardware Integrity"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.9",
+          "title": "Configuration management"
+        }
+      ],
+      "mitre_ttps": [
+        "T1185 - Browser Session Hijacking"
+      ],
+      "remediation": "Update Autodesk Fusion desktop software to the latest release and disable debugging flags on production WebViews.",
+      "source_name": "MITRE ATT&CK",
+      "source_url": "https://attack.mitre.org/techniques/T1185/"
+    },
+    {
+      "id": "issue-cve-2026-147273",
+      "label": "ProcessWire Template Import Eval Injection Arbitrary Code Execution",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T15:17:58.747000Z",
+      "summary": "An eval injection vulnerability in ProcessWire allows authenticated users with template-admin permissions to execute arbitrary code. By importing custom fieldgroupContexts with planted code, attackers trigger eval execution as the web server user.",
+      "cvss_score": 8.5,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "cve_ids": [
+        "CVE-2026-147273"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "ProcessWire before 3.0.260"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Software and Hardware Integrity"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.28",
+          "title": "Secure coding"
+        }
+      ],
+      "mitre_ttps": [
+        "T1059 - Command and Scripting Interpreter"
+      ],
+      "remediation": "Upgrade ProcessWire to 3.0.260 or later and restrict template-admin privileges.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147273"
+    },
+    {
+      "id": "issue-cve-2026-147287",
+      "label": "RT-Thread DFS v2 File Layer Use-After-Free Vulnerability",
+      "node_type": "issue",
+      "domain": "domain-endpoint",
+      "domain_label": "Endpoint & Network",
+      "severity": "High",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T15:18:01.513000Z",
+      "summary": "A use-after-free vulnerability in RT-Thread's DFS v2 file layer allows local processes to corrupt kernel memory. Closing a file descriptor while blocked on I/O operations from another thread causes unsafe access to freed struct memory, leading to kernel crashes or privilege escalation.",
+      "cvss_score": 8.5,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "cve_ids": [
+        "CVE-2026-147287"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "RT-Thread <= 5.3.0"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Software and Hardware Integrity"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of technical vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1068 - Exploitation for Privilege Escalation"
+      ],
+      "remediation": "Apply the latest vendor patches from the RT-Thread repository fixing thread lock mechanisms in DFS v2.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147287"
+    },
+    {
+      "id": "vendor-rt-thread",
+      "label": "Vendor: RT-Thread",
+      "node_type": "vendor",
+      "domain": "domain-endpoint",
+      "domain_label": "Endpoint & Network",
+      "severity": "High",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T15:18:01.513000Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (RT-Thread).",
+      "cvss_score": 8.5,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-147287"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "RT-Thread <= 5.3.0"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Software and Hardware Integrity"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of technical vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1068 - Exploitation for Privilege Escalation"
+      ],
+      "remediation": "Apply the latest vendor patches from the RT-Thread repository fixing thread lock mechanisms in DFS v2.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147287"
+    },
+    {
+      "id": "issue-cve-2026-147288",
+      "label": "RT-Thread Message Queue Type Confusion Kernel Memory Hijack",
+      "node_type": "issue",
+      "domain": "domain-endpoint",
+      "domain_label": "Endpoint & Network",
+      "severity": "High",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T15:18:01.730000Z",
+      "summary": "A type confusion vulnerability in RT-Thread's mqueue implementation allows local RT-Smart processes to read and overwrite kernel memory. Passing incompatible descriptors to message queue functions allows attackers to hijack control flow via forged pointers.",
+      "cvss_score": 8.5,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "cve_ids": [
+        "CVE-2026-147288"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "RT-Thread <= 5.3.0"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Software and Hardware Integrity"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.28",
+          "title": "Secure coding"
+        }
+      ],
+      "mitre_ttps": [
+        "T1068 - Exploitation for Privilege Escalation"
+      ],
+      "remediation": "Update RT-Thread RT-Smart kernel to fixed releases incorporating strict descriptor type checking.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147288"
+    },
+    {
+      "id": "issue-cve-2026-132613",
+      "label": "Insufficiently Protected Local Database Credentials Leak",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T15:17:45.443000Z",
+      "summary": "An insufficiently protected credentials vulnerability allows local low-privileged users to recover sensitive stored database credentials. Inadequate encryption or permission controls on credential material allow local unauthorized access.",
+      "cvss_score": 8.4,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "cve_ids": [
+        "CVE-2026-132613"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AA-01",
+          "title": "Identity and Access Management"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.24",
+          "title": "Use of cryptography"
+        }
+      ],
+      "mitre_ttps": [
+        "T1552 - Unsecured Credentials"
+      ],
+      "remediation": "Encrypt stored database credentials using strong cryptographic primitives and restrict local access permissions to key storage locations.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-132613"
+    },
+    {
+      "id": "issue-cve-2026-147277",
+      "label": "ProcessWire Admin UI Stored Cross-Site Scripting",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-08",
+      "published_at": "2026-12-08T15:17:59.470000Z",
+      "summary": "A stored cross-site scripting (XSS) vulnerability in ProcessWire's AdminThemeUikit allows authenticated page editors to execute arbitrary JavaScript in administrative sessions. Oversized page titles are entity-decoded and written to the DOM unsanitized, allowing session hijack.",
+      "cvss_score": 8.3,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:H/VI:L/VA:N/SC:H/SI:L/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "cve_ids": [
+        "CVE-2026-147277"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "ProcessWire before 3.0.260"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Software and Hardware Integrity"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.28",
+          "title": "Secure coding"
+        }
+      ],
+      "mitre_ttps": [
+        "T1059 - Command and Scripting Interpreter"
+      ],
+      "remediation": "Upgrade ProcessWire to version 3.0.260 or higher.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147277"
+    },
+    {
+      "id": "issue-google-gvisor-container-escape-flaws-grant",
+      "label": "Google gVisor Container Escape Flaws Grant Host Root Access",
+      "node_type": "issue",
+      "domain": "domain-cloud",
+      "domain_label": "Cloud & SaaS Security",
+      "severity": "Critical",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T12:40:00Z",
+      "summary": "Researchers identified a chain of four vulnerabilities in Google's gVisor container sandbox that allows attackers to escape the container environment. Exploiting the flaw in gVisor's default configuration grants arbitrary code execution with host root privileges.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "gVisor container runtime"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Software and Hardware Integrity"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of technical vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1611 - Escape to Host"
+      ],
+      "remediation": "Update gVisor container runtime to the latest patched version released by Google.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/researchers-chain-four-gvisor-flaws-to.html"
+    },
+    {
+      "id": "ttp-t1611",
+      "label": "MITRE T1611 - Escape to Host",
+      "node_type": "ttp",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "Critical",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T12:40:00Z",
+      "summary": "Adversary technique observed in active threats: T1611 - Escape to Host.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "gVisor container runtime"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Software and Hardware Integrity"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of technical vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1611 - Escape to Host"
+      ],
+      "remediation": "Update gVisor container runtime to the latest patched version released by Google.",
+      "source_name": "MITRE ATT&CK",
+      "source_url": "https://attack.mitre.org/techniques/T1611/"
     }
   ],
   "edges": [
@@ -9897,6 +10763,370 @@
       "target": "issue-cve-2026-142748-27bfce",
       "relation": "related_to",
       "label": "shared CVE"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-12626-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-126260",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-12626-vendor-fortinet-affects-vend",
+      "source": "issue-cve-2026-126260",
+      "target": "vendor-fortinet",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-12626-ttp-t1190-uses-ttp",
+      "source": "issue-cve-2026-126260",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-12626-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-126260",
+      "target": "ctrl-nist-csf-2-0-pr-ps-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-14727-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-147279",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-14727-vendor-atom-affects-vend",
+      "source": "issue-cve-2026-147279",
+      "target": "vendor-atom",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-14727-ttp-t1550-uses-ttp",
+      "source": "issue-cve-2026-147279",
+      "target": "ttp-t1550",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-14727-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-147279",
+      "target": "ctrl-nist-csf-2-0-pr-aa-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-ai-issue-cve-2026-14726-reports-issu",
+      "source": "domain-ai",
+      "target": "issue-cve-2026-147268",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-14726-vendor-internlm-affects-vend",
+      "source": "issue-cve-2026-147268",
+      "target": "vendor-internlm",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-14726-ttp-t1499-uses-ttp",
+      "source": "issue-cve-2026-147268",
+      "target": "ttp-t1499",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-14726-ctrl-owasp-llm-top-1-mitigated-by",
+      "source": "issue-cve-2026-147268",
+      "target": "ctrl-owasp-llm-top-10-llm04-2025",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-ai-issue-cve-2026-14726-reports-issu",
+      "source": "domain-ai",
+      "target": "issue-cve-2026-147269",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-14726-vendor-internlm-affects-vend",
+      "source": "issue-cve-2026-147269",
+      "target": "vendor-internlm",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-14726-ttp-t1499-uses-ttp",
+      "source": "issue-cve-2026-147269",
+      "target": "ttp-t1499",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-14726-ctrl-owasp-llm-top-1-mitigated-by",
+      "source": "issue-cve-2026-147269",
+      "target": "ctrl-owasp-llm-top-10-llm04-2025",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-ai-issue-cve-2026-14727-reports-issu",
+      "source": "domain-ai",
+      "target": "issue-cve-2026-147270",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-14727-vendor-internlm-affects-vend",
+      "source": "issue-cve-2026-147270",
+      "target": "vendor-internlm",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-14727-ttp-t1499-uses-ttp",
+      "source": "issue-cve-2026-147270",
+      "target": "ttp-t1499",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-14727-ctrl-owasp-llm-top-1-mitigated-by",
+      "source": "issue-cve-2026-147270",
+      "target": "ctrl-owasp-llm-top-10-llm04-2025",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-14727-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-147276",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-14727-vendor-processwire-affects-vend",
+      "source": "issue-cve-2026-147276",
+      "target": "vendor-processwire",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-14727-ttp-t1213-uses-ttp",
+      "source": "issue-cve-2026-147276",
+      "target": "ttp-t1213",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-14727-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-147276",
+      "target": "ctrl-nist-csf-2-0-pr-aa-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-endpoint-issue-cve-2026-14422-reports-issu",
+      "source": "domain-endpoint",
+      "target": "issue-cve-2026-144223",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-14422-vendor-autodesk-affects-vend",
+      "source": "issue-cve-2026-144223",
+      "target": "vendor-autodesk",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-14422-ttp-t1552-uses-ttp",
+      "source": "issue-cve-2026-144223",
+      "target": "ttp-t1552",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-14422-ttp-t1185-uses-ttp",
+      "source": "issue-cve-2026-144223",
+      "target": "ttp-t1185",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-14422-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-144223",
+      "target": "ctrl-nist-csf-2-0-pr-ps-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-14727-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-147273",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-14727-vendor-processwire-affects-vend",
+      "source": "issue-cve-2026-147273",
+      "target": "vendor-processwire",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-14727-ttp-t1059-uses-ttp",
+      "source": "issue-cve-2026-147273",
+      "target": "ttp-t1059",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-14727-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-147273",
+      "target": "ctrl-nist-csf-2-0-pr-ps-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-endpoint-issue-cve-2026-14728-reports-issu",
+      "source": "domain-endpoint",
+      "target": "issue-cve-2026-147287",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-14728-vendor-rt-thread-affects-vend",
+      "source": "issue-cve-2026-147287",
+      "target": "vendor-rt-thread",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-14728-ttp-t1068-uses-ttp",
+      "source": "issue-cve-2026-147287",
+      "target": "ttp-t1068",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-14728-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-147287",
+      "target": "ctrl-nist-csf-2-0-pr-ps-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-endpoint-issue-cve-2026-14728-reports-issu",
+      "source": "domain-endpoint",
+      "target": "issue-cve-2026-147288",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-14728-vendor-rt-thread-affects-vend",
+      "source": "issue-cve-2026-147288",
+      "target": "vendor-rt-thread",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-14728-ttp-t1068-uses-ttp",
+      "source": "issue-cve-2026-147288",
+      "target": "ttp-t1068",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-14728-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-147288",
+      "target": "ctrl-nist-csf-2-0-pr-ps-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-13261-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-132613",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-13261-ttp-t1552-uses-ttp",
+      "source": "issue-cve-2026-132613",
+      "target": "ttp-t1552",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-13261-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-132613",
+      "target": "ctrl-nist-csf-2-0-pr-aa-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-14727-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-147277",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-14727-vendor-processwire-affects-vend",
+      "source": "issue-cve-2026-147277",
+      "target": "vendor-processwire",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-14727-ttp-t1059-uses-ttp",
+      "source": "issue-cve-2026-147277",
+      "target": "ttp-t1059",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-14727-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-147277",
+      "target": "ctrl-nist-csf-2-0-pr-ps-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-cloud-issue-google-gvisor-reports-issu",
+      "source": "domain-cloud",
+      "target": "issue-google-gvisor-container-escape-flaws-grant",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-google-gvisor-vendor-google-affects-vend",
+      "source": "issue-google-gvisor-container-escape-flaws-grant",
+      "target": "vendor-google",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-google-gvisor-ttp-t1611-uses-ttp",
+      "source": "issue-google-gvisor-container-escape-flaws-grant",
+      "target": "ttp-t1611",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-google-gvisor-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-google-gvisor-container-escape-flaws-grant",
+      "target": "ctrl-nist-csf-2-0-pr-ps-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
     }
   ]
 }
