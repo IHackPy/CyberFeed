@@ -141,3 +141,12 @@ $env:GEMINI_API_KEY = "YOUR_GEMINI_API_KEY"
 - `--archive-days 30`: Rolling retention window in days (default `30`).
 - `--model <model-id>`: Override the Gemini model (or set `GEMINI_MODEL` env var).
 - `--dry-run`: Fetch and deduplicate feeds without calling Gemini or writing `brain-map.json`.
+
+---
+
+## License
+
+Licensed under the **Apache License, Version 2.0** — see [LICENSE](LICENSE) and [NOTICE](NOTICE) for full terms and attribution requirements.
+
+Copyright © 2026 **IHackPy**.
+
