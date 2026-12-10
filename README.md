@@ -7,6 +7,12 @@ CyberFeed is a self-updating, static cybersecurity command-center dashboard that
 
 ---
 
+## Demo Walkthrough
+
+https://github.com/IHackPy/CyberFeed/raw/main/media/cyberfeed-demo.mp4
+
+---
+
 ## CyberFeed Security Suite
 
 CyberFeed serves as the unified umbrella for two complementary open-source security platforms:
