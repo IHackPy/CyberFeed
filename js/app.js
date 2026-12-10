@@ -122,6 +122,8 @@
     drawerRemediation: document.getElementById('drawer-remediation'),
     sectionRelated: document.getElementById('section-related'),
     drawerRelated: document.getElementById('drawer-related'),
+    sectionSources: document.getElementById('section-sources'),
+    drawerSources: document.getElementById('drawer-sources'),
     drawerSourceLink: document.getElementById('drawer-source-link'),
     btnOpenScopeGuard: document.getElementById('btn-open-scopeguard'),
     btnCloseScopeGuard: document.getElementById('btn-close-scopeguard'),
@@ -202,14 +204,15 @@
   function matchesSearch(node, query) {
     if (!query) return true;
     const q = query.toLowerCase();
+    const isEntity = ['vendor', 'ttp', 'control'].includes(node.node_type);
     const haystackParts = [
       node.label,
       node.summary,
       node.domain_label,
       node.source_name,
       node.remediation,
-      ...(node.cve_ids || []),
-      ...(node.affected_tech || []),
+      ...(isEntity ? [] : (node.cve_ids || [])),
+      ...(isEntity ? [] : (node.affected_tech || [])),
       ...(node.mitre_ttps || []),
       ...(node.controls || []).map(c =>
         typeof c === 'string' ? c : `${c.framework || ''} ${c.id || ''} ${c.title || ''}`
@@ -381,37 +384,44 @@
       labelMeta.set(d.id, { halign: 'center', valign: 'center' });
 
       const dIssues = sortIssuesForLayout(issuesByDomain.get(d.id) || []);
-      const perRing = isSingleDomain ? 8 : 5;
-      const sectorSpan = isSingleDomain ? Math.PI * 0.88 : 0.72; // leave clean margin between adjacent sectors
+      const ringCaps = isSingleDomain ? [8, 11, 14, 17] : [4, 6, 8, 10, 12];
+      let issueCursor = 0;
+      let ringIdx = 0;
 
-      dIssues.forEach((issue, idx) => {
-        const ringIdx = Math.floor(idx / perRing);
-        const posInRing = idx % perRing;
-        const countInThisRing = Math.min(perRing, dIssues.length - ringIdx * perRing);
+      while (issueCursor < dIssues.length) {
+        const cap = ringCaps[Math.min(ringIdx, ringCaps.length - 1)];
+        const slice = dIssues.slice(issueCursor, issueCursor + cap);
+        const countInThisRing = slice.length;
+        const sectorSpan = isSingleDomain ? Math.PI * 0.92 : Math.min(0.84, 0.68 + ringIdx * 0.04);
 
-        const frac = countInThisRing === 1 ? 0 : (posInRing / (countInThisRing - 1)) - 0.5;
-        const stagger = ringIdx % 2 === 1 ? (sectorSpan / (perRing * 2.2)) : 0;
-        const issueAngle = angle + frac * sectorSpan + stagger;
+        slice.forEach((issue, posInRing) => {
+          const frac = countInThisRing === 1 ? 0 : (posInRing / (countInThisRing - 1)) - 0.5;
+          const stagger = ringIdx % 2 === 1 && countInThisRing > 1 ? (sectorSpan / (countInThisRing * 2.4)) : 0;
+          const issueAngle = angle + frac * sectorSpan + stagger;
 
-        const rx = (isSingleDomain ? 360 : 620) + ringIdx * 235;
-        const ry = (isSingleDomain ? 260 : 385) + ringIdx * 155;
-        const ix = (isSingleDomain ? -120 : 0) + Math.cos(issueAngle) * rx;
-        const iy = Math.sin(issueAngle) * ry;
+          const rx = (isSingleDomain ? 360 : 620) + ringIdx * 240;
+          const ry = (isSingleDomain ? 260 : 385) + ringIdx * 160;
+          const ix = (isSingleDomain ? -120 : 0) + Math.cos(issueAngle) * rx;
+          const iy = Math.sin(issueAngle) * ry;
 
-        positions.set(issue.id, { x: ix, y: iy });
-        const cosA = Math.cos(issueAngle);
-        const sinA = Math.sin(issueAngle);
-        let halign = 'center';
-        let valign = 'bottom';
-        if (Math.abs(cosA) > 0.12) {
-          halign = cosA >= 0 ? 'right' : 'left';
-          valign = 'center';
-        } else {
-          halign = 'center';
-          valign = sinA >= 0 ? 'bottom' : 'top';
-        }
-        labelMeta.set(issue.id, { halign, valign, angle: issueAngle });
-      });
+          positions.set(issue.id, { x: ix, y: iy });
+          const cosA = Math.cos(issueAngle);
+          const sinA = Math.sin(issueAngle);
+          let halign = 'center';
+          let valign = 'bottom';
+          if (Math.abs(cosA) > 0.12) {
+            halign = cosA >= 0 ? 'right' : 'left';
+            valign = 'center';
+          } else {
+            halign = 'center';
+            valign = sinA >= 0 ? 'bottom' : 'top';
+          }
+          labelMeta.set(issue.id, { halign, valign, angle: issueAngle });
+        });
+
+        issueCursor += countInThisRing;
+        ringIdx += 1;
+      }
     }
 
     // Place defense tool nodes (e.g. ScopeGuard) as a mid-ring shield anchor under their domain
@@ -1171,8 +1181,10 @@
 
     const isAiRelated =
       node.id === 'tool-scopeguard' ||
-      node.domain === 'domain-ai' ||
-      /\b(mcp|agent|agentic|llm|prompt injection|rag)\b/i.test(`${node.label} ${node.summary || ''}`);
+      node.id === 'domain-ai' ||
+      /\b(mcp|agent|agentic|prompt injection|tool|plugin|rag|llm)\b/i.test(
+        `${node.label} ${node.summary || ''} ${(node.affected_tech || []).join(' ')}`
+      );
 
     if (isAiRelated) {
       const sgCard = createEl('div', 'sg-drawer-cta');
@@ -1302,6 +1314,22 @@
         }
       });
       dom.drawerRelated.appendChild(btn);
+    }
+
+    const extraSources = Array.isArray(node.additional_sources) ? node.additional_sources : [];
+    if (dom.drawerSources && dom.sectionSources) {
+      dom.drawerSources.innerHTML = '';
+      dom.sectionSources.classList.toggle('hidden', extraSources.length === 0);
+      for (const src of extraSources) {
+        if (!src || !src.url) continue;
+        const a = createEl('a', 'related-node-btn', `${src.name || 'Source'} ↗`);
+        a.href = src.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.style.textDecoration = 'none';
+        if (src.title) a.title = src.title;
+        dom.drawerSources.appendChild(a);
+      }
     }
 
     if (node.source_url) {

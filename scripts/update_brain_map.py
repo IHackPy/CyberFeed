@@ -53,7 +53,7 @@ USER_AGENT = "CyberFeed-ThreatIntel-Bot/1.0 (+https://github.com/)"
 
 CISA_KEV_URL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
 NVD_API_URL = "https://services.nvd.nist.gov/rest/json/cves/2.0"
-NIST_RSS_URL = "https://www.nist.gov/news-events/cybersecurity/rss.xml"
+NIST_RSS_URL = "https://www.nist.gov/blogs/cybersecurity-insights/rss.xml"
 THN_RSS_URL = "https://feeds.feedburner.com/TheHackersNews"
 BLEEPING_RSS_URL = "https://www.bleepingcomputer.com/feed/"
 
@@ -174,6 +174,10 @@ class ControlMapping(BaseModel):
 
 class ClassifiedAdvisory(BaseModel):
     source_item_id: str = Field(description="Exact raw_id passed in the input item")
+    is_security_relevant: bool = Field(
+        default=True,
+        description="False if this is a non-security OS/app bugfix, routine feature update, or unrelated tech news",
+    )
     domain: DomainId = Field(description="Primary cybersecurity domain ID from the 6 core domains")
     title: str = Field(description="Concise, scannable threat intelligence node title (max 70 chars)")
     summary: str = Field(description="2-4 sentence technical threat intelligence summary")
@@ -345,6 +349,16 @@ def fetch_rss_feed(url: str, source_name: str, cutoff: datetime, max_items: int 
             cve_matches = sorted(set(re.findall(r"CVE-\d{4}-\d{4,7}", f"{title} {desc}", flags=re.IGNORECASE)))
             cve_matches = [c.upper() for c in cve_matches]
 
+            # Filter out routine non-security OS/software bug-fix articles (e.g. Windows Update stability posts)
+            if "/news/microsoft/" in link.lower() or "/news/software/" in link.lower():
+                sec_signal = re.search(
+                    r"\b(cve-\d{4}|vulnerab|exploit|zero-day|0-day|ransomware|malware|breach|phish|backdoor|rce|security)\b",
+                    f"{title} {desc}",
+                    flags=re.IGNORECASE,
+                )
+                if not sec_signal:
+                    continue
+
             items.append({
                 "raw_id": f"rss-{slugify(source_name)}-{hashlib.sha1((link or title).encode('utf-8')).hexdigest()[:10]}",
                 "source_name": source_name,
@@ -380,6 +394,7 @@ Categorize each incoming advisory into EXACTLY ONE of the 6 core domains:
 6. "domain-threat" -> Threat Actors & TTPs (MITRE ATT&CK) (APT groups, ransomware campaigns, loaders, threat actor TTPs)
 
 For every item:
+- Set is_security_relevant=false for non-security OS bug fixes, driver stability patches, or unrelated tech/gaming news.
 - Produce a crisp, informative title and 2-4 sentence summary.
 - Assign severity: Critical (CVSS >= 9.0, KEV, active zero-day, or major ransomware), High (CVSS 7.0-8.9 or serious enterprise risk), Medium (CVSS 4.0-6.9), or Info (governance/policy/guidance).
 - Preserve provided cvss_score, cvss_vector, cve_ids, and cisa_kev flags accurately.
@@ -664,6 +679,31 @@ def load_existing_data(path: Path) -> dict[str, Any]:
     return {"meta": {}, "nodes": [], "edges": []}
 
 
+def _attach_corroborating_source(node: dict[str, Any], item: dict[str, Any]) -> None:
+    """Enrich an existing issue node with corroborating coverage, KEV flag, and CVSS."""
+    if item.get("cisa_kev"):
+        node["cisa_kev"] = True
+        node["severity"] = "Critical"
+    if item.get("cvss_score") is not None:
+        existing_cvss = node.get("cvss_score")
+        if existing_cvss is None or float(item["cvss_score"]) > float(existing_cvss):
+            node["cvss_score"] = float(item["cvss_score"])
+            if item.get("cvss_vector"):
+                node["cvss_vector"] = item["cvss_vector"]
+
+    src_url = (item.get("source_url") or "").strip()
+    if not src_url or src_url.lower() == (node.get("source_url") or "").strip().lower():
+        return
+    extra = node.setdefault("additional_sources", [])
+    seen_urls = {s.get("url", "").strip().lower() for s in extra if isinstance(s, dict)}
+    if src_url.lower() not in seen_urls:
+        extra.append({
+            "name": item.get("source_name", "Reference"),
+            "url": src_url,
+            "title": item.get("title", ""),
+        })
+
+
 def deduplicate_raw_items(raw_items: list[dict[str, Any]], nodes_by_id: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
     existing_urls: set[str] = set()
     existing_titles: set[str] = set()
@@ -674,39 +714,46 @@ def deduplicate_raw_items(raw_items: list[dict[str, Any]], nodes_by_id: dict[str
             continue
         if node.get("source_url"):
             existing_urls.add(node["source_url"].strip().lower())
+        for extra in node.get("additional_sources", []):
+            if isinstance(extra, dict) and extra.get("url"):
+                existing_urls.add(extra["url"].strip().lower())
         if node.get("label"):
             existing_titles.add(slugify(node["label"], 80))
         for cve in node.get("cve_ids", []):
-            existing_cves[cve.upper()] = node
+            existing_cves.setdefault(cve.upper(), node)
 
     unique_items: list[dict[str, Any]] = []
-    seen_batch_keys: set[str] = set()
+    seen_batch_by_sig: dict[str, dict[str, Any]] = {}
 
     for item in raw_items:
         url_key = item["source_url"].strip().lower()
         title_key = slugify(item["title"], 80)
         cves = [c.upper() for c in item.get("cve_ids", [])]
 
-        # Upgrade existing CVE node if CISA KEV newly confirms active exploitation
+        if url_key in existing_urls or title_key in existing_titles:
+            continue
+
+        # Merge single-CVE coverage across CISA KEV, NVD, and RSS feeds into existing node
+        if len(cves) == 1 and cves[0] in existing_cves:
+            _attach_corroborating_source(existing_cves[cves[0]], item)
+            continue
+
+        # Upgrade multi-CVE existing nodes if CISA KEV confirms exploitation
         if item.get("cisa_kev") and cves:
             matched_existing = False
             for cve in cves:
                 if cve in existing_cves:
-                    existing_cves[cve]["cisa_kev"] = True
-                    existing_cves[cve]["severity"] = "Critical"
+                    _attach_corroborating_source(existing_cves[cve], item)
                     matched_existing = True
             if matched_existing:
                 continue
 
-        if url_key in existing_urls or title_key in existing_titles:
-            continue
-        if len(cves) == 1 and cves[0] in existing_cves and item["source_name"] in ("NVD API", "CISA KEV"):
+        batch_sig = cves[0] if len(cves) == 1 else url_key
+        if batch_sig in seen_batch_by_sig:
+            _attach_corroborating_source(seen_batch_by_sig[batch_sig], item)
             continue
 
-        batch_sig = cves[0] if len(cves) == 1 and item["source_name"] in ("NVD API", "CISA KEV") else url_key
-        if batch_sig in seen_batch_keys:
-            continue
-        seen_batch_keys.add(batch_sig)
+        seen_batch_by_sig[batch_sig] = item
         unique_items.append(item)
 
     return unique_items
@@ -731,6 +778,9 @@ def merge_and_prune(
     ensure_core_skeleton(nodes_by_id, edges_by_key, now_iso)
 
     for item in classified_items:
+        if not getattr(item, "is_security_relevant", True):
+            logger.info("Skipping non-security item: %s", item.title)
+            continue
         raw = raw_by_id.get(item.source_item_id)
         if not raw:
             continue
@@ -752,7 +802,7 @@ def merge_and_prune(
 
         controls_dicts = [c.model_dump() for c in item.controls]
 
-        nodes_by_id[issue_id] = {
+        node_obj: dict[str, Any] = {
             "id": issue_id,
             "label": item.title,
             "node_type": "issue",
@@ -774,6 +824,9 @@ def merge_and_prune(
             "source_url": raw["source_url"],
             "_keywords": item.related_keywords,
         }
+        if raw.get("additional_sources"):
+            node_obj["additional_sources"] = raw["additional_sources"]
+        nodes_by_id[issue_id] = node_obj
         add_edge(edges_by_key, domain_id, issue_id, "reports_issue", "advisory")
 
         # Link canonical Vendor nodes
@@ -889,7 +942,9 @@ def merge_and_prune(
                 surviving_issues.add(node_id)
                 surviving_ids.add(node_id)
                 if node.get("domain") == "domain-ai":
-                    add_edge(edges_by_key, node_id, "tool-scopeguard", "mitigated_by", "audit via ScopeGuard")
+                    text_blob = f"{node.get('label', '')} {node.get('summary', '')} {' '.join(node.get('affected_tech', []))}"
+                    if re.search(r"\b(mcp|agent|agentic|prompt injection|tool|plugin|api|rag|llm)\b", text_blob, flags=re.IGNORECASE):
+                        add_edge(edges_by_key, node_id, "tool-scopeguard", "mitigated_by", "audit via ScopeGuard")
 
     # Keep entity nodes only if referenced by at least one surviving issue
     for (src, tgt, rel) in list(edges_by_key.keys()):
