@@ -9,7 +9,7 @@ CyberFeed is a self-updating, static cybersecurity command-center dashboard that
 
 ## Demo Walkthrough
 
-https://github.com/IHackPy/CyberFeed/raw/main/media/cyberfeed-demo.mp4
+https://github.com/user-attachments/assets/851af97f-77d2-4c57-9ea9-58d4a1e63138
 
 ---
 
