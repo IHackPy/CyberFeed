@@ -1,13 +1,13 @@
 {
   "meta": {
     "title": "CyberFeed — Daily Threat Intelligence Brain Map",
-    "generated_at": "2026-12-09T14:23:00Z",
+    "generated_at": "2026-12-10T16:27:54Z",
     "archive_window_days": 30,
     "sources": [
       {
         "name": "CISA KEV",
         "status": "ok",
-        "items_fetched": 1
+        "items_fetched": 9
       },
       {
         "name": "NVD API",
@@ -31,6 +31,7 @@
       }
     ],
     "available_dates": [
+      "2026-12-10",
       "2026-12-09",
       "2026-12-08",
       "2026-12-07"
@@ -45,7 +46,7 @@
       "domain_label": "Cybersecurity Landscape",
       "severity": "Info",
       "date": "2026-12-10",
-      "published_at": "2026-12-10T04:05:00Z",
+      "published_at": "2026-12-10T16:27:54Z",
       "summary": "Central command-center taxonomy aggregating daily threat intelligence, actively exploited vulnerabilities, AI/agentic security risks, cloud posture advisories, regulatory updates, endpoint telemetry, and MITRE ATT&CK adversary TTPs across a rolling 30-day archive.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -81,7 +82,7 @@
       "domain_label": "Vulnerabilities & Exploits",
       "severity": "Critical",
       "date": "2026-12-10",
-      "published_at": "2026-12-10T04:05:00Z",
+      "published_at": "2026-12-10T16:27:54Z",
       "summary": "Zero-days, CISA Known Exploited Vulnerabilities (KEV), high-CVSS NVD disclosures, and active weaponized exploits targeting edge appliances, hypervisors, and enterprise software.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -119,7 +120,7 @@
       "domain_label": "AI & Agentic Security",
       "severity": "Critical",
       "date": "2026-12-10",
-      "published_at": "2026-12-10T04:05:00Z",
+      "published_at": "2026-12-10T16:27:54Z",
       "summary": "Threats targeting LLM applications, autonomous coding/enterprise agents, Model Context Protocol (MCP) tool servers, indirect prompt injection, RAG poisoning, and AI supply chain compromises.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -157,7 +158,7 @@
       "domain_label": "Cloud & SaaS Security",
       "severity": "High",
       "date": "2026-12-10",
-      "published_at": "2026-12-10T04:05:00Z",
+      "published_at": "2026-12-10T16:27:54Z",
       "summary": "IAM privilege escalation paths, OAuth/SSO token abuse, Kubernetes & container escapes, CI/CD secret exfiltration, and multi-tenant SaaS misconfigurations.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -197,7 +198,7 @@
       "domain_label": "GRC & Regulatory Compliance",
       "severity": "Info",
       "date": "2026-12-10",
-      "published_at": "2026-12-10T04:05:00Z",
+      "published_at": "2026-12-10T16:27:54Z",
       "summary": "Updates to NIST Cybersecurity Framework 2.0, NIST SP 800-53, ISO/IEC 27001, EU NIS2/DORA enforcement, SEC cyber disclosure mandates, and AI governance standards.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -233,7 +234,7 @@
       "domain_label": "Endpoint & Network",
       "severity": "High",
       "date": "2026-12-10",
-      "published_at": "2026-12-10T04:05:00Z",
+      "published_at": "2026-12-10T16:27:54Z",
       "summary": "Kernel/EDR bypasses, BYOVD driver abuse, Windows/Linux/macOS privilege escalation, DNS/BGP hijacking, and lateral movement detections across corporate networks.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -273,7 +274,7 @@
       "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
       "severity": "Critical",
       "date": "2026-12-10",
-      "published_at": "2026-12-10T04:05:00Z",
+      "published_at": "2026-12-10T16:27:54Z",
       "summary": "Tracked APT groups, ransomware-as-a-service (RaaS) affiliates, initial access brokers, malware loaders, and emerging MITRE ATT&CK behavioral patterns.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -5733,6 +5734,16 @@
           "name": "BleepingComputer",
           "url": "https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/",
           "title": "NemesIIS (CVE-2026-142748) Threatens Microsoft IIS and ASP.NET"
+        },
+        {
+          "name": "CISA KEV",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748",
+          "title": "CVE-2026-142748: Microsoft .NET Framework Code Injection Vulnerability"
+        },
+        {
+          "name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html",
+          "title": "Critical ASP.NET NemesIIS Flaw Under Mass Exploitation, Impacting Over 2,200 Hosts"
         }
       ]
     },
@@ -7064,7 +7075,7 @@
       "domain_label": "AI & Agentic Security",
       "severity": "Info",
       "date": "2026-12-10",
-      "published_at": "2026-12-10T04:05:00Z",
+      "published_at": "2026-12-10T16:27:54Z",
       "summary": "Zero-Trust AI Agent & MCP Permission Auditor by CyberFeed (100% client-side, connect-src none CSP). Parses mcp.json, Claude/Cursor/Antigravity/Zed configs, agent YAML manifests, and OpenAPI specs to compute a 0-100 risk score, map toxic tool combinations, and generate hardened configs + GRC reviews.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -7098,6 +7109,811 @@
       "remediation": "Paste or upload mcp.json or AI agent manifests into ScopeGuard to detect toxic tool chains and apply Hardened Configs.",
       "source_name": "CyberFeed Suite • ScopeGuard",
       "source_url": "https://ihackpy.github.io/ScopeGuard/"
+    },
+    {
+      "id": "issue-cve-2026-146624",
+      "label": "AWS Research and Engineering Studio ssh_keygen Privilege Escalation",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T20:24:05.530000Z",
+      "summary": "An improper link resolution vulnerability in the ssh_keygen PAM module within AWS Research and Engineering Studio (RES) before version 2026.09 allows authenticated local users to escalate privileges to root via crafted symbolic links. Upgrading to version 2026.09 completely mitigates this vulnerability.",
+      "cvss_score": 8.5,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "cve_ids": [
+        "CVE-2026-146624"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "AWS Research and Engineering Studio (RES) < 2026.09"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.DS-01",
+          "title": "Data-at-rest protection"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of technical vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1068 - Exploitation for Privilege Escalation"
+      ],
+      "remediation": "Upgrade AWS Research and Engineering Studio (RES) to version 2026.09 or later.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146624"
+    },
+    {
+      "id": "vendor-amazon-web-services",
+      "label": "Vendor: Amazon Web Services",
+      "node_type": "vendor",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T20:24:05.530000Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (Amazon Web Services).",
+      "cvss_score": 8.5,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-146624"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "AWS Research and Engineering Studio (RES) < 2026.09"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.DS-01",
+          "title": "Data-at-rest protection"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of technical vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1068 - Exploitation for Privilege Escalation"
+      ],
+      "remediation": "Upgrade AWS Research and Engineering Studio (RES) to version 2026.09 or later.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146624"
+    },
+    {
+      "id": "issue-cve-2026-147489",
+      "label": "Wazuh Agent Symlink Vulnerability in File Integrity Monitoring",
+      "node_type": "issue",
+      "domain": "domain-endpoint",
+      "domain_label": "Endpoint & Network",
+      "severity": "High",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T20:24:10.680000Z",
+      "summary": "Wazuh Agent versions 4.1.0 through 4.14.9 are vulnerable to a Time-of-Check to Time-of-Use (TOCTOU) race condition involving symbolic links within the file integrity monitoring module. This allows unprivileged local users to read root-only files such as /etc/shadow or client.keys. Apply the vendor updates to remediate the issue.",
+      "cvss_score": 8.2,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:H/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "cve_ids": [
+        "CVE-2026-147489"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Wazuh Agent 4.1.0 - 4.14.9"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Platform Security"
+        }
+      ],
+      "mitre_ttps": [
+        "T1068 - Exploitation for Privilege Escalation"
+      ],
+      "remediation": "Upgrade Wazuh Agent to version 4.14.10 or later.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147489"
+    },
+    {
+      "id": "vendor-wazuh",
+      "label": "Vendor: Wazuh",
+      "node_type": "vendor",
+      "domain": "domain-endpoint",
+      "domain_label": "Endpoint & Network",
+      "severity": "High",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T20:24:10.680000Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (Wazuh).",
+      "cvss_score": 8.2,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-147489"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Wazuh Agent 4.1.0 - 4.14.9"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Platform Security"
+        }
+      ],
+      "mitre_ttps": [
+        "T1068 - Exploitation for Privilege Escalation"
+      ],
+      "remediation": "Upgrade Wazuh Agent to version 4.14.10 or later.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147489"
+    },
+    {
+      "id": "issue-cve-2026-147497",
+      "label": "Wazuh Agent Logcollector Symlink Following Vulnerability",
+      "node_type": "issue",
+      "domain": "domain-endpoint",
+      "domain_label": "Endpoint & Network",
+      "severity": "High",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T20:24:12.273000Z",
+      "summary": "A symlink following vulnerability exists in the wazuh-logcollector component of Wazuh Agent versions 4.14.1 through 4.14.9. Low-privileged local users can plant symbolic links pointing to restricted root-only files, causing the high-privileged collector service to forward sensitive contents. Users should update to the patched release.",
+      "cvss_score": 8.2,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:H/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "cve_ids": [
+        "CVE-2026-147497"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Wazuh Agent 4.14.1 - 4.14.9"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Platform Security"
+        }
+      ],
+      "mitre_ttps": [
+        "T1068 - Exploitation for Privilege Escalation"
+      ],
+      "remediation": "Upgrade Wazuh Agent to version 4.14.10 or later.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147497"
+    },
+    {
+      "id": "issue-cve-2026-147501",
+      "label": "Wazuh Agent UnmergeFiles Path Traversal Vulnerability",
+      "node_type": "issue",
+      "domain": "domain-endpoint",
+      "domain_label": "Endpoint & Network",
+      "severity": "High",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T20:24:13.030000Z",
+      "summary": "Wazuh Agent versions 4.8.0 through 4.14.9 contain a path traversal vulnerability in the UnmergeFiles() function. Compromised managers can push crafted merged.mg files with path traversal sequences to create or truncate arbitrary root-owned files on endpoints. Upgrade to version 4.14.10 to remediate.",
+      "cvss_score": 8.2,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:N/VI:H/VA:N/SC:N/SI:H/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+      "cve_ids": [
+        "CVE-2026-147501"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Wazuh Agent 4.8.0 - 4.14.9"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.DS-01",
+          "title": "Data Protection"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Upgrade Wazuh Agent to version 4.14.10 or later.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147501"
+    },
+    {
+      "id": "issue-cve-2026-122184",
+      "label": "Windows Desktop Window Manager Heap-Based Buffer Overflow",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T20:23:07.983000Z",
+      "summary": "A heap-based buffer overflow vulnerability exists in the Windows Desktop Window Manager (DWM) that allows an authorized local attacker to elevate privileges. Users should apply the latest security patches provided by Microsoft.",
+      "cvss_score": 7.8,
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "cve_ids": [
+        "CVE-2026-122184"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Microsoft Windows Desktop Window Manager"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Platform Security"
+        }
+      ],
+      "mitre_ttps": [
+        "T1068 - Exploitation for Privilege Escalation"
+      ],
+      "remediation": "Apply the latest security updates from Microsoft.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-122184"
+    },
+    {
+      "id": "issue-clickfix-campaign-targets-crypto-users-via",
+      "label": "ClickFix Campaign Targets Crypto Users via Fake CAPTCHAs & AI Agents",
+      "node_type": "issue",
+      "domain": "domain-ai",
+      "domain_label": "AI & Agentic Security",
+      "severity": "High",
+      "date": "2026-12-10",
+      "published_at": "2026-12-10T10:45:54Z",
+      "summary": "Microsoft disclosed a ClickFix campaign targeting cryptocurrency users with fake CAPTCHAs that instruct victims to execute PowerShell commands. This campaign installs malicious extensions and abuses legitimate AI coding agents to distribute malicious payloads.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Windows Run Dialog",
+        "AI Coding Agents"
+      ],
+      "controls": [
+        {
+          "framework": "OWASP Top 10",
+          "id": "A03:2021",
+          "title": "Injection"
+        }
+      ],
+      "mitre_ttps": [
+        "T1204 - User Execution"
+      ],
+      "remediation": "Educate users against executing arbitrary commands pasted from unverified web prompts or fake CAPTCHAs.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html"
+    },
+    {
+      "id": "ctrl-owasp-top-10-a03-2021",
+      "label": "Control: A03:2021",
+      "node_type": "control",
+      "domain": "domain-grc",
+      "domain_label": "GRC & Regulatory Compliance",
+      "severity": "Info",
+      "date": "2026-12-10",
+      "published_at": "2026-12-10T10:45:54Z",
+      "summary": "Mapped security control OWASP Top 10 A03:2021: Injection.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [],
+      "controls": [
+        {
+          "framework": "OWASP Top 10",
+          "id": "A03:2021",
+          "title": "Injection"
+        }
+      ],
+      "mitre_ttps": [],
+      "remediation": "Educate users against executing arbitrary commands pasted from unverified web prompts or fake CAPTCHAs.",
+      "source_name": "OWASP Top 10",
+      "source_url": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "issue-apache-http-server-http-2-memory-corruptio",
+      "label": "Apache HTTP Server HTTP/2 Memory Corruption RCE Flaw",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "Critical",
+      "date": "2026-12-10",
+      "published_at": "2026-12-10T07:27:01Z",
+      "summary": "A critical vulnerability in Apache HTTP Server's HTTP/2 module enables remote attackers to corrupt memory and potentially achieve remote code execution on servers performing reverse DNS lookups. Apache released version 2.4.72 to resolve the defect.",
+      "cvss_score": 9.8,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Apache HTTP Server < 2.4.72"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Platform Security"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Upgrade Apache HTTP Server to version 2.4.72 or disable HTTP/2 or reverse DNS lookups as a temporary workaround.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html"
+    },
+    {
+      "id": "issue-ivanti-itsm-rce-vulnerability-under-active",
+      "label": "Ivanti ITSM RCE Vulnerability Under Active Exploitation",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "Critical",
+      "date": "2026-12-10",
+      "published_at": "2026-12-10T06:41:22Z",
+      "summary": "Threat actors are actively attempting to exploit a newly patched CVSS 10.0 remote code execution vulnerability in Ivanti IT Service Management (ITSM). Honeypot telemetry observed crafted HTTP POST requests containing malicious .NET payloads targeting the flaw.",
+      "cvss_score": 10.0,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": true,
+      "affected_tech": [
+        "Ivanti IT Service Management (ITSM)"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Platform Security"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Apply the official patches provided by Ivanti immediately and inspect perimeter logs for exploitation attempts.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html"
+    },
+    {
+      "id": "issue-caspian-raven-cyber-espionage-campaign-tar",
+      "label": "Caspian Raven Cyber Espionage Campaign Targets Central Asia",
+      "node_type": "issue",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "High",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T17:28:54Z",
+      "summary": "Check Point Research disclosed details regarding Caspian Raven, a Russian state-aligned cyber espionage group targeting energy, defense, and government entities across Kazakhstan, Uzbekistan, Armenia, Azerbaijan, Georgia, and Türkiye.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Regional Government and Critical Infrastructure"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "ID.RA-01",
+          "title": "Risk Assessment"
+        }
+      ],
+      "mitre_ttps": [
+        "T1566 - Phishing"
+      ],
+      "remediation": "Review perimeter security telemetry for TTPs associated with Russian state-sponsored actors and enforce robust email filtering.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html"
+    },
+    {
+      "id": "issue-nestl-confirms-cyberattack-impacting-partn",
+      "label": "Nestlé Confirms Cyberattack Impacting Partner and Customer Data",
+      "node_type": "issue",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "High",
+      "date": "2026-12-10",
+      "published_at": "2026-12-10T14:04:41Z",
+      "summary": "Nestlé has confirmed a security breach resulting in unauthorized access to sensitive information concerning employees, business partners, and customers. Investigation into the scope of the incident is currently ongoing.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Nestlé Corporate Networks"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "RS.AN-01",
+          "title": "Analysis"
+        }
+      ],
+      "mitre_ttps": [
+        "T1078 - Valid Accounts"
+      ],
+      "remediation": "Activate incident response playbooks, isolate affected systems, and notify relevant data protection authorities.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/nestl-confirms-cyberattack-impacting-customer-partner-data/"
+    },
+    {
+      "id": "vendor-nestl",
+      "label": "Vendor: Nestlé",
+      "node_type": "vendor",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "High",
+      "date": "2026-12-10",
+      "published_at": "2026-12-10T14:04:41Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (Nestlé).",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Nestlé Corporate Networks"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "RS.AN-01",
+          "title": "Analysis"
+        }
+      ],
+      "mitre_ttps": [
+        "T1078 - Valid Accounts"
+      ],
+      "remediation": "Activate incident response playbooks, isolate affected systems, and notify relevant data protection authorities.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/nestl-confirms-cyberattack-impacting-customer-partner-data/"
+    },
+    {
+      "id": "ctrl-nist-csf-2-0-rs-an-01",
+      "label": "Control: RS.AN-01",
+      "node_type": "control",
+      "domain": "domain-grc",
+      "domain_label": "GRC & Regulatory Compliance",
+      "severity": "Info",
+      "date": "2026-12-10",
+      "published_at": "2026-12-10T14:04:41Z",
+      "summary": "Mapped security control NIST CSF 2.0 RS.AN-01: Analysis.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "RS.AN-01",
+          "title": "Analysis"
+        }
+      ],
+      "mitre_ttps": [],
+      "remediation": "Activate incident response playbooks, isolate affected systems, and notify relevant data protection authorities.",
+      "source_name": "NIST CSF 2.0",
+      "source_url": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "issue-cisco-secure-email-gateway-asyncos-zero-da",
+      "label": "Cisco Secure Email Gateway AsyncOS Zero-Day Under Attack",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "Critical",
+      "date": "2026-12-10",
+      "published_at": "2026-12-10T09:44:22Z",
+      "summary": "Cisco issued a warning regarding an actively exploited zero-day vulnerability in AsyncOS on Secure Email Gateways. The vulnerability allows unauthenticated remote attackers to execute arbitrary commands with root privileges.",
+      "cvss_score": 10.0,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": true,
+      "affected_tech": [
+        "Cisco Secure Email Gateway AsyncOS"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Platform Security"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Apply the emergency firmware updates provided by Cisco immediately.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-new-secure-email-gateway-zero-day-exploited-in-attacks/"
+    },
+    {
+      "id": "vendor-cisco",
+      "label": "Vendor: Cisco",
+      "node_type": "vendor",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "Critical",
+      "date": "2026-12-10",
+      "published_at": "2026-12-10T09:44:22Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (Cisco).",
+      "cvss_score": 10.0,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": true,
+      "affected_tech": [
+        "Cisco Secure Email Gateway AsyncOS"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Platform Security"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Apply the emergency firmware updates provided by Cisco immediately.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-new-secure-email-gateway-zero-day-exploited-in-attacks/"
+    },
+    {
+      "id": "issue-state-unemployment-portals-targeted-in-mul",
+      "label": "State Unemployment Portals Targeted in Multi-State Cyber Attacks",
+      "node_type": "issue",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "Critical",
+      "date": "2026-12-10",
+      "published_at": "2026-12-10T08:01:11Z",
+      "summary": "State unemployment systems in Texas, Maryland, and at least 15 other states experienced prolonged outages due to coordinated cyber incidents and hijacked claimant accounts. The U.S. Labor Department has launched a criminal investigation into the widespread fraudulent attacks targeting state workforce platforms.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Unemployment Portal Systems",
+        "Claimant Account Management Web Apps"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AC-01",
+          "title": "Identity Management and Access Control"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.9.4.2",
+          "title": "Secure Log-on Procedures"
+        }
+      ],
+      "mitre_ttps": [
+        "T1078 - Valid Accounts",
+        "T1499 - Endpoint Denial of Service"
+      ],
+      "remediation": "Implement robust multi-factor authentication (MFA) for claimant accounts, enhance account recovery verification workflows, and collaborate with federal law enforcement to trace fraudulent access vectors.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/texas-maryland-confirm-cyber-incidents-as-unemployment-sites-go-dark/"
+    },
+    {
+      "id": "vendor-texas-workforce-commission",
+      "label": "Vendor: Texas Workforce Commission",
+      "node_type": "vendor",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "Critical",
+      "date": "2026-12-10",
+      "published_at": "2026-12-10T08:01:11Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (Texas Workforce Commission).",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Unemployment Portal Systems",
+        "Claimant Account Management Web Apps"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AC-01",
+          "title": "Identity Management and Access Control"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.9.4.2",
+          "title": "Secure Log-on Procedures"
+        }
+      ],
+      "mitre_ttps": [
+        "T1078 - Valid Accounts",
+        "T1499 - Endpoint Denial of Service"
+      ],
+      "remediation": "Implement robust multi-factor authentication (MFA) for claimant accounts, enhance account recovery verification workflows, and collaborate with federal law enforcement to trace fraudulent access vectors.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/texas-maryland-confirm-cyber-incidents-as-unemployment-sites-go-dark/"
+    },
+    {
+      "id": "vendor-maryland-department-of-labor",
+      "label": "Vendor: Maryland Department of Labor",
+      "node_type": "vendor",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "Critical",
+      "date": "2026-12-10",
+      "published_at": "2026-12-10T08:01:11Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (Maryland Department of Labor).",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Unemployment Portal Systems",
+        "Claimant Account Management Web Apps"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AC-01",
+          "title": "Identity Management and Access Control"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.9.4.2",
+          "title": "Secure Log-on Procedures"
+        }
+      ],
+      "mitre_ttps": [
+        "T1078 - Valid Accounts",
+        "T1499 - Endpoint Denial of Service"
+      ],
+      "remediation": "Implement robust multi-factor authentication (MFA) for claimant accounts, enhance account recovery verification workflows, and collaborate with federal law enforcement to trace fraudulent access vectors.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/texas-maryland-confirm-cyber-incidents-as-unemployment-sites-go-dark/"
+    },
+    {
+      "id": "issue-critical-nemesiis-asp-net-flaw-actively-ex",
+      "label": "Critical NemesIIS ASP.NET Flaw Actively Exploited in the Wild",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "Critical",
+      "date": "2026-12-10",
+      "published_at": "2026-12-10T07:35:31Z",
+      "summary": "Threat actors are actively exploiting a critical vulnerability dubbed NemesIIS affecting Microsoft ASP.NET implementations. The flaw is being leveraged in widespread attacks shortly after official vendor patches were released on Tuesday. Organizations running affected web servers are at immediate risk of compromise.",
+      "cvss_score": 9.8,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "cve_ids": [],
+      "cisa_kev": true,
+      "affected_tech": [
+        "ASP.NET",
+        "Microsoft IIS Web Server"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.IP-12",
+          "title": "Vulnerability Management Plan"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.12.6.1",
+          "title": "Management of Technical Vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Immediately apply Microsoft security patches released for the NemesIIS vulnerability and review web server access logs for indicators of exploitation.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks/"
+    },
+    {
+      "id": "issue-hashicorp-confirms-hcp-terraform-cloud-env",
+      "label": "HashiCorp Confirms HCP Terraform Cloud Environment Breach",
+      "node_type": "issue",
+      "domain": "domain-cloud",
+      "domain_label": "Cloud & SaaS Security",
+      "severity": "High",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T23:05:10Z",
+      "summary": "IBM subsidiary HashiCorp suspended its HCP Terraform cloud services following the discovery of unauthorized access to their cloud environment. The company is actively investigating the security breach and taking infrastructure offline to contain the scope of the incident.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "HCP Terraform"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "DE.CM-01",
+          "title": "Networks and Access are Monitored"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.16.1.2",
+          "title": "Reporting Information Security Events"
+        }
+      ],
+      "mitre_ttps": [
+        "T1078 - Valid Accounts",
+        "T1530 - Data from Cloud Storage Object"
+      ],
+      "remediation": "Customers utilizing HCP Terraform should rotate cloud credentials, API tokens, and sensitive secrets managed within the platform, and monitor environments for suspicious resource modifications.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/"
+    },
+    {
+      "id": "vendor-ibm",
+      "label": "Vendor: IBM",
+      "node_type": "vendor",
+      "domain": "domain-cloud",
+      "domain_label": "Cloud & SaaS Security",
+      "severity": "High",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T23:05:10Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (IBM).",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "HCP Terraform"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "DE.CM-01",
+          "title": "Networks and Access are Monitored"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.16.1.2",
+          "title": "Reporting Information Security Events"
+        }
+      ],
+      "mitre_ttps": [
+        "T1078 - Valid Accounts",
+        "T1530 - Data from Cloud Storage Object"
+      ],
+      "remediation": "Customers utilizing HCP Terraform should rotate cloud credentials, API tokens, and sensitive secrets managed within the platform, and monitor environments for suspicious resource modifications.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/"
+    },
+    {
+      "id": "ttp-t1530",
+      "label": "MITRE T1530 - Data from Cloud Storage Obje",
+      "node_type": "ttp",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "High",
+      "date": "2026-12-09",
+      "published_at": "2026-12-09T23:05:10Z",
+      "summary": "Adversary technique observed in active threats: T1530 - Data from Cloud Storage Object.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "HCP Terraform"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "DE.CM-01",
+          "title": "Networks and Access are Monitored"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.16.1.2",
+          "title": "Reporting Information Security Events"
+        }
+      ],
+      "mitre_ttps": [
+        "T1530 - Data from Cloud Storage Object"
+      ],
+      "remediation": "Customers utilizing HCP Terraform should rotate cloud credentials, API tokens, and sensitive secrets managed within the platform, and monitor environments for suspicious resource modifications.",
+      "source_name": "MITRE ATT&CK",
+      "source_url": "https://attack.mitre.org/techniques/T1530/"
     }
   ],
   "edges": [
@@ -9669,6 +10485,419 @@
       "target": "tool-scopeguard",
       "relation": "mitigated_by",
       "label": "audit via ScopeGuard"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-14662-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-146624",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-14662-vendor-amazon-web-se-affects-vend",
+      "source": "issue-cve-2026-146624",
+      "target": "vendor-amazon-web-services",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-14662-ttp-t1068-uses-ttp",
+      "source": "issue-cve-2026-146624",
+      "target": "ttp-t1068",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-14662-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-146624",
+      "target": "ctrl-nist-csf-2-0-pr-ds-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-endpoint-issue-cve-2026-14748-reports-issu",
+      "source": "domain-endpoint",
+      "target": "issue-cve-2026-147489",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-14748-vendor-wazuh-affects-vend",
+      "source": "issue-cve-2026-147489",
+      "target": "vendor-wazuh",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-14748-ttp-t1068-uses-ttp",
+      "source": "issue-cve-2026-147489",
+      "target": "ttp-t1068",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-14748-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-147489",
+      "target": "ctrl-nist-csf-2-0-pr-ps-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-endpoint-issue-cve-2026-14749-reports-issu",
+      "source": "domain-endpoint",
+      "target": "issue-cve-2026-147497",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-14749-vendor-wazuh-affects-vend",
+      "source": "issue-cve-2026-147497",
+      "target": "vendor-wazuh",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-14749-ttp-t1068-uses-ttp",
+      "source": "issue-cve-2026-147497",
+      "target": "ttp-t1068",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-14749-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-147497",
+      "target": "ctrl-nist-csf-2-0-pr-ps-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-endpoint-issue-cve-2026-14750-reports-issu",
+      "source": "domain-endpoint",
+      "target": "issue-cve-2026-147501",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-14750-vendor-wazuh-affects-vend",
+      "source": "issue-cve-2026-147501",
+      "target": "vendor-wazuh",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-14750-ttp-t1190-uses-ttp",
+      "source": "issue-cve-2026-147501",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-14750-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-147501",
+      "target": "ctrl-nist-csf-2-0-pr-ds-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-12218-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-122184",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-12218-vendor-microsoft-affects-vend",
+      "source": "issue-cve-2026-122184",
+      "target": "vendor-microsoft",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-12218-ttp-t1068-uses-ttp",
+      "source": "issue-cve-2026-122184",
+      "target": "ttp-t1068",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-12218-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-122184",
+      "target": "ctrl-nist-csf-2-0-pr-ps-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-ai-issue-clickfix-campa-reports-issu",
+      "source": "domain-ai",
+      "target": "issue-clickfix-campaign-targets-crypto-users-via",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-clickfix-campa-vendor-microsoft-affects-vend",
+      "source": "issue-clickfix-campaign-targets-crypto-users-via",
+      "target": "vendor-microsoft",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-clickfix-campa-ttp-t1204-uses-ttp",
+      "source": "issue-clickfix-campaign-targets-crypto-users-via",
+      "target": "ttp-t1204",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-clickfix-campa-ctrl-owasp-top-10-a0-mitigated-by",
+      "source": "issue-clickfix-campaign-targets-crypto-users-via",
+      "target": "ctrl-owasp-top-10-a03-2021",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-apache-http-se-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-apache-http-server-http-2-memory-corruptio",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-apache-http-se-vendor-apache-softwa-affects-vend",
+      "source": "issue-apache-http-server-http-2-memory-corruptio",
+      "target": "vendor-apache-software-foundation",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-apache-http-se-ttp-t1190-uses-ttp",
+      "source": "issue-apache-http-server-http-2-memory-corruptio",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-apache-http-se-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-apache-http-server-http-2-memory-corruptio",
+      "target": "ctrl-nist-csf-2-0-pr-ps-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-ivanti-itsm-rc-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-ivanti-itsm-rce-vulnerability-under-active",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-ivanti-itsm-rc-vendor-ivanti-affects-vend",
+      "source": "issue-ivanti-itsm-rce-vulnerability-under-active",
+      "target": "vendor-ivanti",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-ivanti-itsm-rc-ttp-t1190-uses-ttp",
+      "source": "issue-ivanti-itsm-rce-vulnerability-under-active",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-ivanti-itsm-rc-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-ivanti-itsm-rce-vulnerability-under-active",
+      "target": "ctrl-nist-csf-2-0-pr-ps-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-threat-issue-caspian-raven-reports-issu",
+      "source": "domain-threat",
+      "target": "issue-caspian-raven-cyber-espionage-campaign-tar",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-caspian-raven-ttp-t1566-uses-ttp",
+      "source": "issue-caspian-raven-cyber-espionage-campaign-tar",
+      "target": "ttp-t1566",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-caspian-raven-ctrl-nist-csf-2-0-id-mitigated-by",
+      "source": "issue-caspian-raven-cyber-espionage-campaign-tar",
+      "target": "ctrl-nist-csf-2-0-id-ra-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-threat-issue-nestl-confirms-reports-issu",
+      "source": "domain-threat",
+      "target": "issue-nestl-confirms-cyberattack-impacting-partn",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-nestl-confirms-vendor-nestl-affects-vend",
+      "source": "issue-nestl-confirms-cyberattack-impacting-partn",
+      "target": "vendor-nestl",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-nestl-confirms-ttp-t1078-uses-ttp",
+      "source": "issue-nestl-confirms-cyberattack-impacting-partn",
+      "target": "ttp-t1078",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-nestl-confirms-ctrl-nist-csf-2-0-rs-mitigated-by",
+      "source": "issue-nestl-confirms-cyberattack-impacting-partn",
+      "target": "ctrl-nist-csf-2-0-rs-an-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-cisco-secure-e-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cisco-secure-email-gateway-asyncos-zero-da",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cisco-secure-e-vendor-cisco-affects-vend",
+      "source": "issue-cisco-secure-email-gateway-asyncos-zero-da",
+      "target": "vendor-cisco",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cisco-secure-e-ttp-t1190-uses-ttp",
+      "source": "issue-cisco-secure-email-gateway-asyncos-zero-da",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cisco-secure-e-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cisco-secure-email-gateway-asyncos-zero-da",
+      "target": "ctrl-nist-csf-2-0-pr-ps-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-threat-issue-state-unemploy-reports-issu",
+      "source": "domain-threat",
+      "target": "issue-state-unemployment-portals-targeted-in-mul",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-state-unemploy-vendor-texas-workfor-affects-vend",
+      "source": "issue-state-unemployment-portals-targeted-in-mul",
+      "target": "vendor-texas-workforce-commission",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-state-unemploy-vendor-maryland-depa-affects-vend",
+      "source": "issue-state-unemployment-portals-targeted-in-mul",
+      "target": "vendor-maryland-department-of-labor",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-state-unemploy-ttp-t1078-uses-ttp",
+      "source": "issue-state-unemployment-portals-targeted-in-mul",
+      "target": "ttp-t1078",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-state-unemploy-ttp-t1499-uses-ttp",
+      "source": "issue-state-unemployment-portals-targeted-in-mul",
+      "target": "ttp-t1499",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-state-unemploy-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-state-unemployment-portals-targeted-in-mul",
+      "target": "ctrl-nist-csf-2-0-pr-ac-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-critical-nemes-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-critical-nemesiis-asp-net-flaw-actively-ex",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-critical-nemes-vendor-microsoft-affects-vend",
+      "source": "issue-critical-nemesiis-asp-net-flaw-actively-ex",
+      "target": "vendor-microsoft",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-critical-nemes-ttp-t1190-uses-ttp",
+      "source": "issue-critical-nemesiis-asp-net-flaw-actively-ex",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-critical-nemes-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-critical-nemesiis-asp-net-flaw-actively-ex",
+      "target": "ctrl-nist-csf-2-0-pr-ip-12",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-cloud-issue-hashicorp-conf-reports-issu",
+      "source": "domain-cloud",
+      "target": "issue-hashicorp-confirms-hcp-terraform-cloud-env",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-hashicorp-conf-vendor-hashicorp-affects-vend",
+      "source": "issue-hashicorp-confirms-hcp-terraform-cloud-env",
+      "target": "vendor-hashicorp",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-hashicorp-conf-vendor-ibm-affects-vend",
+      "source": "issue-hashicorp-confirms-hcp-terraform-cloud-env",
+      "target": "vendor-ibm",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-hashicorp-conf-ttp-t1078-uses-ttp",
+      "source": "issue-hashicorp-confirms-hcp-terraform-cloud-env",
+      "target": "ttp-t1078",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-hashicorp-conf-ttp-t1530-uses-ttp",
+      "source": "issue-hashicorp-confirms-hcp-terraform-cloud-env",
+      "target": "ttp-t1530",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-hashicorp-conf-ctrl-nist-csf-2-0-de-mitigated-by",
+      "source": "issue-hashicorp-confirms-hcp-terraform-cloud-env",
+      "target": "ctrl-nist-csf-2-0-de-cm-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
     }
   ]
 }
