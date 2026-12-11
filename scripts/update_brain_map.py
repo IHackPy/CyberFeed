@@ -610,26 +610,16 @@ def ensure_core_skeleton(nodes_by_id: dict[str, dict[str, Any]], edges_by_key: d
             },
         )
 
-    # Ensure CyberFeed Suite defense tool node (ScopeGuard) remains integrated under AI & Agentic Security
-    if "tool-scopeguard" not in nodes_by_id:
-        nodes_by_id["tool-scopeguard"] = {
+    SUITE_TOOLS: list[dict[str, Any]] = [
+        {
             "id": "tool-scopeguard",
             "label": "ScopeGuard by CyberFeed (MCP Auditor)",
-            "node_type": "tool",
             "domain": "domain-ai",
-            "domain_label": DOMAIN_DEFINITIONS["domain-ai"]["label"],
-            "severity": "Info",
-            "date": today_str,
-            "published_at": now_iso,
             "summary": (
                 "Zero-Trust AI Agent & MCP Permission Auditor by CyberFeed (100% client-side, connect-src none CSP). "
                 "Parses mcp.json, Claude/Cursor/Antigravity/Zed configs, agent YAML manifests, and OpenAPI specs to "
                 "compute a 0-100 risk score, map toxic tool combinations, and generate hardened configs + GRC reviews."
             ),
-            "cvss_score": None,
-            "cvss_vector": None,
-            "cve_ids": [],
-            "cisa_kev": False,
             "affected_tech": ["mcp.json Configurations", "AI Agent Manifests", "OpenAPI 3.x Tool Specs"],
             "controls": [
                 {"framework": "OWASP Agentic Top 10 (2026)", "id": "ASI01-ASI09", "title": "Toxic tool chains, privilege abuse, supply chain & HITL"},
@@ -640,21 +630,70 @@ def ensure_core_skeleton(nodes_by_id: dict[str, dict[str, Any]], edges_by_key: d
             "remediation": "Paste or upload mcp.json or AI agent manifests into ScopeGuard to detect toxic tool chains and apply Hardened Configs.",
             "source_name": "CyberFeed Suite • ScopeGuard",
             "source_url": "https://ihackpy.github.io/ScopeGuard/",
-        }
-    else:
-        nodes_by_id["tool-scopeguard"]["date"] = today_str
-        nodes_by_id["tool-scopeguard"]["published_at"] = now_iso
-
-    edges_by_key.setdefault(
-        ("domain-ai", "tool-scopeguard", "provides_tool"),
-        {
-            "id": "e-ai-tool-scopeguard",
-            "source": "domain-ai",
-            "target": "tool-scopeguard",
-            "relation": "provides_tool",
-            "label": "defense tool",
+            "edge_id": "e-ai-tool-scopeguard",
         },
-    )
+        {
+            "id": "tool-crxvet",
+            "label": "CyberFeed CRXVet (Extension Auditor)",
+            "domain": "domain-endpoint",
+            "summary": (
+                "100% client-side, zero-paid-API Browser Extension Security & Privacy Auditor by CyberFeed. "
+                "Unpacks CRX2/CRX3 & ZIP packages in browser memory without executing code, scores dangerous permissions, "
+                "maps bundled JS library CVEs via OSV.dev, and flags privacy policy contradictions."
+            ),
+            "affected_tech": ["Chrome / Edge / Chromium Extensions", "CRX2 & CRX3 Packages", "manifest.json (MV2 / MV3)"],
+            "controls": [
+                {"framework": "NIST CSF 2.0", "id": "ID.AM-02", "title": "Software, services & browser extension inventory"},
+                {"framework": "ISO 27001:2022", "id": "A.8.19", "title": "Installation of software on operational systems"},
+                {"framework": "OWASP", "id": "A06:2021", "title": "Vulnerable and Outdated Components (OSV.dev)"},
+            ],
+            "mitre_ttps": ["T1176 - Browser Extensions"],
+            "remediation": "Inspect .crx/.zip packages or Web Store IDs in CyberFeed CRXVet before approving extensions on corporate endpoints.",
+            "source_name": "CyberFeed Suite • CRXVet",
+            "source_url": "https://ihackpy.github.io/CyberFeedCRXVet/",
+            "edge_id": "e-endpoint-tool-crxvet",
+        },
+    ]
+
+    for tool in SUITE_TOOLS:
+        tid = tool["id"]
+        dom_id = tool["domain"]
+        if tid not in nodes_by_id:
+            nodes_by_id[tid] = {
+                "id": tid,
+                "label": tool["label"],
+                "node_type": "tool",
+                "domain": dom_id,
+                "domain_label": DOMAIN_DEFINITIONS[dom_id]["label"],
+                "severity": "Info",
+                "date": today_str,
+                "published_at": now_iso,
+                "summary": tool["summary"],
+                "cvss_score": None,
+                "cvss_vector": None,
+                "cve_ids": [],
+                "cisa_kev": False,
+                "affected_tech": tool["affected_tech"],
+                "controls": tool["controls"],
+                "mitre_ttps": tool["mitre_ttps"],
+                "remediation": tool["remediation"],
+                "source_name": tool["source_name"],
+                "source_url": tool["source_url"],
+            }
+        else:
+            nodes_by_id[tid]["date"] = today_str
+            nodes_by_id[tid]["published_at"] = now_iso
+
+        edges_by_key.setdefault(
+            (dom_id, tid, "provides_tool"),
+            {
+                "id": tool["edge_id"],
+                "source": dom_id,
+                "target": tid,
+                "relation": "provides_tool",
+                "label": "defense tool",
+            },
+        )
 
 
 def add_edge(edges_by_key: dict[tuple[str, str, str], dict[str, Any]], source: str, target: str, relation: str, label: str) -> None:
@@ -932,7 +971,7 @@ def merge_and_prune(
     # Rolling 30-day archive pruning
     archive_cutoff = now - timedelta(days=archive_days)
     surviving_issues: set[str] = set()
-    surviving_ids: set[str] = {"root", *DOMAIN_DEFINITIONS.keys(), "tool-scopeguard"}
+    surviving_ids: set[str] = {"root", *DOMAIN_DEFINITIONS.keys(), "tool-scopeguard", "tool-crxvet"}
 
     for node_id, node in list(nodes_by_id.items()):
         node.pop("_keywords", None)
@@ -941,10 +980,15 @@ def merge_and_prune(
             if dt and dt >= archive_cutoff:
                 surviving_issues.add(node_id)
                 surviving_ids.add(node_id)
-                if node.get("domain") == "domain-ai":
-                    text_blob = f"{node.get('label', '')} {node.get('summary', '')} {' '.join(node.get('affected_tech', []))}"
-                    if re.search(r"\b(mcp|agent|agentic|prompt injection|tool|plugin|api|rag|llm)\b", text_blob, flags=re.IGNORECASE):
-                        add_edge(edges_by_key, node_id, "tool-scopeguard", "mitigated_by", "audit via ScopeGuard")
+                text_blob = f"{node.get('label', '')} {node.get('summary', '')} {' '.join(node.get('affected_tech', []))}"
+                if node.get("domain") == "domain-ai" and re.search(
+                    r"\b(mcp|agent|agentic|prompt injection|tool|plugin|api|rag|llm)\b", text_blob, flags=re.IGNORECASE
+                ):
+                    add_edge(edges_by_key, node_id, "tool-scopeguard", "mitigated_by", "audit via ScopeGuard")
+                if node.get("domain") in ("domain-endpoint", "domain-vuln") and re.search(
+                    r"\b(browser|extension|chrome|firefox|edge|crx|cookie|webview)\b", text_blob, flags=re.IGNORECASE
+                ):
+                    add_edge(edges_by_key, node_id, "tool-crxvet", "mitigated_by", "audit via CRXVet")
 
     # Keep entity nodes only if referenced by at least one surviving issue
     for (src, tgt, rel) in list(edges_by_key.keys()):

@@ -129,7 +129,12 @@
     btnCloseScopeGuard: document.getElementById('btn-close-scopeguard'),
     sgModal: document.getElementById('scopeguard-modal'),
     sgModalBackdrop: document.getElementById('sg-modal-backdrop'),
-    btnFocusAiDomain: document.getElementById('btn-focus-ai-domain')
+    btnFocusAiDomain: document.getElementById('btn-focus-ai-domain'),
+    btnOpenCrxVet: document.getElementById('btn-open-crxvet'),
+    btnCloseCrxVet: document.getElementById('btn-close-crxvet'),
+    crxModal: document.getElementById('crxvet-modal'),
+    crxModalBackdrop: document.getElementById('crx-modal-backdrop'),
+    btnFocusEndpointDomain: document.getElementById('btn-focus-endpoint-domain')
   };
 
   function registerCytoscapePlugins() {
@@ -424,10 +429,11 @@
       }
     }
 
-    // Place defense tool nodes (e.g. ScopeGuard) as a mid-ring shield anchor under their domain
+    // Place defense tool nodes (ScopeGuard, CRXVet) as mid-ring shield anchors under their domain
     for (const tool of toolNodes) {
       const dAngle = isSingleDomain ? 0 : (DOMAIN_RADIAL_ANGLES[tool.domain] ?? -Math.PI / 3);
-      const tAngle = dAngle + 0.34;
+      const offsetAngle = tool.id === 'tool-crxvet' ? -0.34 : 0.34;
+      const tAngle = dAngle + offsetAngle;
       const tx = (isSingleDomain ? -120 : 0) + Math.cos(tAngle) * 440;
       const ty = Math.sin(tAngle) * 265;
       positions.set(tool.id, { x: tx, y: ty });
@@ -568,7 +574,11 @@
       const count = domainIssueCounts.get(node.id) || 0;
       return `${node.label} (${count})`;
     }
-    if (node.node_type === 'tool') return 'ScopeGuard • MCP Auditor';
+    if (node.node_type === 'tool') {
+      if (node.id === 'tool-scopeguard') return 'ScopeGuard • MCP Auditor';
+      if (node.id === 'tool-crxvet') return 'CRXVet • Extension Auditor';
+      return node.label;
+    }
     const maxLen = 30;
     if (node.label.length <= maxLen) return node.label;
     return node.label.slice(0, maxLen - 1) + '…';
@@ -1209,6 +1219,36 @@
       dom.drawerActionsBar.appendChild(sgCard);
     }
 
+    const isBrowserEndpointRelated =
+      node.id === 'tool-crxvet' ||
+      node.id === 'domain-endpoint' ||
+      /\b(browser|extension|chrome|firefox|edge|crx|cookie|xss|webview)\b/i.test(
+        `${node.label} ${node.summary || ''} ${(node.affected_tech || []).join(' ')}`
+      );
+
+    if (isBrowserEndpointRelated) {
+      const crxCard = createEl('div', 'sg-drawer-cta');
+      const head = createEl('div', 'sg-drawer-cta-head');
+      head.appendChild(createEl('span', null, 'CyberFeed CRXVet'));
+      head.appendChild(createEl('span', 'badge badge-type', 'EXTENSION AUDITOR'));
+      crxCard.appendChild(head);
+      crxCard.appendChild(
+        createEl(
+          'p',
+          null,
+          node.id === 'tool-crxvet'
+            ? 'Unpack .crx / .zip extensions in browser memory, audit permissions & OSV.dev CVEs, and catch privacy contradictions.'
+            : 'Vet browser extensions for risky permissions, bundled JS CVEs, and privacy contradictions — 100% client-side.'
+        )
+      );
+      const crxLink = createEl('a', 'sg-drawer-cta-link', 'Audit Browser Extension in CRXVet ↗');
+      crxLink.href = 'https://ihackpy.github.io/CyberFeedCRXVet/';
+      crxLink.target = '_blank';
+      crxLink.rel = 'noopener noreferrer';
+      crxCard.appendChild(crxLink);
+      dom.drawerActionsBar.appendChild(crxCard);
+    }
+
     // CVSS Score Card
     dom.drawerCvss.innerHTML = '';
     if (typeof node.cvss_score === 'number') {
@@ -1334,8 +1374,13 @@
 
     if (node.source_url) {
       dom.drawerSourceLink.href = node.source_url;
-      dom.drawerSourceLink.textContent =
-        node.id === 'tool-scopeguard' ? 'Launch ScopeGuard Auditor ↗' : 'Open Primary Source Advisory ↗';
+      if (node.id === 'tool-scopeguard') {
+        dom.drawerSourceLink.textContent = 'Launch ScopeGuard Auditor ↗';
+      } else if (node.id === 'tool-crxvet') {
+        dom.drawerSourceLink.textContent = 'Launch CRXVet Auditor ↗';
+      } else {
+        dom.drawerSourceLink.textContent = 'Open Primary Source Advisory ↗';
+      }
       dom.drawerSourceLink.classList.remove('hidden');
     } else {
       dom.drawerSourceLink.classList.add('hidden');
@@ -1533,6 +1578,12 @@
     const closeScopeGuardModal = () => {
       if (dom.sgModal) dom.sgModal.classList.add('hidden');
     };
+    const openCrxVetModal = () => {
+      if (dom.crxModal) dom.crxModal.classList.remove('hidden');
+    };
+    const closeCrxVetModal = () => {
+      if (dom.crxModal) dom.crxModal.classList.add('hidden');
+    };
 
     if (dom.btnOpenScopeGuard) dom.btnOpenScopeGuard.addEventListener('click', openScopeGuardModal);
     if (dom.btnCloseScopeGuard) dom.btnCloseScopeGuard.addEventListener('click', closeScopeGuardModal);
@@ -1550,12 +1601,29 @@
       });
     }
 
+    if (dom.btnOpenCrxVet) dom.btnOpenCrxVet.addEventListener('click', openCrxVetModal);
+    if (dom.btnCloseCrxVet) dom.btnCloseCrxVet.addEventListener('click', closeCrxVetModal);
+    if (dom.crxModalBackdrop) dom.crxModalBackdrop.addEventListener('click', closeCrxVetModal);
+    if (dom.btnFocusEndpointDomain) {
+      dom.btnFocusEndpointDomain.addEventListener('click', () => {
+        closeCrxVetModal();
+        state.domainFilter = 'domain-endpoint';
+        state.collapsedDomains.delete('domain-endpoint');
+        dom.domainQuickbar.querySelectorAll('.domain-chip').forEach(c => {
+          c.classList.toggle('active', c.dataset.domain === 'domain-endpoint');
+        });
+        renderGraph();
+        selectNode('tool-crxvet');
+      });
+    }
+
     document.addEventListener('keydown', (e) => {
       if (e.key === '/' && document.activeElement !== dom.searchInput) {
         e.preventDefault();
         dom.searchInput.focus();
       } else if (e.key === 'Escape') {
         closeScopeGuardModal();
+        closeCrxVetModal();
         clearHighlight();
         closeDrawer();
       }

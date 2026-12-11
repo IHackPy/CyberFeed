@@ -47,7 +47,7 @@
       "domain_label": "Cybersecurity Landscape",
       "severity": "Info",
       "date": "2026-12-11",
-      "published_at": "2026-12-11T17:43:44Z",
+      "published_at": "2026-12-11T19:44:45Z",
       "summary": "Central command-center taxonomy aggregating daily threat intelligence, actively exploited vulnerabilities, AI/agentic security risks, cloud posture advisories, regulatory updates, endpoint telemetry, and MITRE ATT&CK adversary TTPs across a rolling 30-day archive.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -83,7 +83,7 @@
       "domain_label": "Vulnerabilities & Exploits",
       "severity": "Critical",
       "date": "2026-12-11",
-      "published_at": "2026-12-11T17:43:44Z",
+      "published_at": "2026-12-11T19:44:45Z",
       "summary": "Zero-days, CISA Known Exploited Vulnerabilities (KEV), high-CVSS NVD disclosures, and active weaponized exploits targeting edge appliances, hypervisors, and enterprise software.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -121,7 +121,7 @@
       "domain_label": "AI & Agentic Security",
       "severity": "Critical",
       "date": "2026-12-11",
-      "published_at": "2026-12-11T17:43:44Z",
+      "published_at": "2026-12-11T19:44:45Z",
       "summary": "Threats targeting LLM applications, autonomous coding/enterprise agents, Model Context Protocol (MCP) tool servers, indirect prompt injection, RAG poisoning, and AI supply chain compromises.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -159,7 +159,7 @@
       "domain_label": "Cloud & SaaS Security",
       "severity": "High",
       "date": "2026-12-11",
-      "published_at": "2026-12-11T17:43:44Z",
+      "published_at": "2026-12-11T19:44:45Z",
       "summary": "IAM privilege escalation paths, OAuth/SSO token abuse, Kubernetes & container escapes, CI/CD secret exfiltration, and multi-tenant SaaS misconfigurations.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -199,7 +199,7 @@
       "domain_label": "GRC & Regulatory Compliance",
       "severity": "Info",
       "date": "2026-12-11",
-      "published_at": "2026-12-11T17:43:44Z",
+      "published_at": "2026-12-11T19:44:45Z",
       "summary": "Updates to NIST Cybersecurity Framework 2.0, NIST SP 800-53, ISO/IEC 27001, EU NIS2/DORA enforcement, SEC cyber disclosure mandates, and AI governance standards.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -235,7 +235,7 @@
       "domain_label": "Endpoint & Network",
       "severity": "High",
       "date": "2026-12-11",
-      "published_at": "2026-12-11T17:43:44Z",
+      "published_at": "2026-12-11T19:44:45Z",
       "summary": "Kernel/EDR bypasses, BYOVD driver abuse, Windows/Linux/macOS privilege escalation, DNS/BGP hijacking, and lateral movement detections across corporate networks.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -275,7 +275,7 @@
       "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
       "severity": "Critical",
       "date": "2026-12-11",
-      "published_at": "2026-12-11T17:43:44Z",
+      "published_at": "2026-12-11T19:44:45Z",
       "summary": "Tracked APT groups, ransomware-as-a-service (RaaS) affiliates, initial access brokers, malware loaders, and emerging MITRE ATT&CK behavioral patterns.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -7076,7 +7076,7 @@
       "domain_label": "AI & Agentic Security",
       "severity": "Info",
       "date": "2026-12-11",
-      "published_at": "2026-12-11T17:43:44Z",
+      "published_at": "2026-12-11T19:44:45Z",
       "summary": "Zero-Trust AI Agent & MCP Permission Auditor by CyberFeed (100% client-side, connect-src none CSP). Parses mcp.json, Claude/Cursor/Antigravity/Zed configs, agent YAML manifests, and OpenAPI specs to compute a 0-100 risk score, map toxic tool combinations, and generate hardened configs + GRC reviews.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -11099,6 +11099,49 @@
       "remediation": "Audit enterprise mobile device connectivity, implement carrier-grade security solutions, and establish monitoring for SS7 and Diameter signaling anomalies.",
       "source_name": "BleepingComputer",
       "source_url": "https://www.bleepingcomputer.com/news/security/telecom-is-a-production-system-closing-the-enterprise-security-blind-spot/"
+    },
+    {
+      "id": "tool-crxvet",
+      "label": "CyberFeed CRXVet (Extension Auditor)",
+      "node_type": "tool",
+      "domain": "domain-endpoint",
+      "domain_label": "Endpoint & Network",
+      "severity": "Info",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T19:44:45Z",
+      "summary": "100% client-side, zero-paid-API Browser Extension Security & Privacy Auditor by CyberFeed. Unpacks CRX2/CRX3 & ZIP packages in browser memory without executing code, scores dangerous permissions, maps bundled JS library CVEs via OSV.dev, and flags privacy policy contradictions.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Chrome / Edge / Chromium Extensions",
+        "CRX2 & CRX3 Packages",
+        "manifest.json (MV2 / MV3)"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "ID.AM-02",
+          "title": "Software, services & browser extension inventory"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.19",
+          "title": "Installation of software on operational systems"
+        },
+        {
+          "framework": "OWASP",
+          "id": "A06:2021",
+          "title": "Vulnerable and Outdated Components (OSV.dev)"
+        }
+      ],
+      "mitre_ttps": [
+        "T1176 - Browser Extensions"
+      ],
+      "remediation": "Inspect .crx/.zip packages or Web Store IDs in CyberFeed CRXVet before approving extensions on corporate endpoints.",
+      "source_name": "CyberFeed Suite • CRXVet",
+      "source_url": "https://ihackpy.github.io/CyberFeedCRXVet/"
     }
   ],
   "edges": [
@@ -15574,6 +15617,34 @@
       "target": "ctrl-nist-csf-2-0-pr-ds-01",
       "relation": "mitigated_by",
       "label": "mitigated by"
+    },
+    {
+      "id": "e-endpoint-tool-crxvet",
+      "source": "domain-endpoint",
+      "target": "tool-crxvet",
+      "relation": "provides_tool",
+      "label": "defense tool"
+    },
+    {
+      "id": "e-issue-cve-2026-14422-tool-crxvet-mitigated-by",
+      "source": "issue-cve-2026-144223",
+      "target": "tool-crxvet",
+      "relation": "mitigated_by",
+      "label": "audit via CRXVet"
+    },
+    {
+      "id": "e-issue-walletlink-chr-tool-crxvet-mitigated-by",
+      "source": "issue-walletlink-chrome-extension-hijacks-online",
+      "target": "tool-crxvet",
+      "relation": "mitigated_by",
+      "label": "audit via CRXVet"
+    },
+    {
+      "id": "e-issue-cve-2026-12696-tool-crxvet-mitigated-by",
+      "source": "issue-cve-2026-126961",
+      "target": "tool-crxvet",
+      "relation": "mitigated_by",
+      "label": "audit via CRXVet"
     }
   ]
 }

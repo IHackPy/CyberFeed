@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=5" />
+  <link rel="stylesheet" href="css/styles.css?v=6" />
 
   <!-- Cytoscape.js & Layout Plugins (with graceful built-in fallbacks in app.js) -->
   <script src="https://cdn.jsdelivr.net/npm/cytoscape@3.30.4/dist/cytoscape.min.js"></script>
@@ -52,6 +52,14 @@
               </svg>
               <span>ScopeGuard</span>
               <span class="suite-tag">MCP Auditor</span>
+            </button>
+            <button type="button" id="btn-open-crxvet" class="suite-pill suite-pill-action" title="Open CyberFeed CRXVet — Browser Extension Security &amp; Privacy Auditor">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M19.4 13a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V20a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H4a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H10a1.65 1.65 0 0 0 1-1.51V4a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V10a1.65 1.65 0 0 0 1.51 1H20a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                <circle cx="12" cy="12" r="2.5" />
+              </svg>
+              <span>CRXVet</span>
+              <span class="suite-tag">Extension Auditor</span>
             </button>
           </div>
         </nav>
@@ -208,7 +216,7 @@
             <div class="legend-item"><span class="swatch vendor"></span>Vendor / Tech Asset</div>
             <div class="legend-item"><span class="swatch ttp"></span>MITRE ATT&amp;CK TTP</div>
             <div class="legend-item"><span class="swatch control"></span>NIST / ISO / OWASP Control</div>
-            <div class="legend-item"><span class="swatch tool"></span>ScopeGuard (Defense Tool)</div>
+            <div class="legend-item"><span class="swatch tool"></span>CyberFeed Suite Defense Tool</div>
             <p class="legend-hint">Click any issue to inspect &amp; reveal linked entities &bull; Double-click domain to collapse branch</p>
           </div>
         </aside>
@@ -348,6 +356,72 @@
     </div>
   </div>
 
-  <script src="js/app.js?v=5"></script>
+  <!-- CyberFeed CRXVet Ecosystem Modal -->
+  <div id="crxvet-modal" class="suite-modal hidden" role="dialog" aria-modal="true" aria-labelledby="crx-modal-title">
+    <div class="suite-modal-backdrop" id="crx-modal-backdrop"></div>
+    <div class="suite-modal-card">
+      <div class="suite-modal-header">
+        <div class="sg-brand">
+          <div class="sg-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2l8 4v6c0 5-3.5 9.5-8 10.5C7.5 21.5 4 17 4 12V6l8-4z" />
+              <circle cx="12" cy="11.5" r="2.5" />
+            </svg>
+          </div>
+          <div>
+            <div class="sg-title-row">
+              <h2 id="crx-modal-title">CyberFeed CRXVet</h2>
+              <span class="sg-by-badge">by CyberFeed</span>
+              <span class="sg-airgap-badge">100% Client-Side &bull; Zero Paid APIs</span>
+            </div>
+            <p class="sg-subtitle">Browser Extension Security &amp; Privacy Auditor (.crx, .zip, manifest.json &amp; Web Store IDs)</p>
+          </div>
+        </div>
+        <button type="button" id="btn-close-crxvet" class="close-drawer-btn" aria-label="Close CRXVet modal">&times;</button>
+      </div>
+
+      <div class="suite-modal-body">
+        <p class="sg-lead">
+          Browser extensions run directly inside enterprise endpoints with deep DOM, cookie, and network privileges. <strong>CyberFeed CRXVet</strong> unpacks CRX2/CRX3 &amp; ZIP packages in browser memory and audits permissions, CVEs, and privacy contradictions without executing any code.
+        </p>
+
+        <div class="sg-standards-row">
+          <span class="sg-std-chip">In-Memory CRX2/CRX3 Unpacker</span>
+          <span class="sg-std-chip">Keyless OSV.dev CVE Mapper</span>
+          <span class="sg-std-chip">MV2 / MV3 &amp; CSP Auditor</span>
+          <span class="sg-std-chip">Privacy Contradiction Engine</span>
+        </div>
+
+        <div class="sg-grid">
+          <div class="sg-card">
+            <h3>Zero-Execution CRX / ZIP Unpacker</h3>
+            <p>Strips <code>Cr24</code> binary headers in browser memory to inspect <code>manifest.json</code> and scripts safely offline or via Web Store IDs.</p>
+          </div>
+          <div class="sg-card">
+            <h3>Permission &amp; CSP Risk Scoring</h3>
+            <p>Flags high-risk combinations (<code>&lt;all_urls&gt;</code>, <code>cookies</code>, <code>webRequest</code>, <code>debugger</code>, <code>nativeMessaging</code>), MV2 deprecation &amp; <code>unsafe-eval</code>.</p>
+          </div>
+          <div class="sg-card">
+            <h3>Bundled JS Library CVE Mapping</h3>
+            <p>Detects bundled libraries (<code>jQuery</code>, <code>Lodash</code>, <code>Axios</code>, <code>PDF.js</code>) and queries <code>api.osv.dev</code> directly with offline advisory fallback.</p>
+          </div>
+          <div class="sg-card">
+            <h3>Privacy Contradiction &amp; Verdicts</h3>
+            <p>Catches policies claiming &ldquo;zero data collection&rdquo; despite trackers/external AI endpoints, producing <code>0&ndash;100</code> verdicts + JSON/MD exports.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="suite-modal-footer">
+        <button type="button" id="btn-focus-endpoint-domain" class="sg-secondary-btn">Focus Endpoint &amp; Network Threats in Brain Map</button>
+        <div class="sg-cta-group">
+          <a href="https://github.com/IHackPy/CyberFeedCRXVet" target="_blank" rel="noopener noreferrer" class="sg-secondary-btn">GitHub Repo &#8599;</a>
+          <a href="https://ihackpy.github.io/CyberFeedCRXVet/" target="_blank" rel="noopener noreferrer" class="sg-primary-btn">Launch CRXVet Auditor &#8599;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js?v=6"></script>
 </body>
 </html>

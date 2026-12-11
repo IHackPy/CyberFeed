@@ -15,17 +15,18 @@ https://github.com/user-attachments/assets/851af97f-77d2-4c57-9ea9-58d4a1e63138
 
 ## CyberFeed Security Suite
 
-CyberFeed serves as the unified umbrella for two complementary open-source security platforms:
+CyberFeed serves as the unified umbrella for three complementary open-source security platforms:
 
 | Module | Purpose | Live App | Repository |
 | :--- | :--- | :--- | :--- |
 | **Threat Brain Map** | Daily AI-classified threat intelligence graph across 6 core cybersecurity domains | https://ihackpy.github.io/CyberFeed/ | https://github.com/IHackPy/CyberFeed |
 | **ScopeGuard *by CyberFeed*** | Zero-trust, 100% client-side AI Agent & MCP Permission Auditor (`mcp.json`, Agent manifests, OpenAPI) | https://ihackpy.github.io/ScopeGuard/ | https://github.com/IHackPy/ScopeGuard |
+| **CyberFeed CRXVet** | Zero-paid-API, 100% client-side Browser Extension Security & Privacy Auditor (`.crx`, `.zip`, OSV.dev CVEs) | https://ihackpy.github.io/CyberFeedCRXVet/ | https://github.com/IHackPy/CyberFeedCRXVet |
 
-Inside the CyberFeed UI, ScopeGuard is integrated via:
-1. **Header Suite Switcher (`CyberFeed Suite`)**: One-click overview modal & launcher for ScopeGuard right from the command bar.
-2. **Native Brain Map Defense Node (`ScopeGuard • MCP Auditor`)**: Anchored directly under **AI & Agentic Security** and cross-linked to daily AI/MCP advisories.
-3. **Contextual Drawer Action**: Selecting any AI/MCP/Agentic threat node displays a direct **Audit MCP / Agent Config in ScopeGuard** action card.
+Inside the CyberFeed UI, **ScopeGuard** and **CRXVet** are integrated via:
+1. **Header Suite Switcher (`CyberFeed Suite`)**: One-click overview modals & launchers for ScopeGuard and CRXVet right from the command bar.
+2. **Native Brain Map Defense Nodes**: `ScopeGuard • MCP Auditor` is anchored under **AI & Agentic Security**, and `CRXVet • Extension Auditor` is anchored under **Endpoint & Network**.
+3. **Contextual Drawer Actions**: Selecting AI/MCP advisories displays **Audit MCP / Agent Config in ScopeGuard**, and selecting browser/extension/endpoint advisories displays **Audit Browser Extension in CRXVet**.
 
 ---
 
