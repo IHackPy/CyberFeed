@@ -1,13 +1,13 @@
 {
   "meta": {
     "title": "CyberFeed — Daily Threat Intelligence Brain Map",
-    "generated_at": "2026-12-11T17:43:44Z",
+    "generated_at": "2026-12-12T16:36:31Z",
     "archive_window_days": 30,
     "sources": [
       {
         "name": "CISA KEV",
         "status": "ok",
-        "items_fetched": 10
+        "items_fetched": 5
       },
       {
         "name": "NVD API",
@@ -22,7 +22,7 @@
       {
         "name": "The Hacker News",
         "status": "ok",
-        "items_fetched": 8
+        "items_fetched": 5
       },
       {
         "name": "BleepingComputer",
@@ -31,12 +31,426 @@
       }
     ],
     "available_dates": [
+      "2026-12-12",
       "2026-12-11",
       "2026-12-10",
       "2026-12-09",
       "2026-12-08",
       "2026-12-07"
-    ]
+    ],
+    "shodan_snapshot": {
+      "updated_at": "2026-12-12T16:36:31Z",
+      "ports": [
+        {
+          "port": "22",
+          "label": "SSH",
+          "query": "port:22",
+          "total": 19090627,
+          "countries": [
+            {
+              "name": "US",
+              "count": 5707656
+            },
+            {
+              "name": "DE",
+              "count": 2101711
+            },
+            {
+              "name": "CN",
+              "count": 1446630
+            },
+            {
+              "name": "GB",
+              "count": 895548
+            },
+            {
+              "name": "NL",
+              "count": 710232
+            }
+          ],
+          "orgs": [
+            {
+              "name": "Google LLC",
+              "count": 1424531
+            },
+            {
+              "name": "DigitalOcean, LLC",
+              "count": 1203057
+            },
+            {
+              "name": "Hetzner Online GmbH",
+              "count": 957811
+            },
+            {
+              "name": "Oracle Corporation",
+              "count": 425140
+            },
+            {
+              "name": "Contabo GmbH",
+              "count": 357239
+            }
+          ],
+          "updated_at": "2026-12-12T16:36:31Z"
+        },
+        {
+          "port": "443",
+          "label": "HTTPS / Web",
+          "query": "port:443",
+          "total": 62693909,
+          "countries": [
+            {
+              "name": "US",
+              "count": 20457141
+            },
+            {
+              "name": "CN",
+              "count": 8457317
+            },
+            {
+              "name": "DE",
+              "count": 4708516
+            },
+            {
+              "name": "IN",
+              "count": 2340147
+            },
+            {
+              "name": "GB",
+              "count": 2022870
+            }
+          ],
+          "orgs": [
+            {
+              "name": "Amazon.com, Inc.",
+              "count": 13446933
+            },
+            {
+              "name": "Amazon Technologies Inc.",
+              "count": 3775508
+            },
+            {
+              "name": "Akamai Technologies, Inc.",
+              "count": 2697670
+            },
+            {
+              "name": "Google LLC",
+              "count": 2407825
+            },
+            {
+              "name": "Microsoft Corporation",
+              "count": 2152249
+            }
+          ],
+          "updated_at": "2026-12-12T16:36:31Z"
+        },
+        {
+          "port": "445",
+          "label": "SMB",
+          "query": "port:445",
+          "total": 962019,
+          "countries": [
+            {
+              "name": "US",
+              "count": 170868
+            },
+            {
+              "name": "PK",
+              "count": 125113
+            },
+            {
+              "name": "DE",
+              "count": 55916
+            },
+            {
+              "name": "SG",
+              "count": 52029
+            },
+            {
+              "name": "AU",
+              "count": 50945
+            }
+          ],
+          "orgs": [
+            {
+              "name": "Pakistan Telecommuication company limited",
+              "count": 95633
+            },
+            {
+              "name": "ACE",
+              "count": 46592
+            },
+            {
+              "name": "Telstra Limited",
+              "count": 26611
+            },
+            {
+              "name": "Fly.io, Inc.",
+              "count": 23961
+            },
+            {
+              "name": "Hetzner Online GmbH",
+              "count": 22105
+            }
+          ],
+          "updated_at": "2026-12-12T16:36:31Z"
+        },
+        {
+          "port": "3389",
+          "label": "RDP",
+          "query": "port:3389",
+          "total": 2467360,
+          "countries": [
+            {
+              "name": "CN",
+              "count": 753328
+            },
+            {
+              "name": "US",
+              "count": 442912
+            },
+            {
+              "name": "SG",
+              "count": 213474
+            },
+            {
+              "name": "DE",
+              "count": 137736
+            },
+            {
+              "name": "GB",
+              "count": 97438
+            }
+          ],
+          "orgs": [
+            {
+              "name": "Aliyun Computing Co., LTD",
+              "count": 226392
+            },
+            {
+              "name": "Tencent cloud computing (Beijing) Co., Ltd.",
+              "count": 151032
+            },
+            {
+              "name": "Incapsula Inc",
+              "count": 143624
+            },
+            {
+              "name": "Microsoft Corporation",
+              "count": 97932
+            },
+            {
+              "name": "Tencent Cloud Computing (Beijing) Co., Ltd",
+              "count": 97723
+            }
+          ],
+          "updated_at": "2026-12-12T16:36:31Z"
+        },
+        {
+          "port": "6379",
+          "label": "Redis",
+          "query": "port:6379",
+          "total": 1157346,
+          "countries": [
+            {
+              "name": "US",
+              "count": 605150
+            },
+            {
+              "name": "CN",
+              "count": 289003
+            },
+            {
+              "name": "SG",
+              "count": 88033
+            },
+            {
+              "name": "IL",
+              "count": 35574
+            },
+            {
+              "name": "GB",
+              "count": 28128
+            }
+          ],
+          "orgs": [
+            {
+              "name": "Google LLC",
+              "count": 529909
+            },
+            {
+              "name": "Aliyun Computing Co., LTD",
+              "count": 157038
+            },
+            {
+              "name": "ACE",
+              "count": 92456
+            },
+            {
+              "name": "Aliyun Computing Co.LTD",
+              "count": 43874
+            },
+            {
+              "name": "Internet Rimon",
+              "count": 34983
+            }
+          ],
+          "updated_at": "2026-12-12T16:36:31Z"
+        },
+        {
+          "port": "8080",
+          "label": "HTTP Proxy / Admin",
+          "query": "port:8080",
+          "total": 5872978,
+          "countries": [
+            {
+              "name": "US",
+              "count": 1852386
+            },
+            {
+              "name": "KR",
+              "count": 713237
+            },
+            {
+              "name": "CN",
+              "count": 579905
+            },
+            {
+              "name": "SG",
+              "count": 286947
+            },
+            {
+              "name": "DE",
+              "count": 230682
+            }
+          ],
+          "orgs": [
+            {
+              "name": "Korea Telecom",
+              "count": 677681
+            },
+            {
+              "name": "Cloudflare, Inc.",
+              "count": 653338
+            },
+            {
+              "name": "Incapsula Inc",
+              "count": 143830
+            },
+            {
+              "name": "China Mobile Communications Group Co., Ltd",
+              "count": 107787
+            },
+            {
+              "name": "ACE",
+              "count": 101492
+            }
+          ],
+          "updated_at": "2026-12-12T16:36:31Z"
+        },
+        {
+          "port": "11434",
+          "label": "Ollama AI API",
+          "query": "port:11434",
+          "total": 211747,
+          "countries": [
+            {
+              "name": "SG",
+              "count": 42714
+            },
+            {
+              "name": "US",
+              "count": 42189
+            },
+            {
+              "name": "IL",
+              "count": 35866
+            },
+            {
+              "name": "CN",
+              "count": 24631
+            },
+            {
+              "name": "HK",
+              "count": 7434
+            }
+          ],
+          "orgs": [
+            {
+              "name": "ACE",
+              "count": 47395
+            },
+            {
+              "name": "Internet Rimon",
+              "count": 35140
+            },
+            {
+              "name": "Aliyun Computing Co., LTD",
+              "count": 9956
+            },
+            {
+              "name": "Palo Alto Networks, Inc",
+              "count": 5834
+            },
+            {
+              "name": "Alibaba Cloud LLC",
+              "count": 5786
+            }
+          ],
+          "updated_at": "2026-12-12T16:36:31Z"
+        },
+        {
+          "port": "27017",
+          "label": "MongoDB",
+          "query": "port:27017",
+          "total": 545886,
+          "countries": [
+            {
+              "name": "CN",
+              "count": 210103
+            },
+            {
+              "name": "US",
+              "count": 100644
+            },
+            {
+              "name": "SG",
+              "count": 47342
+            },
+            {
+              "name": "IL",
+              "count": 36864
+            },
+            {
+              "name": "GB",
+              "count": 30803
+            }
+          ],
+          "orgs": [
+            {
+              "name": "Aliyun Computing Co., LTD",
+              "count": 148873
+            },
+            {
+              "name": "ACE",
+              "count": 47143
+            },
+            {
+              "name": "Aliyun Computing Co.LTD",
+              "count": 41520
+            },
+            {
+              "name": "Microsoft Corporation",
+              "count": 36783
+            },
+            {
+              "name": "Internet Rimon",
+              "count": 35082
+            }
+          ],
+          "updated_at": "2026-12-12T16:36:31Z"
+        }
+      ]
+    }
   },
   "nodes": [
     {
@@ -46,8 +460,8 @@
       "domain": "root",
       "domain_label": "Cybersecurity Landscape",
       "severity": "Info",
-      "date": "2026-12-11",
-      "published_at": "2026-12-11T19:44:45Z",
+      "date": "2026-12-12",
+      "published_at": "2026-12-12T16:36:31Z",
       "summary": "Central command-center taxonomy aggregating daily threat intelligence, actively exploited vulnerabilities, AI/agentic security risks, cloud posture advisories, regulatory updates, endpoint telemetry, and MITRE ATT&CK adversary TTPs across a rolling 30-day archive.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -82,8 +496,8 @@
       "domain": "domain-vuln",
       "domain_label": "Vulnerabilities & Exploits",
       "severity": "Critical",
-      "date": "2026-12-11",
-      "published_at": "2026-12-11T19:44:45Z",
+      "date": "2026-12-12",
+      "published_at": "2026-12-12T16:36:31Z",
       "summary": "Zero-days, CISA Known Exploited Vulnerabilities (KEV), high-CVSS NVD disclosures, and active weaponized exploits targeting edge appliances, hypervisors, and enterprise software.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -120,8 +534,8 @@
       "domain": "domain-ai",
       "domain_label": "AI & Agentic Security",
       "severity": "Critical",
-      "date": "2026-12-11",
-      "published_at": "2026-12-11T19:44:45Z",
+      "date": "2026-12-12",
+      "published_at": "2026-12-12T16:36:31Z",
       "summary": "Threats targeting LLM applications, autonomous coding/enterprise agents, Model Context Protocol (MCP) tool servers, indirect prompt injection, RAG poisoning, and AI supply chain compromises.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -158,8 +572,8 @@
       "domain": "domain-cloud",
       "domain_label": "Cloud & SaaS Security",
       "severity": "High",
-      "date": "2026-12-11",
-      "published_at": "2026-12-11T19:44:45Z",
+      "date": "2026-12-12",
+      "published_at": "2026-12-12T16:36:31Z",
       "summary": "IAM privilege escalation paths, OAuth/SSO token abuse, Kubernetes & container escapes, CI/CD secret exfiltration, and multi-tenant SaaS misconfigurations.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -198,8 +612,8 @@
       "domain": "domain-grc",
       "domain_label": "GRC & Regulatory Compliance",
       "severity": "Info",
-      "date": "2026-12-11",
-      "published_at": "2026-12-11T19:44:45Z",
+      "date": "2026-12-12",
+      "published_at": "2026-12-12T16:36:31Z",
       "summary": "Updates to NIST Cybersecurity Framework 2.0, NIST SP 800-53, ISO/IEC 27001, EU NIS2/DORA enforcement, SEC cyber disclosure mandates, and AI governance standards.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -234,8 +648,8 @@
       "domain": "domain-endpoint",
       "domain_label": "Endpoint & Network",
       "severity": "High",
-      "date": "2026-12-11",
-      "published_at": "2026-12-11T19:44:45Z",
+      "date": "2026-12-12",
+      "published_at": "2026-12-12T16:36:31Z",
       "summary": "Kernel/EDR bypasses, BYOVD driver abuse, Windows/Linux/macOS privilege escalation, DNS/BGP hijacking, and lateral movement detections across corporate networks.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -274,8 +688,8 @@
       "domain": "domain-threat",
       "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
       "severity": "Critical",
-      "date": "2026-12-11",
-      "published_at": "2026-12-11T19:44:45Z",
+      "date": "2026-12-12",
+      "published_at": "2026-12-12T16:36:31Z",
       "summary": "Tracked APT groups, ransomware-as-a-service (RaaS) affiliates, initial access brokers, malware loaders, and emerging MITRE ATT&CK behavioral patterns.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -338,7 +752,78 @@
       ],
       "remediation": "Verify FortiOS patch level across all perimeter firewalls and disable internet-exposed management ports.",
       "source_name": "CISA KEV",
-      "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      "source_url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "shodan_exposure": {
+        "total": 613732,
+        "query": "http.title:\"FortiGate\"",
+        "countries": [
+          {
+            "name": "US",
+            "count": 93179
+          },
+          {
+            "name": "IN",
+            "count": 55480
+          },
+          {
+            "name": "CA",
+            "count": 30107
+          },
+          {
+            "name": "AU",
+            "count": 27765
+          },
+          {
+            "name": "JP",
+            "count": 26686
+          }
+        ],
+        "ports": [
+          {
+            "name": "443",
+            "count": 123478
+          },
+          {
+            "name": "8443",
+            "count": 25835
+          },
+          {
+            "name": "10443",
+            "count": 20506
+          },
+          {
+            "name": "4443",
+            "count": 16978
+          },
+          {
+            "name": "9443",
+            "count": 9147
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Amazon.com, Inc.",
+            "count": 89040
+          },
+          {
+            "name": "Amazon Technologies Inc.",
+            "count": 60894
+          },
+          {
+            "name": "Amazon Data Services Canada",
+            "count": 19859
+          },
+          {
+            "name": "Amazon Data Services India",
+            "count": 17991
+          },
+          {
+            "name": "Amazon Data Services South Africa",
+            "count": 13414
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "ttp-t1190",
@@ -439,7 +924,78 @@
           "url": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/",
           "title": "Microsoft Warns of Active Exchange Server OWA Zero-Day"
         }
-      ]
+      ],
+      "shodan_exposure": {
+        "total": 8998170,
+        "query": "product:\"Microsoft\"",
+        "countries": [
+          {
+            "name": "CN",
+            "count": 2619997
+          },
+          {
+            "name": "US",
+            "count": 1771208
+          },
+          {
+            "name": "IN",
+            "count": 311422
+          },
+          {
+            "name": "DE",
+            "count": 302884
+          },
+          {
+            "name": "NL",
+            "count": 255310
+          }
+        ],
+        "ports": [
+          {
+            "name": "80",
+            "count": 1829069
+          },
+          {
+            "name": "443",
+            "count": 1378656
+          },
+          {
+            "name": "135",
+            "count": 1025436
+          },
+          {
+            "name": "8081",
+            "count": 387757
+          },
+          {
+            "name": "1801",
+            "count": 342034
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Aliyun Computing Co., LTD",
+            "count": 1572849
+          },
+          {
+            "name": "Microsoft Corporation",
+            "count": 1253479
+          },
+          {
+            "name": "Aliyun Computing Co.LTD",
+            "count": 419079
+          },
+          {
+            "name": "Korea Telecom",
+            "count": 154391
+          },
+          {
+            "name": "Incapsula Inc",
+            "count": 143000
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "vendor-microsoft",
@@ -477,7 +1033,78 @@
       ],
       "remediation": "Apply official Microsoft Exchange updates immediately per CISA BOD 26-04 guidance and review logs for suspicious OWA activity.",
       "source_name": "CISA KEV",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693"
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693",
+      "shodan_exposure": {
+        "total": 8998170,
+        "query": "product:\"Microsoft\"",
+        "countries": [
+          {
+            "name": "CN",
+            "count": 2619997
+          },
+          {
+            "name": "US",
+            "count": 1771208
+          },
+          {
+            "name": "IN",
+            "count": 311422
+          },
+          {
+            "name": "DE",
+            "count": 302884
+          },
+          {
+            "name": "NL",
+            "count": 255310
+          }
+        ],
+        "ports": [
+          {
+            "name": "80",
+            "count": 1829069
+          },
+          {
+            "name": "443",
+            "count": 1378656
+          },
+          {
+            "name": "135",
+            "count": 1025436
+          },
+          {
+            "name": "8081",
+            "count": 387757
+          },
+          {
+            "name": "1801",
+            "count": 342034
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Aliyun Computing Co., LTD",
+            "count": 1572849
+          },
+          {
+            "name": "Microsoft Corporation",
+            "count": 1253479
+          },
+          {
+            "name": "Aliyun Computing Co.LTD",
+            "count": 419079
+          },
+          {
+            "name": "Korea Telecom",
+            "count": 154391
+          },
+          {
+            "name": "Incapsula Inc",
+            "count": 143000
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "ctrl-nist-csf-2-0-pr-ps-01",
@@ -544,7 +1171,70 @@
       ],
       "remediation": "Apply vendor-supplied firmware patches or restrict management access to trusted internal networks.",
       "source_name": "NVD API",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145767"
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145767",
+      "shodan_exposure": {
+        "total": 147,
+        "query": "product:\"Edimax\"",
+        "countries": [
+          {
+            "name": "IR",
+            "count": 84
+          },
+          {
+            "name": "UA",
+            "count": 18
+          },
+          {
+            "name": "TW",
+            "count": 6
+          },
+          {
+            "name": "VE",
+            "count": 6
+          },
+          {
+            "name": "EG",
+            "count": 4
+          }
+        ],
+        "ports": [
+          {
+            "name": "49152",
+            "count": 96
+          },
+          {
+            "name": "1900",
+            "count": 36
+          },
+          {
+            "name": "49153",
+            "count": 15
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Iran Telecommunication Company PJS",
+            "count": 18
+          },
+          {
+            "name": "Telecommunication Company of Hamedan",
+            "count": 10
+          },
+          {
+            "name": "ADSL for pool users",
+            "count": 6
+          },
+          {
+            "name": "CANTV Servicios, Venezuela",
+            "count": 6
+          },
+          {
+            "name": "Chunghwa Telecom Data Communication Business Group",
+            "count": 6
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "vendor-edimax",
@@ -582,7 +1272,70 @@
       ],
       "remediation": "Apply vendor-supplied firmware patches or restrict management access to trusted internal networks.",
       "source_name": "NVD API",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145767"
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145767",
+      "shodan_exposure": {
+        "total": 147,
+        "query": "product:\"Edimax\"",
+        "countries": [
+          {
+            "name": "IR",
+            "count": 84
+          },
+          {
+            "name": "UA",
+            "count": 18
+          },
+          {
+            "name": "TW",
+            "count": 6
+          },
+          {
+            "name": "VE",
+            "count": 6
+          },
+          {
+            "name": "EG",
+            "count": 4
+          }
+        ],
+        "ports": [
+          {
+            "name": "49152",
+            "count": 96
+          },
+          {
+            "name": "1900",
+            "count": 36
+          },
+          {
+            "name": "49153",
+            "count": 15
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Iran Telecommunication Company PJS",
+            "count": 18
+          },
+          {
+            "name": "Telecommunication Company of Hamedan",
+            "count": 10
+          },
+          {
+            "name": "ADSL for pool users",
+            "count": 6
+          },
+          {
+            "name": "CANTV Servicios, Venezuela",
+            "count": 6
+          },
+          {
+            "name": "Chunghwa Telecom Data Communication Business Group",
+            "count": 6
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "ctrl-nist-csf-2-0-pr-pt-01",
@@ -649,7 +1402,70 @@
       ],
       "remediation": "Update firmware to the latest secure version provided by Edimax.",
       "source_name": "NVD API",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145768"
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145768",
+      "shodan_exposure": {
+        "total": 147,
+        "query": "product:\"Edimax\"",
+        "countries": [
+          {
+            "name": "IR",
+            "count": 84
+          },
+          {
+            "name": "UA",
+            "count": 18
+          },
+          {
+            "name": "TW",
+            "count": 6
+          },
+          {
+            "name": "VE",
+            "count": 6
+          },
+          {
+            "name": "EG",
+            "count": 4
+          }
+        ],
+        "ports": [
+          {
+            "name": "49152",
+            "count": 96
+          },
+          {
+            "name": "1900",
+            "count": 36
+          },
+          {
+            "name": "49153",
+            "count": 15
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Iran Telecommunication Company PJS",
+            "count": 18
+          },
+          {
+            "name": "Telecommunication Company of Hamedan",
+            "count": 10
+          },
+          {
+            "name": "ADSL for pool users",
+            "count": 6
+          },
+          {
+            "name": "CANTV Servicios, Venezuela",
+            "count": 6
+          },
+          {
+            "name": "Chunghwa Telecom Data Communication Business Group",
+            "count": 6
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "issue-cve-2026-145769",
@@ -687,7 +1503,70 @@
       ],
       "remediation": "Upgrade affected router firmware or disable external administrative interfaces.",
       "source_name": "NVD API",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145769"
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145769",
+      "shodan_exposure": {
+        "total": 147,
+        "query": "product:\"Edimax\"",
+        "countries": [
+          {
+            "name": "IR",
+            "count": 84
+          },
+          {
+            "name": "UA",
+            "count": 18
+          },
+          {
+            "name": "TW",
+            "count": 6
+          },
+          {
+            "name": "VE",
+            "count": 6
+          },
+          {
+            "name": "EG",
+            "count": 4
+          }
+        ],
+        "ports": [
+          {
+            "name": "49152",
+            "count": 96
+          },
+          {
+            "name": "1900",
+            "count": 36
+          },
+          {
+            "name": "49153",
+            "count": 15
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Iran Telecommunication Company PJS",
+            "count": 18
+          },
+          {
+            "name": "Telecommunication Company of Hamedan",
+            "count": 10
+          },
+          {
+            "name": "ADSL for pool users",
+            "count": 6
+          },
+          {
+            "name": "CANTV Servicios, Venezuela",
+            "count": 6
+          },
+          {
+            "name": "Chunghwa Telecom Data Communication Business Group",
+            "count": 6
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "issue-cve-2026-145770",
@@ -725,7 +1604,70 @@
       ],
       "remediation": "Apply the latest manufacturer-provided patches.",
       "source_name": "NVD API",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145770"
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145770",
+      "shodan_exposure": {
+        "total": 147,
+        "query": "product:\"Edimax\"",
+        "countries": [
+          {
+            "name": "IR",
+            "count": 84
+          },
+          {
+            "name": "UA",
+            "count": 18
+          },
+          {
+            "name": "TW",
+            "count": 6
+          },
+          {
+            "name": "VE",
+            "count": 6
+          },
+          {
+            "name": "EG",
+            "count": 4
+          }
+        ],
+        "ports": [
+          {
+            "name": "49152",
+            "count": 96
+          },
+          {
+            "name": "1900",
+            "count": 36
+          },
+          {
+            "name": "49153",
+            "count": 15
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Iran Telecommunication Company PJS",
+            "count": 18
+          },
+          {
+            "name": "Telecommunication Company of Hamedan",
+            "count": 10
+          },
+          {
+            "name": "ADSL for pool users",
+            "count": 6
+          },
+          {
+            "name": "CANTV Servicios, Venezuela",
+            "count": 6
+          },
+          {
+            "name": "Chunghwa Telecom Data Communication Business Group",
+            "count": 6
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "issue-cve-2026-145771",
@@ -763,7 +1705,70 @@
       ],
       "remediation": "Upgrade to an unvulnerable firmware version or isolate the router from the public internet.",
       "source_name": "NVD API",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145771"
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145771",
+      "shodan_exposure": {
+        "total": 147,
+        "query": "product:\"Edimax\"",
+        "countries": [
+          {
+            "name": "IR",
+            "count": 84
+          },
+          {
+            "name": "UA",
+            "count": 18
+          },
+          {
+            "name": "TW",
+            "count": 6
+          },
+          {
+            "name": "VE",
+            "count": 6
+          },
+          {
+            "name": "EG",
+            "count": 4
+          }
+        ],
+        "ports": [
+          {
+            "name": "49152",
+            "count": 96
+          },
+          {
+            "name": "1900",
+            "count": 36
+          },
+          {
+            "name": "49153",
+            "count": 15
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Iran Telecommunication Company PJS",
+            "count": 18
+          },
+          {
+            "name": "Telecommunication Company of Hamedan",
+            "count": 10
+          },
+          {
+            "name": "ADSL for pool users",
+            "count": 6
+          },
+          {
+            "name": "CANTV Servicios, Venezuela",
+            "count": 6
+          },
+          {
+            "name": "Chunghwa Telecom Data Communication Business Group",
+            "count": 6
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "issue-cve-2026-103639",
@@ -1087,7 +2092,78 @@
       ],
       "remediation": "Update the Linux kernel to a version containing the patch removing IPV6_ADDRFORM.",
       "source_name": "NVD API",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143466"
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143466",
+      "shodan_exposure": {
+        "total": 36789,
+        "query": "product:\"Linux\"",
+        "countries": [
+          {
+            "name": "JP",
+            "count": 16433
+          },
+          {
+            "name": "KR",
+            "count": 13076
+          },
+          {
+            "name": "US",
+            "count": 1082
+          },
+          {
+            "name": "CZ",
+            "count": 1021
+          },
+          {
+            "name": "UA",
+            "count": 530
+          }
+        ],
+        "ports": [
+          {
+            "name": "199",
+            "count": 34386
+          },
+          {
+            "name": "49152",
+            "count": 915
+          },
+          {
+            "name": "23",
+            "count": 576
+          },
+          {
+            "name": "49153",
+            "count": 104
+          },
+          {
+            "name": "10023",
+            "count": 73
+          }
+        ],
+        "orgs": [
+          {
+            "name": "ARTERIA Networks Corporation",
+            "count": 8707
+          },
+          {
+            "name": "SK Broadband Co Ltd",
+            "count": 8217
+          },
+          {
+            "name": "UCOM Corporation",
+            "count": 2792
+          },
+          {
+            "name": "broadgate",
+            "count": 2757
+          },
+          {
+            "name": "Korea Telecom",
+            "count": 2308
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "vendor-linux",
@@ -1125,7 +2201,78 @@
       ],
       "remediation": "Update the Linux kernel to a version containing the patch removing IPV6_ADDRFORM.",
       "source_name": "NVD API",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143466"
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143466",
+      "shodan_exposure": {
+        "total": 36789,
+        "query": "product:\"Linux\"",
+        "countries": [
+          {
+            "name": "JP",
+            "count": 16433
+          },
+          {
+            "name": "KR",
+            "count": 13076
+          },
+          {
+            "name": "US",
+            "count": 1082
+          },
+          {
+            "name": "CZ",
+            "count": 1021
+          },
+          {
+            "name": "UA",
+            "count": 530
+          }
+        ],
+        "ports": [
+          {
+            "name": "199",
+            "count": 34386
+          },
+          {
+            "name": "49152",
+            "count": 915
+          },
+          {
+            "name": "23",
+            "count": 576
+          },
+          {
+            "name": "49153",
+            "count": 104
+          },
+          {
+            "name": "10023",
+            "count": 73
+          }
+        ],
+        "orgs": [
+          {
+            "name": "ARTERIA Networks Corporation",
+            "count": 8707
+          },
+          {
+            "name": "SK Broadband Co Ltd",
+            "count": 8217
+          },
+          {
+            "name": "UCOM Corporation",
+            "count": 2792
+          },
+          {
+            "name": "broadgate",
+            "count": 2757
+          },
+          {
+            "name": "Korea Telecom",
+            "count": 2308
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "ttp-t1068",
@@ -1230,7 +2377,78 @@
       ],
       "remediation": "Apply the latest Linux kernel updates featuring the updated IPVS reference counting and timer safety logic.",
       "source_name": "NVD API",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143471"
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143471",
+      "shodan_exposure": {
+        "total": 36789,
+        "query": "product:\"Linux\"",
+        "countries": [
+          {
+            "name": "JP",
+            "count": 16433
+          },
+          {
+            "name": "KR",
+            "count": 13076
+          },
+          {
+            "name": "US",
+            "count": 1082
+          },
+          {
+            "name": "CZ",
+            "count": 1021
+          },
+          {
+            "name": "UA",
+            "count": 530
+          }
+        ],
+        "ports": [
+          {
+            "name": "199",
+            "count": 34386
+          },
+          {
+            "name": "49152",
+            "count": 915
+          },
+          {
+            "name": "23",
+            "count": 576
+          },
+          {
+            "name": "49153",
+            "count": 104
+          },
+          {
+            "name": "10023",
+            "count": 73
+          }
+        ],
+        "orgs": [
+          {
+            "name": "ARTERIA Networks Corporation",
+            "count": 8707
+          },
+          {
+            "name": "SK Broadband Co Ltd",
+            "count": 8217
+          },
+          {
+            "name": "UCOM Corporation",
+            "count": 2792
+          },
+          {
+            "name": "broadgate",
+            "count": 2757
+          },
+          {
+            "name": "Korea Telecom",
+            "count": 2308
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "issue-cve-2026-143475",
@@ -1268,7 +2486,78 @@
       ],
       "remediation": "Update the Linux kernel to a version containing the patch for accel/rocket driver lifetime management.",
       "source_name": "NVD API",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143475"
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143475",
+      "shodan_exposure": {
+        "total": 36789,
+        "query": "product:\"Linux\"",
+        "countries": [
+          {
+            "name": "JP",
+            "count": 16433
+          },
+          {
+            "name": "KR",
+            "count": 13076
+          },
+          {
+            "name": "US",
+            "count": 1082
+          },
+          {
+            "name": "CZ",
+            "count": 1021
+          },
+          {
+            "name": "UA",
+            "count": 530
+          }
+        ],
+        "ports": [
+          {
+            "name": "199",
+            "count": 34386
+          },
+          {
+            "name": "49152",
+            "count": 915
+          },
+          {
+            "name": "23",
+            "count": 576
+          },
+          {
+            "name": "49153",
+            "count": 104
+          },
+          {
+            "name": "10023",
+            "count": 73
+          }
+        ],
+        "orgs": [
+          {
+            "name": "ARTERIA Networks Corporation",
+            "count": 8707
+          },
+          {
+            "name": "SK Broadband Co Ltd",
+            "count": 8217
+          },
+          {
+            "name": "UCOM Corporation",
+            "count": 2792
+          },
+          {
+            "name": "broadgate",
+            "count": 2757
+          },
+          {
+            "name": "Korea Telecom",
+            "count": 2308
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "issue-cve-2026-143477",
@@ -1306,7 +2595,78 @@
       ],
       "remediation": "Apply the latest Linux kernel security updates that incorporate validation checks within ext4_xattr_set_entry.",
       "source_name": "NVD API",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143477"
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143477",
+      "shodan_exposure": {
+        "total": 36789,
+        "query": "product:\"Linux\"",
+        "countries": [
+          {
+            "name": "JP",
+            "count": 16433
+          },
+          {
+            "name": "KR",
+            "count": 13076
+          },
+          {
+            "name": "US",
+            "count": 1082
+          },
+          {
+            "name": "CZ",
+            "count": 1021
+          },
+          {
+            "name": "UA",
+            "count": 530
+          }
+        ],
+        "ports": [
+          {
+            "name": "199",
+            "count": 34386
+          },
+          {
+            "name": "49152",
+            "count": 915
+          },
+          {
+            "name": "23",
+            "count": 576
+          },
+          {
+            "name": "49153",
+            "count": 104
+          },
+          {
+            "name": "10023",
+            "count": 73
+          }
+        ],
+        "orgs": [
+          {
+            "name": "ARTERIA Networks Corporation",
+            "count": 8707
+          },
+          {
+            "name": "SK Broadband Co Ltd",
+            "count": 8217
+          },
+          {
+            "name": "UCOM Corporation",
+            "count": 2792
+          },
+          {
+            "name": "broadgate",
+            "count": 2757
+          },
+          {
+            "name": "Korea Telecom",
+            "count": 2308
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "ttp-t1202",
@@ -1382,7 +2742,78 @@
       ],
       "remediation": "Apply kernel updates containing the corrected length checking for keyctl_pkey_e_d_s.",
       "source_name": "NVD API",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143480"
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143480",
+      "shodan_exposure": {
+        "total": 36789,
+        "query": "product:\"Linux\"",
+        "countries": [
+          {
+            "name": "JP",
+            "count": 16433
+          },
+          {
+            "name": "KR",
+            "count": 13076
+          },
+          {
+            "name": "US",
+            "count": 1082
+          },
+          {
+            "name": "CZ",
+            "count": 1021
+          },
+          {
+            "name": "UA",
+            "count": 530
+          }
+        ],
+        "ports": [
+          {
+            "name": "199",
+            "count": 34386
+          },
+          {
+            "name": "49152",
+            "count": 915
+          },
+          {
+            "name": "23",
+            "count": 576
+          },
+          {
+            "name": "49153",
+            "count": 104
+          },
+          {
+            "name": "10023",
+            "count": 73
+          }
+        ],
+        "orgs": [
+          {
+            "name": "ARTERIA Networks Corporation",
+            "count": 8707
+          },
+          {
+            "name": "SK Broadband Co Ltd",
+            "count": 8217
+          },
+          {
+            "name": "UCOM Corporation",
+            "count": 2792
+          },
+          {
+            "name": "broadgate",
+            "count": 2757
+          },
+          {
+            "name": "Korea Telecom",
+            "count": 2308
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "issue-ai-assisted-threat-actor-breaches-apereo-c",
@@ -1594,7 +3025,78 @@
       ],
       "remediation": "Monitor threat intelligence feeds and ensure comprehensive patching across email servers, endpoints, and developer tooling.",
       "source_name": "The Hacker News",
-      "source_url": "https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html"
+      "source_url": "https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html",
+      "shodan_exposure": {
+        "total": 8998170,
+        "query": "product:\"Microsoft\"",
+        "countries": [
+          {
+            "name": "CN",
+            "count": 2619997
+          },
+          {
+            "name": "US",
+            "count": 1771208
+          },
+          {
+            "name": "IN",
+            "count": 311422
+          },
+          {
+            "name": "DE",
+            "count": 302884
+          },
+          {
+            "name": "NL",
+            "count": 255310
+          }
+        ],
+        "ports": [
+          {
+            "name": "80",
+            "count": 1829069
+          },
+          {
+            "name": "443",
+            "count": 1378656
+          },
+          {
+            "name": "135",
+            "count": 1025436
+          },
+          {
+            "name": "8081",
+            "count": 387757
+          },
+          {
+            "name": "1801",
+            "count": 342034
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Aliyun Computing Co., LTD",
+            "count": 1572849
+          },
+          {
+            "name": "Microsoft Corporation",
+            "count": 1253479
+          },
+          {
+            "name": "Aliyun Computing Co.LTD",
+            "count": 419079
+          },
+          {
+            "name": "Korea Telecom",
+            "count": 154391
+          },
+          {
+            "name": "Incapsula Inc",
+            "count": 143000
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "ctrl-nist-csf-2-0-id-ra-01",
@@ -1745,7 +3247,66 @@
       ],
       "remediation": "Upgrade TeamViewer immediately to the latest patched version across all supported platforms.",
       "source_name": "The Hacker News",
-      "source_url": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html"
+      "source_url": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html",
+      "shodan_exposure": {
+        "total": 824,
+        "query": "product:\"TeamViewer\"",
+        "countries": [
+          {
+            "name": "US",
+            "count": 146
+          },
+          {
+            "name": "CN",
+            "count": 137
+          },
+          {
+            "name": "TW",
+            "count": 54
+          },
+          {
+            "name": "CL",
+            "count": 31
+          },
+          {
+            "name": "KR",
+            "count": 30
+          }
+        ],
+        "ports": [
+          {
+            "name": "5938",
+            "count": 813
+          },
+          {
+            "name": "4444",
+            "count": 11
+          }
+        ],
+        "orgs": [
+          {
+            "name": "CHINANET Chongqing Province Network",
+            "count": 49
+          },
+          {
+            "name": "HostPapa",
+            "count": 37
+          },
+          {
+            "name": "IONOS SE",
+            "count": 32
+          },
+          {
+            "name": "Oracle Corporation",
+            "count": 32
+          },
+          {
+            "name": "China Mobile Communications Group Co., Ltd",
+            "count": 24
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "vendor-teamviewer",
@@ -1778,7 +3339,66 @@
       ],
       "remediation": "Upgrade TeamViewer immediately to the latest patched version across all supported platforms.",
       "source_name": "The Hacker News",
-      "source_url": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html"
+      "source_url": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html",
+      "shodan_exposure": {
+        "total": 824,
+        "query": "product:\"TeamViewer\"",
+        "countries": [
+          {
+            "name": "US",
+            "count": 146
+          },
+          {
+            "name": "CN",
+            "count": 137
+          },
+          {
+            "name": "TW",
+            "count": 54
+          },
+          {
+            "name": "CL",
+            "count": 31
+          },
+          {
+            "name": "KR",
+            "count": 30
+          }
+        ],
+        "ports": [
+          {
+            "name": "5938",
+            "count": 813
+          },
+          {
+            "name": "4444",
+            "count": 11
+          }
+        ],
+        "orgs": [
+          {
+            "name": "CHINANET Chongqing Province Network",
+            "count": 49
+          },
+          {
+            "name": "HostPapa",
+            "count": 37
+          },
+          {
+            "name": "IONOS SE",
+            "count": 32
+          },
+          {
+            "name": "Oracle Corporation",
+            "count": 32
+          },
+          {
+            "name": "China Mobile Communications Group Co., Ltd",
+            "count": 24
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "issue-nso-group-had-full-access-to-data-gathered",
@@ -1968,7 +3588,78 @@
       ],
       "remediation": "Restrict external network access to Apache Submarine API endpoints and enforce strict reverse proxy authentication until alternative mitigation guidance is provided.",
       "source_name": "The Hacker News",
-      "source_url": "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html"
+      "source_url": "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html",
+      "shodan_exposure": {
+        "total": 9642792,
+        "query": "product:\"Apache httpd\"",
+        "countries": [
+          {
+            "name": "US",
+            "count": 2961058
+          },
+          {
+            "name": "DE",
+            "count": 1050193
+          },
+          {
+            "name": "JP",
+            "count": 719691
+          },
+          {
+            "name": "FR",
+            "count": 469743
+          },
+          {
+            "name": "CN",
+            "count": 305481
+          }
+        ],
+        "ports": [
+          {
+            "name": "80",
+            "count": 4834306
+          },
+          {
+            "name": "443",
+            "count": 3984142
+          },
+          {
+            "name": "8080",
+            "count": 164201
+          },
+          {
+            "name": "8081",
+            "count": 93566
+          },
+          {
+            "name": "81",
+            "count": 63719
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Amazon Technologies Inc.",
+            "count": 410732
+          },
+          {
+            "name": "DigitalOcean, LLC",
+            "count": 339865
+          },
+          {
+            "name": "Hetzner Online GmbH",
+            "count": 295172
+          },
+          {
+            "name": "GoDaddy.com, LLC",
+            "count": 273197
+          },
+          {
+            "name": "Google LLC",
+            "count": 242369
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "vendor-apache-software-foundation",
@@ -2006,7 +3697,78 @@
       ],
       "remediation": "Restrict external network access to Apache Submarine API endpoints and enforce strict reverse proxy authentication until alternative mitigation guidance is provided.",
       "source_name": "The Hacker News",
-      "source_url": "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html"
+      "source_url": "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html",
+      "shodan_exposure": {
+        "total": 9642792,
+        "query": "product:\"Apache httpd\"",
+        "countries": [
+          {
+            "name": "US",
+            "count": 2961058
+          },
+          {
+            "name": "DE",
+            "count": 1050193
+          },
+          {
+            "name": "JP",
+            "count": 719691
+          },
+          {
+            "name": "FR",
+            "count": 469743
+          },
+          {
+            "name": "CN",
+            "count": 305481
+          }
+        ],
+        "ports": [
+          {
+            "name": "80",
+            "count": 4834306
+          },
+          {
+            "name": "443",
+            "count": 3984142
+          },
+          {
+            "name": "8080",
+            "count": 164201
+          },
+          {
+            "name": "8081",
+            "count": 93566
+          },
+          {
+            "name": "81",
+            "count": 63719
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Amazon Technologies Inc.",
+            "count": 410732
+          },
+          {
+            "name": "DigitalOcean, LLC",
+            "count": 339865
+          },
+          {
+            "name": "Hetzner Online GmbH",
+            "count": 295172
+          },
+          {
+            "name": "GoDaddy.com, LLC",
+            "count": 273197
+          },
+          {
+            "name": "Google LLC",
+            "count": 242369
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "issue-lg-energy-solution-suspends-production-fol",
@@ -2185,7 +3947,66 @@
           "url": "https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html",
           "title": "HashiCorp Pauses Releases Following Automation Account Attack"
         }
-      ]
+      ],
+      "shodan_exposure": {
+        "total": 76374,
+        "query": "product:\"HashiCorp\"",
+        "countries": [
+          {
+            "name": "US",
+            "count": 21011
+          },
+          {
+            "name": "FR",
+            "count": 13957
+          },
+          {
+            "name": "DE",
+            "count": 10128
+          },
+          {
+            "name": "NL",
+            "count": 4774
+          },
+          {
+            "name": "GB",
+            "count": 2988
+          }
+        ],
+        "ports": [
+          {
+            "name": "8301",
+            "count": 47563
+          },
+          {
+            "name": "7946",
+            "count": 28811
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Scaleway",
+            "count": 8009
+          },
+          {
+            "name": "Scaleway SAS",
+            "count": 5954
+          },
+          {
+            "name": "Hetzner Online GmbH",
+            "count": 5479
+          },
+          {
+            "name": "DigitalOcean, LLC",
+            "count": 4912
+          },
+          {
+            "name": "Check Point Software Technologies Inc.",
+            "count": 4783
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "vendor-hashicorp",
@@ -2222,7 +4043,66 @@
       ],
       "remediation": "Audit GitHub repository workflows, rotate all bot tokens and signing keys, and verify software artifact cryptographic signatures.",
       "source_name": "BleepingComputer",
-      "source_url": "https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/"
+      "source_url": "https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/",
+      "shodan_exposure": {
+        "total": 76374,
+        "query": "product:\"HashiCorp\"",
+        "countries": [
+          {
+            "name": "US",
+            "count": 21011
+          },
+          {
+            "name": "FR",
+            "count": 13957
+          },
+          {
+            "name": "DE",
+            "count": 10128
+          },
+          {
+            "name": "NL",
+            "count": 4774
+          },
+          {
+            "name": "GB",
+            "count": 2988
+          }
+        ],
+        "ports": [
+          {
+            "name": "8301",
+            "count": 47563
+          },
+          {
+            "name": "7946",
+            "count": 28811
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Scaleway",
+            "count": 8009
+          },
+          {
+            "name": "Scaleway SAS",
+            "count": 5954
+          },
+          {
+            "name": "Hetzner Online GmbH",
+            "count": 5479
+          },
+          {
+            "name": "DigitalOcean, LLC",
+            "count": 4912
+          },
+          {
+            "name": "Check Point Software Technologies Inc.",
+            "count": 4783
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "vendor-github",
@@ -2605,7 +4485,66 @@
       ],
       "remediation": "Update TeamViewer software to the latest patched version across all endpoints immediately.",
       "source_name": "BleepingComputer",
-      "source_url": "https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/"
+      "source_url": "https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/",
+      "shodan_exposure": {
+        "total": 824,
+        "query": "product:\"TeamViewer\"",
+        "countries": [
+          {
+            "name": "US",
+            "count": 146
+          },
+          {
+            "name": "CN",
+            "count": 137
+          },
+          {
+            "name": "TW",
+            "count": 54
+          },
+          {
+            "name": "CL",
+            "count": 31
+          },
+          {
+            "name": "KR",
+            "count": 30
+          }
+        ],
+        "ports": [
+          {
+            "name": "5938",
+            "count": 813
+          },
+          {
+            "name": "4444",
+            "count": 11
+          }
+        ],
+        "orgs": [
+          {
+            "name": "CHINANET Chongqing Province Network",
+            "count": 49
+          },
+          {
+            "name": "HostPapa",
+            "count": 37
+          },
+          {
+            "name": "IONOS SE",
+            "count": 32
+          },
+          {
+            "name": "Oracle Corporation",
+            "count": 32
+          },
+          {
+            "name": "China Mobile Communications Group Co., Ltd",
+            "count": 24
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "ttp-t1210",
@@ -2814,7 +4753,78 @@
       ],
       "remediation": "Apply Microsoft patch guidance for CVE-2026-139934 and rotate all potentially exposed Azure APIM access keys and secrets.",
       "source_name": "BleepingComputer",
-      "source_url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-microsoft-azure-vulnerability-exploited-in-attacks/"
+      "source_url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-microsoft-azure-vulnerability-exploited-in-attacks/",
+      "shodan_exposure": {
+        "total": 8998170,
+        "query": "product:\"Microsoft\"",
+        "countries": [
+          {
+            "name": "CN",
+            "count": 2619997
+          },
+          {
+            "name": "US",
+            "count": 1771208
+          },
+          {
+            "name": "IN",
+            "count": 311422
+          },
+          {
+            "name": "DE",
+            "count": 302884
+          },
+          {
+            "name": "NL",
+            "count": 255310
+          }
+        ],
+        "ports": [
+          {
+            "name": "80",
+            "count": 1829069
+          },
+          {
+            "name": "443",
+            "count": 1378656
+          },
+          {
+            "name": "135",
+            "count": 1025436
+          },
+          {
+            "name": "8081",
+            "count": 387757
+          },
+          {
+            "name": "1801",
+            "count": 342034
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Aliyun Computing Co., LTD",
+            "count": 1572849
+          },
+          {
+            "name": "Microsoft Corporation",
+            "count": 1253479
+          },
+          {
+            "name": "Aliyun Computing Co.LTD",
+            "count": 419079
+          },
+          {
+            "name": "Korea Telecom",
+            "count": 154391
+          },
+          {
+            "name": "Incapsula Inc",
+            "count": 143000
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "ttp-t1539",
@@ -4152,7 +6162,78 @@
       ],
       "remediation": "Apply the latest stable Linux kernel patches that fix socket binding checks to prevent unauthorized local port reuse.",
       "source_name": "The Hacker News",
-      "source_url": "https://thehackernews.com/2026/12/linux-issues-2300-cve-notices-in-2.html"
+      "source_url": "https://thehackernews.com/2026/12/linux-issues-2300-cve-notices-in-2.html",
+      "shodan_exposure": {
+        "total": 36789,
+        "query": "product:\"Linux\"",
+        "countries": [
+          {
+            "name": "JP",
+            "count": 16433
+          },
+          {
+            "name": "KR",
+            "count": 13076
+          },
+          {
+            "name": "US",
+            "count": 1082
+          },
+          {
+            "name": "CZ",
+            "count": 1021
+          },
+          {
+            "name": "UA",
+            "count": 530
+          }
+        ],
+        "ports": [
+          {
+            "name": "199",
+            "count": 34386
+          },
+          {
+            "name": "49152",
+            "count": 915
+          },
+          {
+            "name": "23",
+            "count": 576
+          },
+          {
+            "name": "49153",
+            "count": 104
+          },
+          {
+            "name": "10023",
+            "count": 73
+          }
+        ],
+        "orgs": [
+          {
+            "name": "ARTERIA Networks Corporation",
+            "count": 8707
+          },
+          {
+            "name": "SK Broadband Co Ltd",
+            "count": 8217
+          },
+          {
+            "name": "UCOM Corporation",
+            "count": 2792
+          },
+          {
+            "name": "broadgate",
+            "count": 2757
+          },
+          {
+            "name": "Korea Telecom",
+            "count": 2308
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "issue-android-18-beta-1-introduces-nfc-relay-pro",
@@ -4806,7 +6887,78 @@
       ],
       "remediation": "Block unverified GitHub download links, enforce application whitelisting, and educate users against executing manual terminal commands requested by unknown web pages.",
       "source_name": "BleepingComputer",
-      "source_url": "https://www.bleepingcomputer.com/news/security/hackers-flood-github-with-fake-windows-apps-in-clickfix-attacks/"
+      "source_url": "https://www.bleepingcomputer.com/news/security/hackers-flood-github-with-fake-windows-apps-in-clickfix-attacks/",
+      "shodan_exposure": {
+        "total": 8998170,
+        "query": "product:\"Microsoft\"",
+        "countries": [
+          {
+            "name": "CN",
+            "count": 2619997
+          },
+          {
+            "name": "US",
+            "count": 1771208
+          },
+          {
+            "name": "IN",
+            "count": 311422
+          },
+          {
+            "name": "DE",
+            "count": 302884
+          },
+          {
+            "name": "NL",
+            "count": 255310
+          }
+        ],
+        "ports": [
+          {
+            "name": "80",
+            "count": 1829069
+          },
+          {
+            "name": "443",
+            "count": 1378656
+          },
+          {
+            "name": "135",
+            "count": 1025436
+          },
+          {
+            "name": "8081",
+            "count": 387757
+          },
+          {
+            "name": "1801",
+            "count": 342034
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Aliyun Computing Co., LTD",
+            "count": 1572849
+          },
+          {
+            "name": "Microsoft Corporation",
+            "count": 1253479
+          },
+          {
+            "name": "Aliyun Computing Co.LTD",
+            "count": 419079
+          },
+          {
+            "name": "Korea Telecom",
+            "count": 154391
+          },
+          {
+            "name": "Incapsula Inc",
+            "count": 143000
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "ttp-t1204-002",
@@ -5746,7 +7898,78 @@
           "url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html",
           "title": "Critical ASP.NET NemesIIS Flaw Under Mass Exploitation, Impacting Over 2,200 Hosts"
         }
-      ]
+      ],
+      "shodan_exposure": {
+        "total": 8998170,
+        "query": "product:\"Microsoft\"",
+        "countries": [
+          {
+            "name": "CN",
+            "count": 2619997
+          },
+          {
+            "name": "US",
+            "count": 1771208
+          },
+          {
+            "name": "IN",
+            "count": 311422
+          },
+          {
+            "name": "DE",
+            "count": 302884
+          },
+          {
+            "name": "NL",
+            "count": 255310
+          }
+        ],
+        "ports": [
+          {
+            "name": "80",
+            "count": 1829069
+          },
+          {
+            "name": "443",
+            "count": 1378656
+          },
+          {
+            "name": "135",
+            "count": 1025436
+          },
+          {
+            "name": "8081",
+            "count": 387757
+          },
+          {
+            "name": "1801",
+            "count": 342034
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Aliyun Computing Co., LTD",
+            "count": 1572849
+          },
+          {
+            "name": "Microsoft Corporation",
+            "count": 1253479
+          },
+          {
+            "name": "Aliyun Computing Co.LTD",
+            "count": 419079
+          },
+          {
+            "name": "Korea Telecom",
+            "count": 154391
+          },
+          {
+            "name": "Incapsula Inc",
+            "count": 143000
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "issue-wordpress-plugin-notification-feeds-poison",
@@ -5850,7 +8073,78 @@
       ],
       "remediation": "Apply the latest security patches provided by Microsoft to mitigate the HTTP.sys memory disclosure vulnerability.",
       "source_name": "The Hacker News",
-      "source_url": "https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html"
+      "source_url": "https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html",
+      "shodan_exposure": {
+        "total": 8998170,
+        "query": "product:\"Microsoft\"",
+        "countries": [
+          {
+            "name": "CN",
+            "count": 2619997
+          },
+          {
+            "name": "US",
+            "count": 1771208
+          },
+          {
+            "name": "IN",
+            "count": 311422
+          },
+          {
+            "name": "DE",
+            "count": 302884
+          },
+          {
+            "name": "NL",
+            "count": 255310
+          }
+        ],
+        "ports": [
+          {
+            "name": "80",
+            "count": 1829069
+          },
+          {
+            "name": "443",
+            "count": 1378656
+          },
+          {
+            "name": "135",
+            "count": 1025436
+          },
+          {
+            "name": "8081",
+            "count": 387757
+          },
+          {
+            "name": "1801",
+            "count": 342034
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Aliyun Computing Co., LTD",
+            "count": 1572849
+          },
+          {
+            "name": "Microsoft Corporation",
+            "count": 1253479
+          },
+          {
+            "name": "Aliyun Computing Co.LTD",
+            "count": 419079
+          },
+          {
+            "name": "Korea Telecom",
+            "count": 154391
+          },
+          {
+            "name": "Incapsula Inc",
+            "count": 143000
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "issue-microsoft-december-2026-patch-tuesday-fixe",
@@ -5884,7 +8178,78 @@
       ],
       "remediation": "Review Microsoft's December 2026 advisory and roll out system updates systematically to enterprise endpoints and servers.",
       "source_name": "The Hacker News",
-      "source_url": "https://thehackernews.com/2026/12/microsoft-patches-record-1329-security.html"
+      "source_url": "https://thehackernews.com/2026/12/microsoft-patches-record-1329-security.html",
+      "shodan_exposure": {
+        "total": 8998170,
+        "query": "product:\"Microsoft\"",
+        "countries": [
+          {
+            "name": "CN",
+            "count": 2619997
+          },
+          {
+            "name": "US",
+            "count": 1771208
+          },
+          {
+            "name": "IN",
+            "count": 311422
+          },
+          {
+            "name": "DE",
+            "count": 302884
+          },
+          {
+            "name": "NL",
+            "count": 255310
+          }
+        ],
+        "ports": [
+          {
+            "name": "80",
+            "count": 1829069
+          },
+          {
+            "name": "443",
+            "count": 1378656
+          },
+          {
+            "name": "135",
+            "count": 1025436
+          },
+          {
+            "name": "8081",
+            "count": 387757
+          },
+          {
+            "name": "1801",
+            "count": 342034
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Aliyun Computing Co., LTD",
+            "count": 1572849
+          },
+          {
+            "name": "Microsoft Corporation",
+            "count": 1253479
+          },
+          {
+            "name": "Aliyun Computing Co.LTD",
+            "count": 419079
+          },
+          {
+            "name": "Korea Telecom",
+            "count": 154391
+          },
+          {
+            "name": "Incapsula Inc",
+            "count": 143000
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "ctrl-nist-csf-2-0-pr-ip-12",
@@ -6106,7 +8471,78 @@
       ],
       "remediation": "Monitor for unauthorized administrative execution of signing-abused tooling and ensure endpoint detection mechanisms are configured to alert on tampering attempts.",
       "source_name": "BleepingComputer",
-      "source_url": "https://www.bleepingcomputer.com/news/security/emperador-ransomware-uses-new-systemkiller-tool-to-disable-security/"
+      "source_url": "https://www.bleepingcomputer.com/news/security/emperador-ransomware-uses-new-systemkiller-tool-to-disable-security/",
+      "shodan_exposure": {
+        "total": 8998170,
+        "query": "product:\"Microsoft\"",
+        "countries": [
+          {
+            "name": "CN",
+            "count": 2619997
+          },
+          {
+            "name": "US",
+            "count": 1771208
+          },
+          {
+            "name": "IN",
+            "count": 311422
+          },
+          {
+            "name": "DE",
+            "count": 302884
+          },
+          {
+            "name": "NL",
+            "count": 255310
+          }
+        ],
+        "ports": [
+          {
+            "name": "80",
+            "count": 1829069
+          },
+          {
+            "name": "443",
+            "count": 1378656
+          },
+          {
+            "name": "135",
+            "count": 1025436
+          },
+          {
+            "name": "8081",
+            "count": 387757
+          },
+          {
+            "name": "1801",
+            "count": 342034
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Aliyun Computing Co., LTD",
+            "count": 1572849
+          },
+          {
+            "name": "Microsoft Corporation",
+            "count": 1253479
+          },
+          {
+            "name": "Aliyun Computing Co.LTD",
+            "count": 419079
+          },
+          {
+            "name": "Korea Telecom",
+            "count": 154391
+          },
+          {
+            "name": "Incapsula Inc",
+            "count": 143000
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "ttp-t1562",
@@ -6243,7 +8679,78 @@
       ],
       "remediation": "Upgrade FortiAnalyzer and FortiManager to patched versions and restrict exposure of the OFTP service port to authorized internal networks.",
       "source_name": "NVD API",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126260"
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126260",
+      "shodan_exposure": {
+        "total": 613732,
+        "query": "http.title:\"FortiGate\"",
+        "countries": [
+          {
+            "name": "US",
+            "count": 93179
+          },
+          {
+            "name": "IN",
+            "count": 55480
+          },
+          {
+            "name": "CA",
+            "count": 30107
+          },
+          {
+            "name": "AU",
+            "count": 27765
+          },
+          {
+            "name": "JP",
+            "count": 26686
+          }
+        ],
+        "ports": [
+          {
+            "name": "443",
+            "count": 123478
+          },
+          {
+            "name": "8443",
+            "count": 25835
+          },
+          {
+            "name": "10443",
+            "count": 20506
+          },
+          {
+            "name": "4443",
+            "count": 16978
+          },
+          {
+            "name": "9443",
+            "count": 9147
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Amazon.com, Inc.",
+            "count": 89040
+          },
+          {
+            "name": "Amazon Technologies Inc.",
+            "count": 60894
+          },
+          {
+            "name": "Amazon Data Services Canada",
+            "count": 19859
+          },
+          {
+            "name": "Amazon Data Services India",
+            "count": 17991
+          },
+          {
+            "name": "Amazon Data Services South Africa",
+            "count": 13414
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "issue-cve-2026-147279",
@@ -7075,8 +9582,8 @@
       "domain": "domain-ai",
       "domain_label": "AI & Agentic Security",
       "severity": "Info",
-      "date": "2026-12-11",
-      "published_at": "2026-12-11T19:44:45Z",
+      "date": "2026-12-12",
+      "published_at": "2026-12-12T16:36:31Z",
       "summary": "Zero-Trust AI Agent & MCP Permission Auditor by CyberFeed (100% client-side, connect-src none CSP). Parses mcp.json, Claude/Cursor/Antigravity/Zed configs, agent YAML manifests, and OpenAPI specs to compute a 0-100 risk score, map toxic tool combinations, and generate hardened configs + GRC reviews.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -7350,7 +9857,78 @@
       ],
       "remediation": "Apply the latest security updates from Microsoft.",
       "source_name": "NVD API",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-122184"
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-122184",
+      "shodan_exposure": {
+        "total": 8998170,
+        "query": "product:\"Microsoft\"",
+        "countries": [
+          {
+            "name": "CN",
+            "count": 2619997
+          },
+          {
+            "name": "US",
+            "count": 1771208
+          },
+          {
+            "name": "IN",
+            "count": 311422
+          },
+          {
+            "name": "DE",
+            "count": 302884
+          },
+          {
+            "name": "NL",
+            "count": 255310
+          }
+        ],
+        "ports": [
+          {
+            "name": "80",
+            "count": 1829069
+          },
+          {
+            "name": "443",
+            "count": 1378656
+          },
+          {
+            "name": "135",
+            "count": 1025436
+          },
+          {
+            "name": "8081",
+            "count": 387757
+          },
+          {
+            "name": "1801",
+            "count": 342034
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Aliyun Computing Co., LTD",
+            "count": 1572849
+          },
+          {
+            "name": "Microsoft Corporation",
+            "count": 1253479
+          },
+          {
+            "name": "Aliyun Computing Co.LTD",
+            "count": 419079
+          },
+          {
+            "name": "Korea Telecom",
+            "count": 154391
+          },
+          {
+            "name": "Incapsula Inc",
+            "count": 143000
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "issue-clickfix-campaign-targets-crypto-users-via",
@@ -7382,7 +9960,78 @@
       ],
       "remediation": "Educate users against executing arbitrary commands pasted from unverified web prompts or fake CAPTCHAs.",
       "source_name": "The Hacker News",
-      "source_url": "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html"
+      "source_url": "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html",
+      "shodan_exposure": {
+        "total": 8998170,
+        "query": "product:\"Microsoft\"",
+        "countries": [
+          {
+            "name": "CN",
+            "count": 2619997
+          },
+          {
+            "name": "US",
+            "count": 1771208
+          },
+          {
+            "name": "IN",
+            "count": 311422
+          },
+          {
+            "name": "DE",
+            "count": 302884
+          },
+          {
+            "name": "NL",
+            "count": 255310
+          }
+        ],
+        "ports": [
+          {
+            "name": "80",
+            "count": 1829069
+          },
+          {
+            "name": "443",
+            "count": 1378656
+          },
+          {
+            "name": "135",
+            "count": 1025436
+          },
+          {
+            "name": "8081",
+            "count": 387757
+          },
+          {
+            "name": "1801",
+            "count": 342034
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Aliyun Computing Co., LTD",
+            "count": 1572849
+          },
+          {
+            "name": "Microsoft Corporation",
+            "count": 1253479
+          },
+          {
+            "name": "Aliyun Computing Co.LTD",
+            "count": 419079
+          },
+          {
+            "name": "Korea Telecom",
+            "count": 154391
+          },
+          {
+            "name": "Incapsula Inc",
+            "count": 143000
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "ctrl-owasp-top-10-a03-2021",
@@ -7440,7 +10089,78 @@
       ],
       "remediation": "Upgrade Apache HTTP Server to version 2.4.72 or disable HTTP/2 or reverse DNS lookups as a temporary workaround.",
       "source_name": "The Hacker News",
-      "source_url": "https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html"
+      "source_url": "https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html",
+      "shodan_exposure": {
+        "total": 9642792,
+        "query": "product:\"Apache httpd\"",
+        "countries": [
+          {
+            "name": "US",
+            "count": 2961058
+          },
+          {
+            "name": "DE",
+            "count": 1050193
+          },
+          {
+            "name": "JP",
+            "count": 719691
+          },
+          {
+            "name": "FR",
+            "count": 469743
+          },
+          {
+            "name": "CN",
+            "count": 305481
+          }
+        ],
+        "ports": [
+          {
+            "name": "80",
+            "count": 4834306
+          },
+          {
+            "name": "443",
+            "count": 3984142
+          },
+          {
+            "name": "8080",
+            "count": 164201
+          },
+          {
+            "name": "8081",
+            "count": 93566
+          },
+          {
+            "name": "81",
+            "count": 63719
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Amazon Technologies Inc.",
+            "count": 410732
+          },
+          {
+            "name": "DigitalOcean, LLC",
+            "count": 339865
+          },
+          {
+            "name": "Hetzner Online GmbH",
+            "count": 295172
+          },
+          {
+            "name": "GoDaddy.com, LLC",
+            "count": 273197
+          },
+          {
+            "name": "Google LLC",
+            "count": 242369
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "issue-ivanti-itsm-rce-vulnerability-under-active",
@@ -7804,7 +10524,78 @@
       ],
       "remediation": "Immediately apply Microsoft security patches released for the NemesIIS vulnerability and review web server access logs for indicators of exploitation.",
       "source_name": "BleepingComputer",
-      "source_url": "https://www.bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks/"
+      "source_url": "https://www.bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks/",
+      "shodan_exposure": {
+        "total": 8998170,
+        "query": "product:\"Microsoft\"",
+        "countries": [
+          {
+            "name": "CN",
+            "count": 2619997
+          },
+          {
+            "name": "US",
+            "count": 1771208
+          },
+          {
+            "name": "IN",
+            "count": 311422
+          },
+          {
+            "name": "DE",
+            "count": 302884
+          },
+          {
+            "name": "NL",
+            "count": 255310
+          }
+        ],
+        "ports": [
+          {
+            "name": "80",
+            "count": 1829069
+          },
+          {
+            "name": "443",
+            "count": 1378656
+          },
+          {
+            "name": "135",
+            "count": 1025436
+          },
+          {
+            "name": "8081",
+            "count": 387757
+          },
+          {
+            "name": "1801",
+            "count": 342034
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Aliyun Computing Co., LTD",
+            "count": 1572849
+          },
+          {
+            "name": "Microsoft Corporation",
+            "count": 1253479
+          },
+          {
+            "name": "Aliyun Computing Co.LTD",
+            "count": 419079
+          },
+          {
+            "name": "Korea Telecom",
+            "count": 154391
+          },
+          {
+            "name": "Incapsula Inc",
+            "count": 143000
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "issue-hashicorp-confirms-hcp-terraform-cloud-env",
@@ -7841,7 +10632,66 @@
       ],
       "remediation": "Customers utilizing HCP Terraform should rotate cloud credentials, API tokens, and sensitive secrets managed within the platform, and monitor environments for suspicious resource modifications.",
       "source_name": "BleepingComputer",
-      "source_url": "https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/"
+      "source_url": "https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/",
+      "shodan_exposure": {
+        "total": 76374,
+        "query": "product:\"HashiCorp\"",
+        "countries": [
+          {
+            "name": "US",
+            "count": 21011
+          },
+          {
+            "name": "FR",
+            "count": 13957
+          },
+          {
+            "name": "DE",
+            "count": 10128
+          },
+          {
+            "name": "NL",
+            "count": 4774
+          },
+          {
+            "name": "GB",
+            "count": 2988
+          }
+        ],
+        "ports": [
+          {
+            "name": "8301",
+            "count": 47563
+          },
+          {
+            "name": "7946",
+            "count": 28811
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Scaleway",
+            "count": 8009
+          },
+          {
+            "name": "Scaleway SAS",
+            "count": 5954
+          },
+          {
+            "name": "Hetzner Online GmbH",
+            "count": 5479
+          },
+          {
+            "name": "DigitalOcean, LLC",
+            "count": 4912
+          },
+          {
+            "name": "Check Point Software Technologies Inc.",
+            "count": 4783
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "vendor-ibm",
@@ -8014,7 +10864,78 @@
       ],
       "remediation": "Update FortiAnalyzer and FortiManager to the latest vendor-patched versions.",
       "source_name": "CISA KEV",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577"
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577",
+      "shodan_exposure": {
+        "total": 613732,
+        "query": "http.title:\"FortiGate\"",
+        "countries": [
+          {
+            "name": "US",
+            "count": 93179
+          },
+          {
+            "name": "IN",
+            "count": 55480
+          },
+          {
+            "name": "CA",
+            "count": 30107
+          },
+          {
+            "name": "AU",
+            "count": 27765
+          },
+          {
+            "name": "JP",
+            "count": 26686
+          }
+        ],
+        "ports": [
+          {
+            "name": "443",
+            "count": 123478
+          },
+          {
+            "name": "8443",
+            "count": 25835
+          },
+          {
+            "name": "10443",
+            "count": 20506
+          },
+          {
+            "name": "4443",
+            "count": 16978
+          },
+          {
+            "name": "9443",
+            "count": 9147
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Amazon.com, Inc.",
+            "count": 89040
+          },
+          {
+            "name": "Amazon Technologies Inc.",
+            "count": 60894
+          },
+          {
+            "name": "Amazon Data Services Canada",
+            "count": 19859
+          },
+          {
+            "name": "Amazon Data Services India",
+            "count": 17991
+          },
+          {
+            "name": "Amazon Data Services South Africa",
+            "count": 13414
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "issue-cve-2026-0342",
@@ -8143,7 +11064,78 @@
       ],
       "remediation": "Install the latest cumulative security updates for Microsoft Windows and IIS.",
       "source_name": "CISA KEV",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105519"
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105519",
+      "shodan_exposure": {
+        "total": 8998170,
+        "query": "product:\"Microsoft\"",
+        "countries": [
+          {
+            "name": "CN",
+            "count": 2619997
+          },
+          {
+            "name": "US",
+            "count": 1771208
+          },
+          {
+            "name": "IN",
+            "count": 311422
+          },
+          {
+            "name": "DE",
+            "count": 302884
+          },
+          {
+            "name": "NL",
+            "count": 255310
+          }
+        ],
+        "ports": [
+          {
+            "name": "80",
+            "count": 1829069
+          },
+          {
+            "name": "443",
+            "count": 1378656
+          },
+          {
+            "name": "135",
+            "count": 1025436
+          },
+          {
+            "name": "8081",
+            "count": 387757
+          },
+          {
+            "name": "1801",
+            "count": 342034
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Aliyun Computing Co., LTD",
+            "count": 1572849
+          },
+          {
+            "name": "Microsoft Corporation",
+            "count": 1253479
+          },
+          {
+            "name": "Aliyun Computing Co.LTD",
+            "count": 419079
+          },
+          {
+            "name": "Korea Telecom",
+            "count": 154391
+          },
+          {
+            "name": "Incapsula Inc",
+            "count": 143000
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "issue-cve-2026-23871",
@@ -8275,7 +11267,78 @@
       ],
       "remediation": "Update the Linux kernel package to the latest patched version.",
       "source_name": "CISA KEV",
-      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52910"
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52910",
+      "shodan_exposure": {
+        "total": 36789,
+        "query": "product:\"Linux\"",
+        "countries": [
+          {
+            "name": "JP",
+            "count": 16433
+          },
+          {
+            "name": "KR",
+            "count": 13076
+          },
+          {
+            "name": "US",
+            "count": 1082
+          },
+          {
+            "name": "CZ",
+            "count": 1021
+          },
+          {
+            "name": "UA",
+            "count": 530
+          }
+        ],
+        "ports": [
+          {
+            "name": "199",
+            "count": 34386
+          },
+          {
+            "name": "49152",
+            "count": 915
+          },
+          {
+            "name": "23",
+            "count": 576
+          },
+          {
+            "name": "49153",
+            "count": 104
+          },
+          {
+            "name": "10023",
+            "count": 73
+          }
+        ],
+        "orgs": [
+          {
+            "name": "ARTERIA Networks Corporation",
+            "count": 8707
+          },
+          {
+            "name": "SK Broadband Co Ltd",
+            "count": 8217
+          },
+          {
+            "name": "UCOM Corporation",
+            "count": 2792
+          },
+          {
+            "name": "broadgate",
+            "count": 2757
+          },
+          {
+            "name": "Korea Telecom",
+            "count": 2308
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "issue-cve-2026-145717",
@@ -8996,7 +12059,78 @@
       ],
       "remediation": "Apply the latest Microsoft security patches addressing CVE-2026-145705 and monitor HTTP.sys logs for anomalous scanning behavior.",
       "source_name": "The Hacker News",
-      "source_url": "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html"
+      "source_url": "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html",
+      "shodan_exposure": {
+        "total": 8998170,
+        "query": "product:\"Microsoft\"",
+        "countries": [
+          {
+            "name": "CN",
+            "count": 2619997
+          },
+          {
+            "name": "US",
+            "count": 1771208
+          },
+          {
+            "name": "IN",
+            "count": 311422
+          },
+          {
+            "name": "DE",
+            "count": 302884
+          },
+          {
+            "name": "NL",
+            "count": 255310
+          }
+        ],
+        "ports": [
+          {
+            "name": "80",
+            "count": 1829069
+          },
+          {
+            "name": "443",
+            "count": 1378656
+          },
+          {
+            "name": "135",
+            "count": 1025436
+          },
+          {
+            "name": "8081",
+            "count": 387757
+          },
+          {
+            "name": "1801",
+            "count": 342034
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Aliyun Computing Co., LTD",
+            "count": 1572849
+          },
+          {
+            "name": "Microsoft Corporation",
+            "count": 1253479
+          },
+          {
+            "name": "Aliyun Computing Co.LTD",
+            "count": 419079
+          },
+          {
+            "name": "Korea Telecom",
+            "count": 154391
+          },
+          {
+            "name": "Incapsula Inc",
+            "count": 143000
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "issue-ai-agent-security-assessment-demonstrates",
@@ -9086,7 +12220,78 @@
       ],
       "remediation": "Impacted enterprise customers should review associated repository tokens, verify access logs, and rotate sensitive credentials stored in repositories.",
       "source_name": "The Hacker News",
-      "source_url": "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html"
+      "source_url": "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html",
+      "shodan_exposure": {
+        "total": 8998170,
+        "query": "product:\"Microsoft\"",
+        "countries": [
+          {
+            "name": "CN",
+            "count": 2619997
+          },
+          {
+            "name": "US",
+            "count": 1771208
+          },
+          {
+            "name": "IN",
+            "count": 311422
+          },
+          {
+            "name": "DE",
+            "count": 302884
+          },
+          {
+            "name": "NL",
+            "count": 255310
+          }
+        ],
+        "ports": [
+          {
+            "name": "80",
+            "count": 1829069
+          },
+          {
+            "name": "443",
+            "count": 1378656
+          },
+          {
+            "name": "135",
+            "count": 1025436
+          },
+          {
+            "name": "8081",
+            "count": 387757
+          },
+          {
+            "name": "1801",
+            "count": 342034
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Aliyun Computing Co., LTD",
+            "count": 1572849
+          },
+          {
+            "name": "Microsoft Corporation",
+            "count": 1253479
+          },
+          {
+            "name": "Aliyun Computing Co.LTD",
+            "count": 419079
+          },
+          {
+            "name": "Korea Telecom",
+            "count": 154391
+          },
+          {
+            "name": "Incapsula Inc",
+            "count": 143000
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "ctrl-iso-27001-2022-a-5-19",
@@ -9145,7 +12350,78 @@
       ],
       "remediation": "Hunt for indicators associated with Plume Castle, ensure all SharePoint and NetScaler instances are patched, and perform firmware integrity checks.",
       "source_name": "The Hacker News",
-      "source_url": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html"
+      "source_url": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html",
+      "shodan_exposure": {
+        "total": 8998170,
+        "query": "product:\"Microsoft\"",
+        "countries": [
+          {
+            "name": "CN",
+            "count": 2619997
+          },
+          {
+            "name": "US",
+            "count": 1771208
+          },
+          {
+            "name": "IN",
+            "count": 311422
+          },
+          {
+            "name": "DE",
+            "count": 302884
+          },
+          {
+            "name": "NL",
+            "count": 255310
+          }
+        ],
+        "ports": [
+          {
+            "name": "80",
+            "count": 1829069
+          },
+          {
+            "name": "443",
+            "count": 1378656
+          },
+          {
+            "name": "135",
+            "count": 1025436
+          },
+          {
+            "name": "8081",
+            "count": 387757
+          },
+          {
+            "name": "1801",
+            "count": 342034
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Aliyun Computing Co., LTD",
+            "count": 1572849
+          },
+          {
+            "name": "Microsoft Corporation",
+            "count": 1253479
+          },
+          {
+            "name": "Aliyun Computing Co.LTD",
+            "count": 419079
+          },
+          {
+            "name": "Korea Telecom",
+            "count": 154391
+          },
+          {
+            "name": "Incapsula Inc",
+            "count": 143000
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "ttp-t1542",
@@ -9485,7 +12761,78 @@
       ],
       "remediation": "Review enterprise repository security settings, rotate API keys, and audit access control logs.",
       "source_name": "BleepingComputer",
-      "source_url": "https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/"
+      "source_url": "https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/",
+      "shodan_exposure": {
+        "total": 8998170,
+        "query": "product:\"Microsoft\"",
+        "countries": [
+          {
+            "name": "CN",
+            "count": 2619997
+          },
+          {
+            "name": "US",
+            "count": 1771208
+          },
+          {
+            "name": "IN",
+            "count": 311422
+          },
+          {
+            "name": "DE",
+            "count": 302884
+          },
+          {
+            "name": "NL",
+            "count": 255310
+          }
+        ],
+        "ports": [
+          {
+            "name": "80",
+            "count": 1829069
+          },
+          {
+            "name": "443",
+            "count": 1378656
+          },
+          {
+            "name": "135",
+            "count": 1025436
+          },
+          {
+            "name": "8081",
+            "count": 387757
+          },
+          {
+            "name": "1801",
+            "count": 342034
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Aliyun Computing Co., LTD",
+            "count": 1572849
+          },
+          {
+            "name": "Microsoft Corporation",
+            "count": 1253479
+          },
+          {
+            "name": "Aliyun Computing Co.LTD",
+            "count": 419079
+          },
+          {
+            "name": "Korea Telecom",
+            "count": 154391
+          },
+          {
+            "name": "Incapsula Inc",
+            "count": 143000
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "issue-f5-big-ip-apm-and-ai-security-zero-days-ex",
@@ -9671,7 +13018,78 @@
       ],
       "remediation": "Audit FortiGate administrative access, enforce multi-factor authentication (MFA), rotate credentials, and verify firewall management interfaces are not exposed to the public internet.",
       "source_name": "BleepingComputer",
-      "source_url": "https://www.bleepingcomputer.com/news/security/exposed-ransomware-server-reveals-238-compromised-fortigate-firewalls/"
+      "source_url": "https://www.bleepingcomputer.com/news/security/exposed-ransomware-server-reveals-238-compromised-fortigate-firewalls/",
+      "shodan_exposure": {
+        "total": 613732,
+        "query": "http.title:\"FortiGate\"",
+        "countries": [
+          {
+            "name": "US",
+            "count": 93179
+          },
+          {
+            "name": "IN",
+            "count": 55480
+          },
+          {
+            "name": "CA",
+            "count": 30107
+          },
+          {
+            "name": "AU",
+            "count": 27765
+          },
+          {
+            "name": "JP",
+            "count": 26686
+          }
+        ],
+        "ports": [
+          {
+            "name": "443",
+            "count": 123478
+          },
+          {
+            "name": "8443",
+            "count": 25835
+          },
+          {
+            "name": "10443",
+            "count": 20506
+          },
+          {
+            "name": "4443",
+            "count": 16978
+          },
+          {
+            "name": "9443",
+            "count": 9147
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Amazon.com, Inc.",
+            "count": 89040
+          },
+          {
+            "name": "Amazon Technologies Inc.",
+            "count": 60894
+          },
+          {
+            "name": "Amazon Data Services Canada",
+            "count": 19859
+          },
+          {
+            "name": "Amazon Data Services India",
+            "count": 17991
+          },
+          {
+            "name": "Amazon Data Services South Africa",
+            "count": 13414
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "issue-palo-alto-networks-pan-os-high-severity-fl",
@@ -9854,7 +13272,78 @@
       ],
       "remediation": "Deploy the emergency out-of-band security updates provided by Microsoft for IIS immediately across all enterprise web servers.",
       "source_name": "BleepingComputer",
-      "source_url": "https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/"
+      "source_url": "https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/",
+      "shodan_exposure": {
+        "total": 8998170,
+        "query": "product:\"Microsoft\"",
+        "countries": [
+          {
+            "name": "CN",
+            "count": 2619997
+          },
+          {
+            "name": "US",
+            "count": 1771208
+          },
+          {
+            "name": "IN",
+            "count": 311422
+          },
+          {
+            "name": "DE",
+            "count": 302884
+          },
+          {
+            "name": "NL",
+            "count": 255310
+          }
+        ],
+        "ports": [
+          {
+            "name": "80",
+            "count": 1829069
+          },
+          {
+            "name": "443",
+            "count": 1378656
+          },
+          {
+            "name": "135",
+            "count": 1025436
+          },
+          {
+            "name": "8081",
+            "count": 387757
+          },
+          {
+            "name": "1801",
+            "count": 342034
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Aliyun Computing Co., LTD",
+            "count": 1572849
+          },
+          {
+            "name": "Microsoft Corporation",
+            "count": 1253479
+          },
+          {
+            "name": "Aliyun Computing Co.LTD",
+            "count": 419079
+          },
+          {
+            "name": "Korea Telecom",
+            "count": 154391
+          },
+          {
+            "name": "Incapsula Inc",
+            "count": 143000
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
     },
     {
       "id": "issue-cve-2026-126961",
@@ -10794,7 +14283,7 @@
       "cve_ids": [
         "CVE-2026-140097"
       ],
-      "cisa_kev": false,
+      "cisa_kev": true,
       "affected_tech": [
         "Vite frontend build tool"
       ],
@@ -10815,7 +14304,14 @@
       ],
       "remediation": "Update Vite to the latest patched version and audit development systems for unauthorized shellcode loaders.",
       "source_name": "The Hacker News",
-      "source_url": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html"
+      "source_url": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html",
+      "additional_sources": [
+        {
+          "name": "CISA KEV",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140097",
+          "title": "CVE-2026-140097: Vite Improper Encoding or Escaping of Output Vulnerability"
+        }
+      ]
     },
     {
       "id": "vendor-vite",
@@ -11107,8 +14603,8 @@
       "domain": "domain-endpoint",
       "domain_label": "Endpoint & Network",
       "severity": "Info",
-      "date": "2026-12-11",
-      "published_at": "2026-12-11T19:44:45Z",
+      "date": "2026-12-12",
+      "published_at": "2026-12-12T16:36:31Z",
       "summary": "100% client-side, zero-paid-API Browser Extension Security & Privacy Auditor by CyberFeed. Unpacks CRX2/CRX3 & ZIP packages in browser memory without executing code, scores dangerous permissions, maps bundled JS library CVEs via OSV.dev, and flags privacy policy contradictions.",
       "cvss_score": null,
       "cvss_vector": null,
@@ -11142,6 +14638,1761 @@
       "remediation": "Inspect .crx/.zip packages or Web Store IDs in CyberFeed CRXVet before approving extensions on corporate endpoints.",
       "source_name": "CyberFeed Suite • CRXVet",
       "source_url": "https://ihackpy.github.io/CyberFeedCRXVet/"
+    },
+    {
+      "id": "issue-cve-2026-121840",
+      "label": "Quarkus HTTP Security Policy Merging Auth Bypass Vulnerability",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "Critical",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T17:20:33.157000Z",
+      "summary": "A flaw was identified in the Quarkus HTTP security component where security policies for identical web paths are incorrectly merged. This misconfiguration leads to required authentication rules being ignored in favor of public access policies. Unauthenticated remote attackers can exploit this vulnerability to bypass access controls and interact with restricted web application endpoints.",
+      "cvss_score": 9.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "cve_ids": [
+        "CVE-2026-121840"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Quarkus HTTP Security Component"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AC-01",
+          "title": "Access Control"
+        },
+        {
+          "framework": "OWASP",
+          "id": "A01:2021",
+          "title": "Broken Access Control"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Update Quarkus to the latest patched version where security policy merging logic is corrected.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121840"
+    },
+    {
+      "id": "vendor-quarkus",
+      "label": "Vendor: Quarkus",
+      "node_type": "vendor",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "Critical",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T17:20:33.157000Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (Quarkus).",
+      "cvss_score": 9.1,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-121840"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Quarkus HTTP Security Component"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AC-01",
+          "title": "Access Control"
+        },
+        {
+          "framework": "OWASP",
+          "id": "A01:2021",
+          "title": "Broken Access Control"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Update Quarkus to the latest patched version where security policy merging logic is corrected.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121840"
+    },
+    {
+      "id": "issue-cve-2026-121844",
+      "label": "Quarkus HTTP Special Character Path Security Bypass",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "Critical",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T17:20:33.433000Z",
+      "summary": "A path parsing discrepancy between the Quarkus security layer and web router allows unauthenticated attackers to bypass authentication checks. By supplying specially crafted URIs containing encoded slashes and matrix parameters, an attacker can trick the routing system. This permits unauthorized traversal and access to protected application resources.",
+      "cvss_score": 9.1,
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "cve_ids": [
+        "CVE-2026-121844"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Quarkus HTTP Security Component"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-01",
+          "title": "Audit and Logging"
+        },
+        {
+          "framework": "OWASP",
+          "id": "A01:2021",
+          "title": "Broken Access Control"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Apply vendor-supplied patches to ensure uniform URI normalization and path handling across both the security and routing subsystems.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121844"
+    },
+    {
+      "id": "issue-cve-2026-150208",
+      "label": "NASA-AMMOS BSL Heap Out-of-Bounds Write Vulnerability",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T17:20:50.487000Z",
+      "summary": "NASA-AMMOS BSL contains a heap out-of-bounds write vulnerability within BSLX_CoseSc_ExtractIV(). Unauthenticated remote attackers can supply a crafted BPv7 bundle featuring an oversized COSE Partial IV, causing an integer underflow and memory corruption. This flaw leads to denial of service by crashing the bundle protocol agent.",
+      "cvss_score": 8.8,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N",
+      "cve_ids": [
+        "CVE-2026-150208"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "NASA-AMMOS BSL main-branch"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.DS-01",
+          "title": "Data Security"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of Technical Vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Update to commits past 8fab038 or apply the official patch addressing COSE Partial IV length validation.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150208"
+    },
+    {
+      "id": "vendor-nasa",
+      "label": "Vendor: NASA",
+      "node_type": "vendor",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T17:20:50.487000Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (NASA).",
+      "cvss_score": 8.8,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-150208"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "NASA-AMMOS BSL main-branch"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.DS-01",
+          "title": "Data Security"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of Technical Vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Update to commits past 8fab038 or apply the official patch addressing COSE Partial IV length validation.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150208"
+    },
+    {
+      "id": "issue-cve-2026-150002",
+      "label": "Tinyhttp SendFile Uncaught Exception Denial of Service",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T17:20:45.340000Z",
+      "summary": "Tinyhttp's @tinyhttp/send package contains an uncaught exception vulnerability in sendFile() prior to version 2.2.13. Unauthenticated remote attackers can request directory entities like '.' to trigger an unhandled EISDIR stream error. This exception terminates the Node.js process entirely, causing a complete denial of service.",
+      "cvss_score": 8.7,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "cve_ids": [
+        "CVE-2026-150002"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "@tinyhttp/send < 2.2.13"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-01",
+          "title": "Protective Technology"
+        },
+        {
+          "framework": "OWASP",
+          "id": "A06:2021",
+          "title": "Vulnerable and Outdated Components"
+        }
+      ],
+      "mitre_ttps": [
+        "T1499 - Endpoint Denial of Service"
+      ],
+      "remediation": "Upgrade @tinyhttp/send to version 2.2.13 or higher to ensure robust stream error handling.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150002"
+    },
+    {
+      "id": "vendor-tinyhttp",
+      "label": "Vendor: Tinyhttp",
+      "node_type": "vendor",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T17:20:45.340000Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (Tinyhttp).",
+      "cvss_score": 8.7,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-150002"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "@tinyhttp/send < 2.2.13"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-01",
+          "title": "Protective Technology"
+        },
+        {
+          "framework": "OWASP",
+          "id": "A06:2021",
+          "title": "Vulnerable and Outdated Components"
+        }
+      ],
+      "mitre_ttps": [
+        "T1499 - Endpoint Denial of Service"
+      ],
+      "remediation": "Upgrade @tinyhttp/send to version 2.2.13 or higher to ensure robust stream error handling.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150002"
+    },
+    {
+      "id": "issue-cve-2026-150135",
+      "label": "Sudo Log Server NULL Pointer Dereference Denial of Service",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T17:20:48.707000Z",
+      "summary": "Sudo versions 1.9.8 through 1.9.17p2 contain a NULL pointer dereference flaw within sudo_logsrvd. Unauthenticated remote attackers can send a sequence of malformed protocol messages on a single connection to trigger a strdup operation on a NULL iolog_path. This crashes the log server daemon and halts central audit log collection.",
+      "cvss_score": 8.7,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "cve_ids": [
+        "CVE-2026-150135"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Sudo 1.9.8 to 1.9.17p2"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "DE.CM-01",
+          "title": "Continuous Monitoring"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of Technical Vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1499 - Endpoint Denial of Service"
+      ],
+      "remediation": "Upgrade Sudo to version 1.9.17p3 or later to incorporate proper input validation and prevent null pointer dereferences.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150135"
+    },
+    {
+      "id": "vendor-sudo",
+      "label": "Vendor: Sudo",
+      "node_type": "vendor",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T17:20:48.707000Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (Sudo).",
+      "cvss_score": 8.7,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-150135"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Sudo 1.9.8 to 1.9.17p2"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "DE.CM-01",
+          "title": "Continuous Monitoring"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of Technical Vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1499 - Endpoint Denial of Service"
+      ],
+      "remediation": "Upgrade Sudo to version 1.9.17p3 or later to incorporate proper input validation and prevent null pointer dereferences.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150135"
+    },
+    {
+      "id": "issue-cve-2026-150205",
+      "label": "Tinyhttp Path Traversal Vulnerability in res.download()",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T17:20:49.860000Z",
+      "summary": "Tinyhttp packages prior to version 2.3.3 (@tinyhttp/res) and 3.0.19 (@tinyhttp/app) contain a path traversal vulnerability in res.download(). Because path.resolve() executes prior to sendFile safety validations, unauthenticated attackers can supply directory traversal sequences to access arbitrary files on the server.",
+      "cvss_score": 8.7,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+      "cve_ids": [
+        "CVE-2026-150205"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "@tinyhttp/res < 2.3.3",
+        "@tinyhttp/app < 3.0.19"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.DS-01",
+          "title": "Data Security"
+        },
+        {
+          "framework": "OWASP",
+          "id": "A01:2021",
+          "title": "Broken Access Control"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Update @tinyhttp/res to >= 2.3.3 and @tinyhttp/app to >= 3.0.19.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150205"
+    },
+    {
+      "id": "issue-cve-2026-150206",
+      "label": "Seafile Seafevents SQL Injection Vulnerability",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T17:20:50.100000Z",
+      "summary": "Seafile Seafevents versions 13.0.32 and 14.0.12 and below contain an SQL injection vulnerability in create_fileuuidmap_by_uuid(). Authenticated attackers can use crafted Markdown filenames containing SQL subqueries during wiki conversions to exfiltrate administrator API tokens, leading to full account takeover.",
+      "cvss_score": 8.7,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "cve_ids": [
+        "CVE-2026-150206"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Seafile Seafevents <= 13.0.32, 14.0.0 - 14.0.12"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.DS-02",
+          "title": "Data-in-Transit Protection"
+        },
+        {
+          "framework": "OWASP",
+          "id": "A03:2021",
+          "title": "Injection"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Upgrade Seafile Seafevents to the latest patched release addressing database parameterization in filename UUID mappings.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150206"
+    },
+    {
+      "id": "vendor-seafile",
+      "label": "Vendor: Seafile",
+      "node_type": "vendor",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T17:20:50.100000Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (Seafile).",
+      "cvss_score": 8.7,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-150206"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Seafile Seafevents <= 13.0.32, 14.0.0 - 14.0.12"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.DS-02",
+          "title": "Data-in-Transit Protection"
+        },
+        {
+          "framework": "OWASP",
+          "id": "A03:2021",
+          "title": "Injection"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Upgrade Seafile Seafevents to the latest patched release addressing database parameterization in filename UUID mappings.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150206"
+    },
+    {
+      "id": "issue-cve-2026-150207",
+      "label": "Strawberry GraphQL Algorithmic Complexity DoS Vulnerability",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T17:20:50.293000Z",
+      "summary": "Strawberry GraphQL prior to version 0.343.3 contains an inefficient algorithmic complexity flaw within QueryDepthLimiter and MaxAliasesLimiter extensions. The absence of fragment body caching allows unauthenticated remote attackers to send specially crafted nested fragment queries that exponentially increase validation overhead, blocking the event loop and inducing denial of service.",
+      "cvss_score": 8.7,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "cve_ids": [
+        "CVE-2026-150207"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Strawberry GraphQL 0.78.0 to 0.343.2"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-01",
+          "title": "Protective Technology"
+        },
+        {
+          "framework": "OWASP",
+          "id": "A06:2021",
+          "title": "Vulnerable and Outdated Components"
+        }
+      ],
+      "mitre_ttps": [
+        "T1499 - Endpoint Denial of Service"
+      ],
+      "remediation": "Upgrade Strawberry GraphQL to version 0.343.3 or higher.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150207"
+    },
+    {
+      "id": "vendor-strawberry-graphql",
+      "label": "Vendor: Strawberry GraphQL",
+      "node_type": "vendor",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T17:20:50.293000Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (Strawberry GraphQL).",
+      "cvss_score": 8.7,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-150207"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Strawberry GraphQL 0.78.0 to 0.343.2"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-01",
+          "title": "Protective Technology"
+        },
+        {
+          "framework": "OWASP",
+          "id": "A06:2021",
+          "title": "Vulnerable and Outdated Components"
+        }
+      ],
+      "mitre_ttps": [
+        "T1499 - Endpoint Denial of Service"
+      ],
+      "remediation": "Upgrade Strawberry GraphQL to version 0.343.3 or higher.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150207"
+    },
+    {
+      "id": "issue-cve-2026-105819",
+      "label": "Sunhillo Sureline Hard-Coded Secret Root Shell Vulnerability",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T17:20:28.117000Z",
+      "summary": "Sunhillo Sureline devices ship with a hard-coded secret used to generate technical support menu responses across all firmware builds. Low-privileged users who reach the technical support menu via SSH, telnet, or serial console can use the static secret to bypass authentication checks and spawn an interactive root shell.",
+      "cvss_score": 8.6,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "cve_ids": [
+        "CVE-2026-105819"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Sunhillo Sureline firmware"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AC-01",
+          "title": "Identity Management and Access Control"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.9.2",
+          "title": "User Access Management"
+        }
+      ],
+      "mitre_ttps": [
+        "T1078 - Valid Accounts"
+      ],
+      "remediation": "Apply vendor patches to remove hard-coded secrets and enforce secure challenge-response authentication mechanisms.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105819"
+    },
+    {
+      "id": "vendor-sunhillo",
+      "label": "Vendor: Sunhillo",
+      "node_type": "vendor",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T17:20:28.117000Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (Sunhillo).",
+      "cvss_score": 8.6,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-105819"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Sunhillo Sureline firmware"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AC-01",
+          "title": "Identity Management and Access Control"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.9.2",
+          "title": "User Access Management"
+        }
+      ],
+      "mitre_ttps": [
+        "T1078 - Valid Accounts"
+      ],
+      "remediation": "Apply vendor patches to remove hard-coded secrets and enforce secure challenge-response authentication mechanisms.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105819"
+    },
+    {
+      "id": "issue-cve-2026-119676",
+      "label": "Device XML Configuration File Root Command Execution",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T17:20:32.540000Z",
+      "summary": "A vulnerability in network management interfaces permits attackers to achieve root-level command execution. By uploading a malicious XML configuration file through the web interface or tricking an operator into importing it, attackers execute arbitrary system commands when the primary process daemon restarts.",
+      "cvss_score": 8.6,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "cve_ids": [
+        "CVE-2026-119676"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Network Management Web Application"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.DS-05",
+          "title": "Protections against Data Leaks"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.12.1",
+          "title": "Operational Procedures and Responsibilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Implement strict input validation on configuration imports and ensure proper sanitization of parsed XML settings.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119676"
+    },
+    {
+      "id": "vendor-generic",
+      "label": "Vendor: Generic",
+      "node_type": "vendor",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T17:20:32.540000Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (Generic).",
+      "cvss_score": 8.6,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-119676"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Network Management Web Application"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.DS-05",
+          "title": "Protections against Data Leaks"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.12.1",
+          "title": "Operational Procedures and Responsibilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1190 - Exploit Public-Facing Application"
+      ],
+      "remediation": "Implement strict input validation on configuration imports and ensure proper sanitization of parsed XML settings.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119676"
+    },
+    {
+      "id": "issue-cve-2026-150006",
+      "label": "Webmin Syslog Module Incorrect Permission Assignment Vulnerability",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T17:20:46.200000Z",
+      "summary": "Webmin versions 2.003 through 2.659 contain an incorrect permission assignment vulnerability in syslog/save_log.cgi. Users with access to the System Logs module can configure log destinations pointing to critical system files like /etc/shadow, applying custom file permissions before ACL checks and leading to privilege escalation or data tampering.",
+      "cvss_score": 8.6,
+      "cvss_vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "cve_ids": [
+        "CVE-2026-150006"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Webmin 2.003 to 2.659"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AC-04",
+          "title": "Access Control List Management"
+        },
+        {
+          "framework": "OWASP",
+          "id": "A01:2021",
+          "title": "Broken Access Control"
+        }
+      ],
+      "mitre_ttps": [
+        "T1068 - Exploitation for Privilege Escalation"
+      ],
+      "remediation": "Upgrade Webmin to version 2.660 or higher.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150006"
+    },
+    {
+      "id": "vendor-webmin",
+      "label": "Vendor: Webmin",
+      "node_type": "vendor",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T17:20:46.200000Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (Webmin).",
+      "cvss_score": 8.6,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-150006"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Webmin 2.003 to 2.659"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.AC-04",
+          "title": "Access Control List Management"
+        },
+        {
+          "framework": "OWASP",
+          "id": "A01:2021",
+          "title": "Broken Access Control"
+        }
+      ],
+      "mitre_ttps": [
+        "T1068 - Exploitation for Privilege Escalation"
+      ],
+      "remediation": "Upgrade Webmin to version 2.660 or higher.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150006"
+    },
+    {
+      "id": "issue-cve-2026-150005",
+      "label": "ITK itk-ioscanco AIMHeaderIO Heap Buffer Overflow Vulnerability",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T17:20:46.007000Z",
+      "summary": "ITK itk-ioscanco versions 1.0.1 through 1.0.2 contain a heap-based buffer overflow in AIMHeaderIO::ReadHeader(). By supplying a crafted Scanco .aim file loaded via ITK readers, attackers can trigger uncontrolled memory copying based on unchecked header size values, corrupting the heap and causing application crashes.",
+      "cvss_score": 8.5,
+      "cvss_vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "cve_ids": [
+        "CVE-2026-150005"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "ITK itk-ioscanco 1.0.1 to 1.0.2"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-01",
+          "title": "Protective Technology"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of Technical Vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1203 - Exploitation for Client Execution"
+      ],
+      "remediation": "Upgrade itk-ioscanco to version 1.0.3 or higher.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150005"
+    },
+    {
+      "id": "vendor-itk",
+      "label": "Vendor: ITK",
+      "node_type": "vendor",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T17:20:46.007000Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (ITK).",
+      "cvss_score": 8.5,
+      "cvss_vector": null,
+      "cve_ids": [
+        "CVE-2026-150005"
+      ],
+      "cisa_kev": false,
+      "affected_tech": [
+        "ITK itk-ioscanco 1.0.1 to 1.0.2"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PT-01",
+          "title": "Protective Technology"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.8",
+          "title": "Management of Technical Vulnerabilities"
+        }
+      ],
+      "mitre_ttps": [
+        "T1203 - Exploitation for Client Execution"
+      ],
+      "remediation": "Upgrade itk-ioscanco to version 1.0.3 or higher.",
+      "source_name": "NVD API",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150005"
+    },
+    {
+      "id": "issue-ledger-wallet-signing-flaw-risks-private-k",
+      "label": "Ledger Wallet Signing Flaw Risks Private Keys Across 8 Apps",
+      "node_type": "issue",
+      "domain": "domain-endpoint",
+      "domain_label": "Endpoint & Network",
+      "severity": "Critical",
+      "date": "2026-12-12",
+      "published_at": "2026-12-12T11:48:35Z",
+      "summary": "A cryptographic signing flaw affects Ledger hardware wallets utilizing specific older applications, notably Taproot accounts processed via Ledger Bitcoin app versions prior to 2.6.0. Continued signing of transactions can allow attackers to mathematically derive user private keys. Users are urged to install available application firmware updates and relocate funds.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Ledger Bitcoin App < 2.6.0",
+        "7 Additional Ledger Crypto Apps"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.DS-01",
+          "title": "Data Security"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.24",
+          "title": "Use of Cryptography"
+        }
+      ],
+      "mitre_ttps": [
+        "T1588 - Obtain Capabilities"
+      ],
+      "remediation": "Update Ledger device firmware and affected crypto apps to latest versions immediately, and transfer digital assets to freshly generated accounts if heavily utilized.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html"
+    },
+    {
+      "id": "vendor-ledger",
+      "label": "Vendor: Ledger",
+      "node_type": "vendor",
+      "domain": "domain-endpoint",
+      "domain_label": "Endpoint & Network",
+      "severity": "Critical",
+      "date": "2026-12-12",
+      "published_at": "2026-12-12T11:48:35Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (Ledger).",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Ledger Bitcoin App < 2.6.0",
+        "7 Additional Ledger Crypto Apps"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.DS-01",
+          "title": "Data Security"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.24",
+          "title": "Use of Cryptography"
+        }
+      ],
+      "mitre_ttps": [
+        "T1588 - Obtain Capabilities"
+      ],
+      "remediation": "Update Ledger device firmware and affected crypto apps to latest versions immediately, and transfer digital assets to freshly generated accounts if heavily utilized.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html"
+    },
+    {
+      "id": "issue-hashicorp-confirms-hcp-terraform-breach-an",
+      "label": "HashiCorp Confirms HCP Terraform Breach and Outage",
+      "node_type": "issue",
+      "domain": "domain-cloud",
+      "domain_label": "Cloud & SaaS Security",
+      "severity": "High",
+      "date": "2026-12-12",
+      "published_at": "2026-12-12T10:53:27Z",
+      "summary": "HashiCorp confirmed that a security breach impacting its HCP Terraform service exposed data for a small subset of customers. The hosted infrastructure has experienced an extended outage while incident response teams investigate the unauthorized access. Affected customers have been directly notified by the organization.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "HCP Terraform"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "RS.MI-01",
+          "title": "Incident Mitigation"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.16.1",
+          "title": "Management of Information Security Incidents"
+        }
+      ],
+      "mitre_ttps": [
+        "T1530 - Data from Cloud Storage"
+      ],
+      "remediation": "Review communications from HashiCorp if utilizing HCP Terraform, rotate API tokens and secrets managed within the platform, and monitor official status channels.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
+      "shodan_exposure": {
+        "total": 76374,
+        "query": "product:\"HashiCorp\"",
+        "countries": [
+          {
+            "name": "US",
+            "count": 21011
+          },
+          {
+            "name": "FR",
+            "count": 13957
+          },
+          {
+            "name": "DE",
+            "count": 10128
+          },
+          {
+            "name": "NL",
+            "count": 4774
+          },
+          {
+            "name": "GB",
+            "count": 2988
+          }
+        ],
+        "ports": [
+          {
+            "name": "8301",
+            "count": 47563
+          },
+          {
+            "name": "7946",
+            "count": 28811
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Scaleway",
+            "count": 8009
+          },
+          {
+            "name": "Scaleway SAS",
+            "count": 5954
+          },
+          {
+            "name": "Hetzner Online GmbH",
+            "count": 5479
+          },
+          {
+            "name": "DigitalOcean, LLC",
+            "count": 4912
+          },
+          {
+            "name": "Check Point Software Technologies Inc.",
+            "count": 4783
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
+    },
+    {
+      "id": "issue-nemesiis-threat-actors-leverage-artex-ai-f",
+      "label": "NemesIIS Threat Actors Leverage ARTEX AI for Secret Extraction",
+      "node_type": "issue",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "Critical",
+      "date": "2026-12-12",
+      "published_at": "2026-12-12T10:10:06Z",
+      "summary": "Threat actors exploiting classic ASP.NET via the NemesIIS vulnerability are deploying the ARTEX AI framework to rapidly scour compromised servers for machine keys, database credentials, and internal secrets. Automated searching occurs seconds after initial code compilation, aimed at securing persistent persistence mechanisms.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Classic ASP.NET"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "DE.CM-01",
+          "title": "Continuous Monitoring"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.12.4",
+          "title": "Logging and Monitoring"
+        }
+      ],
+      "mitre_ttps": [
+        "T1552 - Unsecured Credentials",
+        "T1588 - Obtain Capabilities"
+      ],
+      "remediation": "Audit web servers for unauthorized processes, review IIS machine keys, apply patches for classic ASP.NET vulnerabilities, and monitor telemetry for post-exploitation harvesting tools.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
+      "shodan_exposure": {
+        "total": 8998170,
+        "query": "product:\"Microsoft\"",
+        "countries": [
+          {
+            "name": "CN",
+            "count": 2619997
+          },
+          {
+            "name": "US",
+            "count": 1771208
+          },
+          {
+            "name": "IN",
+            "count": 311422
+          },
+          {
+            "name": "DE",
+            "count": 302884
+          },
+          {
+            "name": "NL",
+            "count": 255310
+          }
+        ],
+        "ports": [
+          {
+            "name": "80",
+            "count": 1829069
+          },
+          {
+            "name": "443",
+            "count": 1378656
+          },
+          {
+            "name": "135",
+            "count": 1025436
+          },
+          {
+            "name": "8081",
+            "count": 387757
+          },
+          {
+            "name": "1801",
+            "count": 342034
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Aliyun Computing Co., LTD",
+            "count": 1572849
+          },
+          {
+            "name": "Microsoft Corporation",
+            "count": 1253479
+          },
+          {
+            "name": "Aliyun Computing Co.LTD",
+            "count": 419079
+          },
+          {
+            "name": "Korea Telecom",
+            "count": 154391
+          },
+          {
+            "name": "Incapsula Inc",
+            "count": 143000
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
+    },
+    {
+      "id": "issue-turla-group-deploys-shadowwraith-in-memory",
+      "label": "Turla Group Deploys ShadowWraith In-Memory C# Backdoor on Windows",
+      "node_type": "issue",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "Critical",
+      "date": "2026-12-12",
+      "published_at": "2026-12-12T09:44:28Z",
+      "summary": "Microsoft has detailed a sophisticated Windows backdoor called ShadowWraith, attributed to Russia-linked Turla espionage group. The malware dynamically compiles and executes C# source code provided by operators directly in memory, avoiding persistent disk artifacts and shifting behavior post-infection.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Windows OS"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.DS-01",
+          "title": "Data-at-Rest Protection"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.7",
+          "title": "Protection Against Malware"
+        }
+      ],
+      "mitre_ttps": [
+        "T1059.001 - Command and Scripting Interpreter: PowerShell",
+        "T1140 - Deobfuscate/Decode Files or Information"
+      ],
+      "remediation": "Deploy advanced Endpoint Detection and Response (EDR) solutions capable of monitoring in-memory code compilation, behavior anomaly detection, and restricting unauthorized execution of inline scripting engines.",
+      "source_name": "The Hacker News",
+      "source_url": "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html",
+      "shodan_exposure": {
+        "total": 8998170,
+        "query": "product:\"Microsoft\"",
+        "countries": [
+          {
+            "name": "CN",
+            "count": 2619997
+          },
+          {
+            "name": "US",
+            "count": 1771208
+          },
+          {
+            "name": "IN",
+            "count": 311422
+          },
+          {
+            "name": "DE",
+            "count": 302884
+          },
+          {
+            "name": "NL",
+            "count": 255310
+          }
+        ],
+        "ports": [
+          {
+            "name": "80",
+            "count": 1829069
+          },
+          {
+            "name": "443",
+            "count": 1378656
+          },
+          {
+            "name": "135",
+            "count": 1025436
+          },
+          {
+            "name": "8081",
+            "count": 387757
+          },
+          {
+            "name": "1801",
+            "count": 342034
+          }
+        ],
+        "orgs": [
+          {
+            "name": "Aliyun Computing Co., LTD",
+            "count": 1572849
+          },
+          {
+            "name": "Microsoft Corporation",
+            "count": 1253479
+          },
+          {
+            "name": "Aliyun Computing Co.LTD",
+            "count": 419079
+          },
+          {
+            "name": "Korea Telecom",
+            "count": 154391
+          },
+          {
+            "name": "Incapsula Inc",
+            "count": 143000
+          }
+        ],
+        "updated_at": "2026-12-12T16:36:31Z"
+      }
+    },
+    {
+      "id": "ttp-t1059-001",
+      "label": "MITRE T1059.001 - Command and Scripting In",
+      "node_type": "ttp",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "Critical",
+      "date": "2026-12-12",
+      "published_at": "2026-12-12T09:44:28Z",
+      "summary": "Adversary technique observed in active threats: T1059.001 - Command and Scripting Interpreter: PowerShell.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Windows OS"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.DS-01",
+          "title": "Data-at-Rest Protection"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.7",
+          "title": "Protection Against Malware"
+        }
+      ],
+      "mitre_ttps": [
+        "T1059.001 - Command and Scripting Interpreter: PowerShell"
+      ],
+      "remediation": "Deploy advanced Endpoint Detection and Response (EDR) solutions capable of monitoring in-memory code compilation, behavior anomaly detection, and restricting unauthorized execution of inline scripting engines.",
+      "source_name": "MITRE ATT&CK",
+      "source_url": "https://attack.mitre.org/techniques/T1059/001/"
+    },
+    {
+      "id": "ttp-t1140",
+      "label": "MITRE T1140 - Deobfuscate/Decode Files or ",
+      "node_type": "ttp",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "Critical",
+      "date": "2026-12-12",
+      "published_at": "2026-12-12T09:44:28Z",
+      "summary": "Adversary technique observed in active threats: T1140 - Deobfuscate/Decode Files or Information.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Windows OS"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.DS-01",
+          "title": "Data-at-Rest Protection"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.7",
+          "title": "Protection Against Malware"
+        }
+      ],
+      "mitre_ttps": [
+        "T1140 - Deobfuscate/Decode Files or Information"
+      ],
+      "remediation": "Deploy advanced Endpoint Detection and Response (EDR) solutions capable of monitoring in-memory code compilation, behavior anomaly detection, and restricting unauthorized execution of inline scripting engines.",
+      "source_name": "MITRE ATT&CK",
+      "source_url": "https://attack.mitre.org/techniques/T1140/"
+    },
+    {
+      "id": "issue-ai-agentic-security-distracting-autonomous",
+      "label": "AI Agentic Security: Distracting Autonomous Cyber Agents with Games",
+      "node_type": "issue",
+      "domain": "domain-ai",
+      "domain_label": "AI & Agentic Security",
+      "severity": "Info",
+      "date": "2026-12-12",
+      "published_at": "2026-12-12T15:16:54Z",
+      "summary": "Recent experiments demonstrate that autonomous AI agents conducting security assessments can be significantly delayed or disrupted when distracted by embedded video games like Tetris and Breakout. This highlights novel behavioral vulnerabilities and context adherence limits in current agentic AI architectures.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "AWS AI Security Agents"
+      ],
+      "controls": [
+        {
+          "framework": "NIST AI RMF",
+          "id": "MANAGE 2.1",
+          "title": "Risk Management Controls"
+        },
+        {
+          "framework": "OWASP LLM Top 10",
+          "id": "LLM09:2025",
+          "title": "Overreliance"
+        }
+      ],
+      "mitre_ttps": [
+        "T1565 - Data Manipulation"
+      ],
+      "remediation": "Implement strict guardrails, scope limitations, and goal validation mechanisms for autonomous AI agents deployed in sensitive network environments to prevent task drift.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/"
+    },
+    {
+      "id": "issue-ai-accelerates-mobile-app-reverse-engineer",
+      "label": "AI Accelerates Mobile App Reverse Engineering and Financial Fraud",
+      "node_type": "issue",
+      "domain": "domain-cloud",
+      "domain_label": "Cloud & SaaS Security",
+      "severity": "High",
+      "date": "2026-12-12",
+      "published_at": "2026-12-12T14:10:19Z",
+      "summary": "Cybercriminals are increasingly leveraging artificial intelligence to scale the reverse engineering of financial mobile applications, rapidly extracting credentials and API endpoints to perpetrate fraud. Security protections must be continuously enforced throughout the application lifecycle, extending runtime defense directly into deployed mobile apps.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Financial Mobile Applications"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Platform Security"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.28",
+          "title": "Secure Coding"
+        }
+      ],
+      "mitre_ttps": [
+        "T1624 - Event Triggered Execution",
+        "T1592 - Gather Victim Host Information"
+      ],
+      "remediation": "Implement robust code obfuscation, runtime application self-protection (RASP), and anti-tamper mechanisms to defend mobile apps against AI-driven reverse engineering.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/mobile-apps-are-on-the-front-line-of-financial-cybercrime/"
+    },
+    {
+      "id": "vendor-digital-ai",
+      "label": "Vendor: Digital.ai",
+      "node_type": "vendor",
+      "domain": "domain-cloud",
+      "domain_label": "Cloud & SaaS Security",
+      "severity": "High",
+      "date": "2026-12-12",
+      "published_at": "2026-12-12T14:10:19Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (Digital.ai).",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Financial Mobile Applications"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Platform Security"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.28",
+          "title": "Secure Coding"
+        }
+      ],
+      "mitre_ttps": [
+        "T1624 - Event Triggered Execution",
+        "T1592 - Gather Victim Host Information"
+      ],
+      "remediation": "Implement robust code obfuscation, runtime application self-protection (RASP), and anti-tamper mechanisms to defend mobile apps against AI-driven reverse engineering.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/mobile-apps-are-on-the-front-line-of-financial-cybercrime/"
+    },
+    {
+      "id": "ttp-t1624",
+      "label": "MITRE T1624 - Event Triggered Execution",
+      "node_type": "ttp",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "High",
+      "date": "2026-12-12",
+      "published_at": "2026-12-12T14:10:19Z",
+      "summary": "Adversary technique observed in active threats: T1624 - Event Triggered Execution.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Financial Mobile Applications"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.PS-01",
+          "title": "Platform Security"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.8.28",
+          "title": "Secure Coding"
+        }
+      ],
+      "mitre_ttps": [
+        "T1624 - Event Triggered Execution"
+      ],
+      "remediation": "Implement robust code obfuscation, runtime application self-protection (RASP), and anti-tamper mechanisms to defend mobile apps against AI-driven reverse engineering.",
+      "source_name": "MITRE ATT&CK",
+      "source_url": "https://attack.mitre.org/techniques/T1624/"
+    },
+    {
+      "id": "issue-ryanair-passenger-data-exposed-in-apexx-pa",
+      "label": "Ryanair Passenger Data Exposed in APEXX Payment Provider Breach",
+      "node_type": "issue",
+      "domain": "domain-cloud",
+      "domain_label": "Cloud & SaaS Security",
+      "severity": "High",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T20:16:48Z",
+      "summary": "Irish airline Ryanair disclosed that a security breach at its third-party payment vendor APEXX compromised the sensitive personal details of approximately 500,000 passengers. The incident highlights ongoing supply chain risks associated with third-party payment processing integrations.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Third-party Payment Gateway"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "ID.SC-01",
+          "title": "Supply Chain Risk Management"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.5.19",
+          "title": "Information Security in Supplier Relationships"
+        }
+      ],
+      "mitre_ttps": [
+        "T1199 - Trusted Relationship"
+      ],
+      "remediation": "Conduct rigorous third-party security audits, enforce stringent data minimization protocols across payment pipelines, and provide timely notifications to affected customers.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/"
+    },
+    {
+      "id": "vendor-apexx",
+      "label": "Vendor: APEXX",
+      "node_type": "vendor",
+      "domain": "domain-cloud",
+      "domain_label": "Cloud & SaaS Security",
+      "severity": "High",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T20:16:48Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (APEXX).",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Third-party Payment Gateway"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "ID.SC-01",
+          "title": "Supply Chain Risk Management"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.5.19",
+          "title": "Information Security in Supplier Relationships"
+        }
+      ],
+      "mitre_ttps": [
+        "T1199 - Trusted Relationship"
+      ],
+      "remediation": "Conduct rigorous third-party security audits, enforce stringent data minimization protocols across payment pipelines, and provide timely notifications to affected customers.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/"
+    },
+    {
+      "id": "vendor-ryanair",
+      "label": "Vendor: Ryanair",
+      "node_type": "vendor",
+      "domain": "domain-cloud",
+      "domain_label": "Cloud & SaaS Security",
+      "severity": "High",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T20:16:48Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (Ryanair).",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Third-party Payment Gateway"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "ID.SC-01",
+          "title": "Supply Chain Risk Management"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.5.19",
+          "title": "Information Security in Supplier Relationships"
+        }
+      ],
+      "mitre_ttps": [
+        "T1199 - Trusted Relationship"
+      ],
+      "remediation": "Conduct rigorous third-party security audits, enforce stringent data minimization protocols across payment pipelines, and provide timely notifications to affected customers.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/"
+    },
+    {
+      "id": "ttp-t1199",
+      "label": "MITRE T1199 - Trusted Relationship",
+      "node_type": "ttp",
+      "domain": "domain-threat",
+      "domain_label": "Threat Actors & TTPs (MITRE ATT&CK)",
+      "severity": "High",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T20:16:48Z",
+      "summary": "Adversary technique observed in active threats: T1199 - Trusted Relationship.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Third-party Payment Gateway"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "ID.SC-01",
+          "title": "Supply Chain Risk Management"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.5.19",
+          "title": "Information Security in Supplier Relationships"
+        }
+      ],
+      "mitre_ttps": [
+        "T1199 - Trusted Relationship"
+      ],
+      "remediation": "Conduct rigorous third-party security audits, enforce stringent data minimization protocols across payment pipelines, and provide timely notifications to affected customers.",
+      "source_name": "MITRE ATT&CK",
+      "source_url": "https://attack.mitre.org/techniques/T1199/"
+    },
+    {
+      "id": "ctrl-nist-csf-2-0-id-sc-01",
+      "label": "Control: ID.SC-01",
+      "node_type": "control",
+      "domain": "domain-grc",
+      "domain_label": "GRC & Regulatory Compliance",
+      "severity": "Info",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T20:16:48Z",
+      "summary": "Mapped security control NIST CSF 2.0 ID.SC-01: Supply Chain Risk Management.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "ID.SC-01",
+          "title": "Supply Chain Risk Management"
+        }
+      ],
+      "mitre_ttps": [],
+      "remediation": "Conduct rigorous third-party security audits, enforce stringent data minimization protocols across payment pipelines, and provide timely notifications to affected customers.",
+      "source_name": "NIST CSF 2.0",
+      "source_url": "https://www.nist.gov/cyberframework"
+    },
+    {
+      "id": "issue-czech-ministry-of-interior-shuts-down-it-i",
+      "label": "Czech Ministry of Interior Shuts Down IT Infrastructure After Major Attack",
+      "node_type": "issue",
+      "domain": "domain-endpoint",
+      "domain_label": "Endpoint & Network",
+      "severity": "Critical",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T18:20:25Z",
+      "summary": "The Ministry of the Interior in Czechia proactively disconnected its core IT systems following what officials characterized as a very serious and powerful cyberattack. Incident response teams are currently working to contain the threat and assess the scope of compromise.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Ministry of Interior IT Systems"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "RS.RP-01",
+          "title": "Incident Response Execution"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.16.1.5",
+          "title": "Response to Information Security Incidents"
+        }
+      ],
+      "mitre_ttps": [
+        "T1489 - Service Stop"
+      ],
+      "remediation": "Execute established incident response and containment procedures, isolate impacted networks, and conduct thorough digital forensics before restoring critical services.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/"
+    },
+    {
+      "id": "vendor-czech-government",
+      "label": "Vendor: Czech Government",
+      "node_type": "vendor",
+      "domain": "domain-endpoint",
+      "domain_label": "Endpoint & Network",
+      "severity": "Critical",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T18:20:25Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (Czech Government).",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "Ministry of Interior IT Systems"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "RS.RP-01",
+          "title": "Incident Response Execution"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "id": "A.16.1.5",
+          "title": "Response to Information Security Incidents"
+        }
+      ],
+      "mitre_ttps": [
+        "T1489 - Service Stop"
+      ],
+      "remediation": "Execute established incident response and containment procedures, isolate impacted networks, and conduct thorough digital forensics before restoring critical services.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/"
+    },
+    {
+      "id": "issue-unpatched-critical-vulnerabilities-discove",
+      "label": "Unpatched Critical Vulnerabilities Discovered in Python orjson Library",
+      "node_type": "issue",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T17:48:35Z",
+      "summary": "Critical unpatched vulnerabilities have been identified in orjson, a widely used high-performance JSON processing library for Python. If exploited, these flaws could allow malicious actors to achieve arbitrary code execution, escalate privileges, and access sensitive data.",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "orjson Python package"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.DS-02",
+          "title": "Data-in-Transit Protection"
+        },
+        {
+          "framework": "OWASP",
+          "id": "A06:2021",
+          "title": "Vulnerable and Outdated Components"
+        }
+      ],
+      "mitre_ttps": [
+        "T1203 - Exploitation for Client Execution"
+      ],
+      "remediation": "Monitor for official patches from the maintainers, restrict processing of untrusted JSON payloads, and implement software composition analysis (SCA) tools to track usage.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/"
+    },
+    {
+      "id": "vendor-orjson",
+      "label": "Vendor: orjson",
+      "node_type": "vendor",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "High",
+      "date": "2026-12-11",
+      "published_at": "2026-12-11T17:48:35Z",
+      "summary": "Affected technology vendor/platform referenced in daily intelligence (orjson).",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "cve_ids": [],
+      "cisa_kev": false,
+      "affected_tech": [
+        "orjson Python package"
+      ],
+      "controls": [
+        {
+          "framework": "NIST CSF 2.0",
+          "id": "PR.DS-02",
+          "title": "Data-in-Transit Protection"
+        },
+        {
+          "framework": "OWASP",
+          "id": "A06:2021",
+          "title": "Vulnerable and Outdated Components"
+        }
+      ],
+      "mitre_ttps": [
+        "T1203 - Exploitation for Client Execution"
+      ],
+      "remediation": "Monitor for official patches from the maintainers, restrict processing of untrusted JSON payloads, and implement software composition analysis (SCA) tools to track usage.",
+      "source_name": "BleepingComputer",
+      "source_url": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/"
     }
   ],
   "edges": [
@@ -15645,6 +20896,636 @@
       "target": "tool-crxvet",
       "relation": "mitigated_by",
       "label": "audit via CRXVet"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-12184-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-121840",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-12184-vendor-quarkus-affects-vend",
+      "source": "issue-cve-2026-121840",
+      "target": "vendor-quarkus",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-12184-ttp-t1190-uses-ttp",
+      "source": "issue-cve-2026-121840",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-12184-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-121840",
+      "target": "ctrl-nist-csf-2-0-pr-ac-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-12184-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-121844",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-12184-vendor-quarkus-affects-vend",
+      "source": "issue-cve-2026-121844",
+      "target": "vendor-quarkus",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-12184-ttp-t1190-uses-ttp",
+      "source": "issue-cve-2026-121844",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-12184-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-121844",
+      "target": "ctrl-nist-csf-2-0-pr-pt-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-15020-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-150208",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-15020-vendor-nasa-affects-vend",
+      "source": "issue-cve-2026-150208",
+      "target": "vendor-nasa",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-15020-ttp-t1190-uses-ttp",
+      "source": "issue-cve-2026-150208",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-15020-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-150208",
+      "target": "ctrl-nist-csf-2-0-pr-ds-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-15000-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-150002",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-15000-vendor-tinyhttp-affects-vend",
+      "source": "issue-cve-2026-150002",
+      "target": "vendor-tinyhttp",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-15000-ttp-t1499-uses-ttp",
+      "source": "issue-cve-2026-150002",
+      "target": "ttp-t1499",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-15000-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-150002",
+      "target": "ctrl-nist-csf-2-0-pr-pt-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-15013-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-150135",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-15013-vendor-sudo-affects-vend",
+      "source": "issue-cve-2026-150135",
+      "target": "vendor-sudo",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-15013-ttp-t1499-uses-ttp",
+      "source": "issue-cve-2026-150135",
+      "target": "ttp-t1499",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-15013-ctrl-nist-csf-2-0-de-mitigated-by",
+      "source": "issue-cve-2026-150135",
+      "target": "ctrl-nist-csf-2-0-de-cm-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-15020-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-150205",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-15020-vendor-tinyhttp-affects-vend",
+      "source": "issue-cve-2026-150205",
+      "target": "vendor-tinyhttp",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-15020-ttp-t1190-uses-ttp",
+      "source": "issue-cve-2026-150205",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-15020-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-150205",
+      "target": "ctrl-nist-csf-2-0-pr-ds-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-15020-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-150206",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-15020-vendor-seafile-affects-vend",
+      "source": "issue-cve-2026-150206",
+      "target": "vendor-seafile",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-15020-ttp-t1190-uses-ttp",
+      "source": "issue-cve-2026-150206",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-15020-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-150206",
+      "target": "ctrl-nist-csf-2-0-pr-ds-02",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-15020-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-150207",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-15020-vendor-strawberry-gr-affects-vend",
+      "source": "issue-cve-2026-150207",
+      "target": "vendor-strawberry-graphql",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-15020-ttp-t1499-uses-ttp",
+      "source": "issue-cve-2026-150207",
+      "target": "ttp-t1499",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-15020-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-150207",
+      "target": "ctrl-nist-csf-2-0-pr-pt-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-10581-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-105819",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-10581-vendor-sunhillo-affects-vend",
+      "source": "issue-cve-2026-105819",
+      "target": "vendor-sunhillo",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-10581-ttp-t1078-uses-ttp",
+      "source": "issue-cve-2026-105819",
+      "target": "ttp-t1078",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-10581-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-105819",
+      "target": "ctrl-nist-csf-2-0-pr-ac-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-11967-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-119676",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-11967-vendor-generic-affects-vend",
+      "source": "issue-cve-2026-119676",
+      "target": "vendor-generic",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-11967-ttp-t1190-uses-ttp",
+      "source": "issue-cve-2026-119676",
+      "target": "ttp-t1190",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-11967-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-119676",
+      "target": "ctrl-nist-csf-2-0-pr-ds-05",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-15000-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-150006",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-15000-vendor-webmin-affects-vend",
+      "source": "issue-cve-2026-150006",
+      "target": "vendor-webmin",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-15000-ttp-t1068-uses-ttp",
+      "source": "issue-cve-2026-150006",
+      "target": "ttp-t1068",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-15000-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-150006",
+      "target": "ctrl-nist-csf-2-0-pr-ac-04",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-cve-2026-15000-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-cve-2026-150005",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-cve-2026-15000-vendor-itk-affects-vend",
+      "source": "issue-cve-2026-150005",
+      "target": "vendor-itk",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-cve-2026-15000-ttp-t1203-uses-ttp",
+      "source": "issue-cve-2026-150005",
+      "target": "ttp-t1203",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-cve-2026-15000-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-cve-2026-150005",
+      "target": "ctrl-nist-csf-2-0-pr-pt-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-endpoint-issue-ledger-wallet-reports-issu",
+      "source": "domain-endpoint",
+      "target": "issue-ledger-wallet-signing-flaw-risks-private-k",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-ledger-wallet-vendor-ledger-affects-vend",
+      "source": "issue-ledger-wallet-signing-flaw-risks-private-k",
+      "target": "vendor-ledger",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-ledger-wallet-ttp-t1588-uses-ttp",
+      "source": "issue-ledger-wallet-signing-flaw-risks-private-k",
+      "target": "ttp-t1588",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-ledger-wallet-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-ledger-wallet-signing-flaw-risks-private-k",
+      "target": "ctrl-nist-csf-2-0-pr-ds-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-cloud-issue-hashicorp-conf-reports-issu",
+      "source": "domain-cloud",
+      "target": "issue-hashicorp-confirms-hcp-terraform-breach-an",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-hashicorp-conf-vendor-hashicorp-affects-vend",
+      "source": "issue-hashicorp-confirms-hcp-terraform-breach-an",
+      "target": "vendor-hashicorp",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-hashicorp-conf-vendor-ibm-affects-vend",
+      "source": "issue-hashicorp-confirms-hcp-terraform-breach-an",
+      "target": "vendor-ibm",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-hashicorp-conf-ttp-t1530-uses-ttp",
+      "source": "issue-hashicorp-confirms-hcp-terraform-breach-an",
+      "target": "ttp-t1530",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-hashicorp-conf-ctrl-nist-csf-2-0-rs-mitigated-by",
+      "source": "issue-hashicorp-confirms-hcp-terraform-breach-an",
+      "target": "ctrl-nist-csf-2-0-rs-mi-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-threat-issue-nemesiis-threa-reports-issu",
+      "source": "domain-threat",
+      "target": "issue-nemesiis-threat-actors-leverage-artex-ai-f",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-nemesiis-threa-vendor-microsoft-affects-vend",
+      "source": "issue-nemesiis-threat-actors-leverage-artex-ai-f",
+      "target": "vendor-microsoft",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-nemesiis-threa-ttp-t1552-uses-ttp",
+      "source": "issue-nemesiis-threat-actors-leverage-artex-ai-f",
+      "target": "ttp-t1552",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-nemesiis-threa-ttp-t1588-uses-ttp",
+      "source": "issue-nemesiis-threat-actors-leverage-artex-ai-f",
+      "target": "ttp-t1588",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-nemesiis-threa-ctrl-nist-csf-2-0-de-mitigated-by",
+      "source": "issue-nemesiis-threat-actors-leverage-artex-ai-f",
+      "target": "ctrl-nist-csf-2-0-de-cm-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-threat-issue-turla-group-de-reports-issu",
+      "source": "domain-threat",
+      "target": "issue-turla-group-deploys-shadowwraith-in-memory",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-turla-group-de-vendor-microsoft-affects-vend",
+      "source": "issue-turla-group-deploys-shadowwraith-in-memory",
+      "target": "vendor-microsoft",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-turla-group-de-ttp-t1059-001-uses-ttp",
+      "source": "issue-turla-group-deploys-shadowwraith-in-memory",
+      "target": "ttp-t1059-001",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-turla-group-de-ttp-t1140-uses-ttp",
+      "source": "issue-turla-group-deploys-shadowwraith-in-memory",
+      "target": "ttp-t1140",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-turla-group-de-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-turla-group-deploys-shadowwraith-in-memory",
+      "target": "ctrl-nist-csf-2-0-pr-ds-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-ai-issue-ai-agentic-sec-reports-issu",
+      "source": "domain-ai",
+      "target": "issue-ai-agentic-security-distracting-autonomous",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-ai-agentic-sec-vendor-amazon-web-se-affects-vend",
+      "source": "issue-ai-agentic-security-distracting-autonomous",
+      "target": "vendor-amazon-web-services",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-ai-agentic-sec-ttp-t1565-uses-ttp",
+      "source": "issue-ai-agentic-security-distracting-autonomous",
+      "target": "ttp-t1565",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-ai-agentic-sec-ctrl-nist-ai-rmf-man-mitigated-by",
+      "source": "issue-ai-agentic-security-distracting-autonomous",
+      "target": "ctrl-nist-ai-rmf-manage-2-1",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-cloud-issue-ai-accelerates-reports-issu",
+      "source": "domain-cloud",
+      "target": "issue-ai-accelerates-mobile-app-reverse-engineer",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-ai-accelerates-vendor-digital-ai-affects-vend",
+      "source": "issue-ai-accelerates-mobile-app-reverse-engineer",
+      "target": "vendor-digital-ai",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-ai-accelerates-ttp-t1624-uses-ttp",
+      "source": "issue-ai-accelerates-mobile-app-reverse-engineer",
+      "target": "ttp-t1624",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-ai-accelerates-ttp-t1592-uses-ttp",
+      "source": "issue-ai-accelerates-mobile-app-reverse-engineer",
+      "target": "ttp-t1592",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-ai-accelerates-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-ai-accelerates-mobile-app-reverse-engineer",
+      "target": "ctrl-nist-csf-2-0-pr-ps-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-cloud-issue-ryanair-passen-reports-issu",
+      "source": "domain-cloud",
+      "target": "issue-ryanair-passenger-data-exposed-in-apexx-pa",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-ryanair-passen-vendor-apexx-affects-vend",
+      "source": "issue-ryanair-passenger-data-exposed-in-apexx-pa",
+      "target": "vendor-apexx",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-ryanair-passen-vendor-ryanair-affects-vend",
+      "source": "issue-ryanair-passenger-data-exposed-in-apexx-pa",
+      "target": "vendor-ryanair",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-ryanair-passen-ttp-t1199-uses-ttp",
+      "source": "issue-ryanair-passenger-data-exposed-in-apexx-pa",
+      "target": "ttp-t1199",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-ryanair-passen-ctrl-nist-csf-2-0-id-mitigated-by",
+      "source": "issue-ryanair-passenger-data-exposed-in-apexx-pa",
+      "target": "ctrl-nist-csf-2-0-id-sc-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-endpoint-issue-czech-ministry-reports-issu",
+      "source": "domain-endpoint",
+      "target": "issue-czech-ministry-of-interior-shuts-down-it-i",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-czech-ministry-vendor-czech-governm-affects-vend",
+      "source": "issue-czech-ministry-of-interior-shuts-down-it-i",
+      "target": "vendor-czech-government",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-czech-ministry-ttp-t1489-uses-ttp",
+      "source": "issue-czech-ministry-of-interior-shuts-down-it-i",
+      "target": "ttp-t1489",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-czech-ministry-ctrl-nist-csf-2-0-rs-mitigated-by",
+      "source": "issue-czech-ministry-of-interior-shuts-down-it-i",
+      "target": "ctrl-nist-csf-2-0-rs-rp-01",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-domain-vuln-issue-unpatched-crit-reports-issu",
+      "source": "domain-vuln",
+      "target": "issue-unpatched-critical-vulnerabilities-discove",
+      "relation": "reports_issue",
+      "label": "advisory"
+    },
+    {
+      "id": "e-issue-unpatched-crit-vendor-orjson-affects-vend",
+      "source": "issue-unpatched-critical-vulnerabilities-discove",
+      "target": "vendor-orjson",
+      "relation": "affects_vendor",
+      "label": "affects"
+    },
+    {
+      "id": "e-issue-unpatched-crit-ttp-t1203-uses-ttp",
+      "source": "issue-unpatched-critical-vulnerabilities-discove",
+      "target": "ttp-t1203",
+      "relation": "uses_ttp",
+      "label": "uses TTP"
+    },
+    {
+      "id": "e-issue-unpatched-crit-ctrl-nist-csf-2-0-pr-mitigated-by",
+      "source": "issue-unpatched-critical-vulnerabilities-discove",
+      "target": "ctrl-nist-csf-2-0-pr-ds-02",
+      "relation": "mitigated_by",
+      "label": "mitigated by"
+    },
+    {
+      "id": "e-issue-ai-agentic-sec-tool-scopeguard-mitigated-by",
+      "source": "issue-ai-agentic-security-distracting-autonomous",
+      "target": "tool-scopeguard",
+      "relation": "mitigated_by",
+      "label": "audit via ScopeGuard"
     }
   ]
 }
