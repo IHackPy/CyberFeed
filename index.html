@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=6" />
+  <link rel="stylesheet" href="css/styles.css?v=7" />
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="public/icons/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="public/icons/favicon-16x16.png" />
@@ -39,6 +39,24 @@
               <span class="live-badge"><span class="pulse-dot"></span>THREAT BRAIN MAP</span>
             </div>
             <p class="sync-meta" id="sync-meta">Loading intelligence feed...</p>
+          </div>
+          <div class="mobile-header-actions">
+            <button type="button" id="btn-mobile-theme" class="mobile-icon-btn" aria-label="Switch to light mode" title="Toggle Dark / Light Mode">
+              <svg id="mobile-theme-icon-sun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+              <svg id="mobile-theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            </button>
+            <button type="button" id="btn-mobile-filters" class="mobile-filters-btn" aria-expanded="false" aria-controls="filter-controls-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 6h16M7 12h10M10 18h4" />
+              </svg>
+              <span>Filters</span>
+              <span id="mobile-filters-badge" class="mobile-filters-badge hidden"></span>
+            </button>
           </div>
         </div>
 
@@ -85,24 +103,26 @@
           <button type="button" id="clear-search" class="clear-btn hidden" title="Clear search">&times;</button>
         </div>
 
-        <div class="filter-group" role="group" aria-label="Severity filter">
-          <span class="filter-label">Severity</span>
-          <div class="segmented-pills" id="severity-filters">
-            <button type="button" class="pill active" data-severity="All">All</button>
-            <button type="button" class="pill sev-critical" data-severity="Critical">Critical</button>
-            <button type="button" class="pill sev-high" data-severity="High">High</button>
-            <button type="button" class="pill sev-medium" data-severity="Medium">Medium</button>
-            <button type="button" class="pill sev-info" data-severity="Info">Info</button>
+        <div class="filter-controls-wrap" id="filter-controls-wrap">
+          <div class="filter-group" role="group" aria-label="Severity filter">
+            <span class="filter-label">Severity</span>
+            <div class="segmented-pills" id="severity-filters">
+              <button type="button" class="pill active" data-severity="All">All</button>
+              <button type="button" class="pill sev-critical" data-severity="Critical">Critical</button>
+              <button type="button" class="pill sev-high" data-severity="High">High</button>
+              <button type="button" class="pill sev-medium" data-severity="Medium">Medium</button>
+              <button type="button" class="pill sev-info" data-severity="Info">Info</button>
+            </div>
           </div>
-        </div>
 
-        <div class="filter-group">
-          <label for="date-filter" class="filter-label">Archive</label>
-          <select id="date-filter" class="select-control">
-            <option value="30d">Rolling 30 Days</option>
-            <option value="24h">Last 24 Hours</option>
-            <option value="7d">Last 7 Days</option>
-          </select>
+          <div class="filter-group">
+            <label for="date-filter" class="filter-label">Archive</label>
+            <select id="date-filter" class="select-control">
+              <option value="30d">Rolling 30 Days</option>
+              <option value="24h">Last 24 Hours</option>
+              <option value="7d">Last 7 Days</option>
+            </select>
+          </div>
         </div>
 
         <div class="view-toggle" role="group" aria-label="Graph layout mode">
@@ -312,7 +332,7 @@
               <span class="sg-by-badge">by CyberFeed</span>
               <span class="sg-airgap-badge">100% Client-Side &bull; Zero-Trust</span>
             </div>
-            <p class="sg-subtitle">Zero-Trust AI Agent &amp; MCP Permission Auditor (`mcp.json`, Agent Manifests &amp; OpenAPI)</p>
+            <p class="sg-subtitle">Zero-Trust AI Agent &amp; MCP Permission Auditor (<code>mcp.json</code>, Agent Manifests &amp; OpenAPI)</p>
           </div>
         </div>
         <button type="button" id="btn-close-scopeguard" class="close-drawer-btn" aria-label="Close ScopeGuard modal">&times;</button>
@@ -426,6 +446,6 @@
     </div>
   </div>
 
-  <script src="js/app.js?v=6"></script>
+  <script src="js/app.js?v=7"></script>
 </body>
 </html>

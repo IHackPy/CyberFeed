@@ -70,8 +70,14 @@
 
   const dom = {
     cyContainer: document.getElementById('cy'),
+    topbar: document.querySelector('.topbar'),
     orbitalBackdrop: document.getElementById('orbital-backdrop'),
     syncMeta: document.getElementById('sync-meta'),
+    btnMobileTheme: document.getElementById('btn-mobile-theme'),
+    mobileThemeIconSun: document.getElementById('mobile-theme-icon-sun'),
+    mobileThemeIconMoon: document.getElementById('mobile-theme-icon-moon'),
+    btnMobileFilters: document.getElementById('btn-mobile-filters'),
+    mobileFiltersBadge: document.getElementById('mobile-filters-badge'),
     searchInput: document.getElementById('search-input'),
     clearSearch: document.getElementById('clear-search'),
     severityFilters: document.getElementById('severity-filters'),
@@ -360,9 +366,24 @@
     });
   }
 
+  function isCompactScreen() {
+    return window.innerWidth <= 980;
+  }
+
+  function isPortraitCanvas() {
+    const w = dom.cyContainer?.clientWidth || window.innerWidth;
+    const h = dom.cyContainer?.clientHeight || window.innerHeight;
+    return w < h * 0.95;
+  }
+
+  function getFitPadding() {
+    return isCompactScreen() ? 20 : 46;
+  }
+
   function computeRadialLayout(visibleNodes, visibleEdges) {
     const positions = new Map();
     const labelMeta = new Map();
+    const portrait = isPortraitCanvas();
 
     positions.set('root', { x: 0, y: 0 });
     labelMeta.set('root', { halign: 'center', valign: 'center' });
@@ -380,11 +401,13 @@
     }
 
     const isSingleDomain = state.domainFilter !== 'all' && domainNodes.length === 1;
+    const domainRadiusX = isSingleDomain ? (portrait ? 150 : 220) : (portrait ? 215 : 320);
+    const domainRadiusY = portrait ? 250 : 195;
 
     for (const d of domainNodes) {
       const angle = isSingleDomain ? 0 : (DOMAIN_RADIAL_ANGLES[d.id] ?? 0);
-      const dx = isSingleDomain ? -220 : Math.cos(angle) * 320;
-      const dy = isSingleDomain ? 0 : Math.sin(angle) * 195;
+      const dx = isSingleDomain ? -domainRadiusX : Math.cos(angle) * domainRadiusX;
+      const dy = isSingleDomain ? 0 : Math.sin(angle) * domainRadiusY;
       positions.set(d.id, { x: dx, y: dy });
       labelMeta.set(d.id, { halign: 'center', valign: 'center' });
 
@@ -404,9 +427,14 @@
           const stagger = ringIdx % 2 === 1 && countInThisRing > 1 ? (sectorSpan / (countInThisRing * 2.4)) : 0;
           const issueAngle = angle + frac * sectorSpan + stagger;
 
-          const rx = (isSingleDomain ? 360 : 620) + ringIdx * 240;
-          const ry = (isSingleDomain ? 260 : 385) + ringIdx * 160;
-          const ix = (isSingleDomain ? -120 : 0) + Math.cos(issueAngle) * rx;
+          const baseRx = isSingleDomain ? (portrait ? 255 : 360) : (portrait ? 415 : 620);
+          const stepRx = isSingleDomain ? (portrait ? 165 : 240) : (portrait ? 165 : 240);
+          const baseRy = isSingleDomain ? (portrait ? 260 : 260) : (portrait ? 485 : 385);
+          const stepRy = isSingleDomain ? (portrait ? 155 : 160) : (portrait ? 190 : 160);
+          const rx = baseRx + ringIdx * stepRx;
+          const ry = baseRy + ringIdx * stepRy;
+          const originX = isSingleDomain ? (portrait ? -70 : -120) : 0;
+          const ix = originX + Math.cos(issueAngle) * rx;
           const iy = Math.sin(issueAngle) * ry;
 
           positions.set(issue.id, { x: ix, y: iy });
@@ -434,8 +462,11 @@
       const dAngle = isSingleDomain ? 0 : (DOMAIN_RADIAL_ANGLES[tool.domain] ?? -Math.PI / 3);
       const offsetAngle = tool.id === 'tool-crxvet' ? -0.34 : 0.34;
       const tAngle = dAngle + offsetAngle;
-      const tx = (isSingleDomain ? -120 : 0) + Math.cos(tAngle) * 440;
-      const ty = Math.sin(tAngle) * 265;
+      const toolRx = portrait ? 305 : 440;
+      const toolRy = portrait ? 340 : 265;
+      const originX = isSingleDomain ? (portrait ? -70 : -120) : 0;
+      const tx = originX + Math.cos(tAngle) * toolRx;
+      const ty = Math.sin(tAngle) * toolRy;
       positions.set(tool.id, { x: tx, y: ty });
       labelMeta.set(tool.id, { halign: 'center', valign: 'center' });
     }
@@ -931,12 +962,13 @@
   }
 
   function getLayoutConfig(positions) {
+    const pad = getFitPadding();
     if (state.viewMode === 'radial' || state.viewMode === 'tree') {
       return {
         name: 'preset',
         positions: (node) => positions.get(node.id()),
         fit: true,
-        padding: 46,
+        padding: pad,
         animate: false
       };
     }
@@ -952,7 +984,7 @@
         nodeRepulsion: 7500,
         gravity: 0.3,
         fit: true,
-        padding: 45
+        padding: pad
       };
     }
     return {
@@ -962,7 +994,7 @@
       nodeRepulsion: 8500,
       idealEdgeLength: 110,
       fit: true,
-      padding: 45
+      padding: pad
     };
   }
 
@@ -1012,6 +1044,7 @@
     updateEntityButtonLabel();
 
     dom.orbitalBackdrop.classList.toggle('hidden-rings', state.viewMode !== 'radial');
+    dom.orbitalBackdrop.setAttribute('preserveAspectRatio', isPortraitCanvas() ? 'xMidYMid meet' : 'xMidYMid slice');
 
     const showEmpty = hasActiveFilter && matchingIssues.size === 0 && visibleEntityIds.size === 0;
     dom.emptyState.classList.toggle('hidden', !showEmpty);
@@ -1032,7 +1065,7 @@
       elements,
       style: getCytoscapeStyles(),
       layout: layoutCfg,
-      minZoom: 0.18,
+      minZoom: isCompactScreen() ? 0.14 : 0.18,
       maxZoom: 2.8,
       wheelSensitivity: 0.25
     });
@@ -1389,24 +1422,29 @@
     dom.drawer.classList.remove('closed');
     dom.drawer.setAttribute('aria-hidden', 'false');
 
-    setTimeout(() => {
-      if (!state.cy) return;
-      state.cy.resize();
-      const cyNode = state.cy.getElementById(node.id);
-      if (cyNode && cyNode.length > 0) {
-        state.cy.animate({ center: { eles: cyNode.closedNeighborhood() }, duration: 220 });
-      }
-    }, 220);
+    if (!isCompactScreen()) {
+      setTimeout(() => {
+        if (!state.cy) return;
+        state.cy.resize();
+        const cyNode = state.cy.getElementById(node.id);
+        if (cyNode && cyNode.length > 0) {
+          state.cy.animate({ center: { eles: cyNode.closedNeighborhood() }, duration: 220 });
+        }
+      }, 220);
+    }
   }
 
   function closeDrawer() {
+    const wasOpen = !dom.drawer.classList.contains('closed');
     dom.drawer.classList.add('closed');
     dom.drawer.setAttribute('aria-hidden', 'true');
-    setTimeout(() => {
-      if (!state.cy) return;
-      state.cy.resize();
-      state.cy.animate({ fit: { padding: 46 }, duration: 200 });
-    }, 220);
+    if (wasOpen && !isCompactScreen()) {
+      setTimeout(() => {
+        if (!state.cy) return;
+        state.cy.resize();
+        state.cy.animate({ fit: { padding: getFitPadding() }, duration: 200 });
+      }, 220);
+    }
   }
 
   function setViewMode(mode) {
@@ -1437,8 +1475,15 @@
     dom.domainQuickbar.querySelectorAll('.domain-chip').forEach(c => {
       c.classList.toggle('active', c.dataset.domain === 'all');
     });
+    updateMobileFiltersBadge();
     closeDrawer();
     renderGraph();
+  }
+
+  function updateMobileFiltersBadge() {
+    if (!dom.mobileFiltersBadge) return;
+    const hasFilter = state.severityFilter !== 'All' || state.dateFilter !== '30d';
+    dom.mobileFiltersBadge.classList.toggle('hidden', !hasFilter);
   }
 
   function applyTheme(theme, { reRender = false } = {}) {
@@ -1451,6 +1496,11 @@
       dom.themeIconMoon.classList.toggle('hidden', isLight);
       dom.themeToggleLabel.textContent = isLight ? 'Light' : 'Dark';
       dom.btnThemeToggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+    }
+    if (dom.mobileThemeIconSun && dom.mobileThemeIconMoon && dom.btnMobileTheme) {
+      dom.mobileThemeIconSun.classList.toggle('hidden', !isLight);
+      dom.mobileThemeIconMoon.classList.toggle('hidden', isLight);
+      dom.btnMobileTheme.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
     }
 
     try {
@@ -1473,9 +1523,24 @@
   }
 
   function bindEvents() {
+    const toggleTheme = () => {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark', { reRender: true });
+    };
+
     if (dom.btnThemeToggle) {
-      dom.btnThemeToggle.addEventListener('click', () => {
-        applyTheme(state.theme === 'dark' ? 'light' : 'dark', { reRender: true });
+      dom.btnThemeToggle.addEventListener('click', toggleTheme);
+    }
+    if (dom.btnMobileTheme) {
+      dom.btnMobileTheme.addEventListener('click', toggleTheme);
+    }
+    if (dom.btnMobileFilters && dom.topbar) {
+      dom.btnMobileFilters.addEventListener('click', () => {
+        const isOpen = dom.topbar.classList.toggle('mobile-filters-open');
+        dom.btnMobileFilters.classList.toggle('active', isOpen);
+        dom.btnMobileFilters.setAttribute('aria-expanded', String(isOpen));
+        if (state.cy) {
+          setTimeout(() => state.cy.resize(), 60);
+        }
       });
     }
 
@@ -1488,11 +1553,13 @@
       if (!btn) return;
       state.severityFilter = btn.dataset.severity;
       dom.severityFilters.querySelectorAll('.pill').forEach(p => p.classList.toggle('active', p === btn));
+      updateMobileFiltersBadge();
       renderGraph();
     });
 
     dom.dateFilter.addEventListener('change', (e) => {
       state.dateFilter = e.target.value;
+      updateMobileFiltersBadge();
       renderGraph();
     });
 
@@ -1537,7 +1604,7 @@
 
     dom.btnFit.addEventListener('click', () => {
       if (!state.cy) return;
-      state.cy.fit(undefined, 38);
+      state.cy.fit(undefined, getFitPadding());
     });
 
     dom.btnToggleEntities.addEventListener('click', () => {
@@ -1627,6 +1694,22 @@
         clearHighlight();
         closeDrawer();
       }
+    });
+
+    let resizeTimer = null;
+    let lastPortrait = isPortraitCanvas();
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (!state.cy) return;
+        const nowPortrait = isPortraitCanvas();
+        if (nowPortrait !== lastPortrait && state.viewMode === 'radial') {
+          lastPortrait = nowPortrait;
+          renderGraph();
+        } else {
+          state.cy.resize();
+        }
+      }, 220);
     });
   }
 
