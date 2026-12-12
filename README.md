@@ -22,6 +22,7 @@ CyberFeed serves as the unified umbrella for three complementary open-source sec
 | **Threat Brain Map** | Daily AI-classified threat intelligence graph across 6 core cybersecurity domains | https://ihackpy.github.io/CyberFeed/ | https://github.com/IHackPy/CyberFeed |
 | **ScopeGuard *by CyberFeed*** | Zero-trust, 100% client-side AI Agent & MCP Permission Auditor (`mcp.json`, Agent manifests, OpenAPI) | https://ihackpy.github.io/ScopeGuard/ | https://github.com/IHackPy/ScopeGuard |
 | **CyberFeed CRXVet** | Zero-paid-API, 100% client-side Browser Extension Security & Privacy Auditor (`.crx`, `.zip`, OSV.dev CVEs) | https://ihackpy.github.io/CyberFeedCRXVet/ | https://github.com/IHackPy/CyberFeedCRXVet |
+| **Exposure Explorer** | Live Organization, Port, and IPv4 Shodan exposure radar correlated with Brain Map threats (`0` query credits) | https://ihackpy.github.io/CyberFeed/ | [workers/](workers/) |
 
 Inside the CyberFeed UI, **ScopeGuard** and **CRXVet** are integrated via:
 1. **Header Suite Switcher (`CyberFeed Suite`)**: One-click overview modals & launchers for ScopeGuard and CRXVet right from the command bar.
@@ -115,6 +116,7 @@ The workflow [.github/workflows/daily-update.yml](.github/workflows/daily-update
 1. **Secrets** (**Settings → Secrets and variables → Actions**):
    - `GEMINI_API_KEY` *(required)* — Your Google Gemini API key.
    - `NVD_API_KEY` *(optional)* — Increases NVD API v2.0 rate limits.
+   - `SHODAN_API_KEY` *(optional)* — Enriches daily Brain Map vendors, issues, and watched ports via `/shodan/host/count` (`0` query credits). See [workers/README.md](workers/README.md) to deploy the companion Cloudflare Worker for live in-browser Org/Port lookups.
 2. **GitHub Pages** (**Settings → Pages**):
    - Source: **Deploy from a branch** → **`main`** → **`/ (root)`**.
 

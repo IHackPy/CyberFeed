@@ -1,0 +1,6 @@
+name = "cyberfeed-shodan-proxy"
+main = "shodan-count-worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://ihackpy.github.io"

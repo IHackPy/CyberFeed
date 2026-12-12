@@ -3,6 +3,19 @@
 
   const DATA_URL = 'public/data/brain-map.json';
   const THEME_STORAGE_KEY = 'cyberfeed-theme';
+  const SHODAN_WORKER_STORAGE_KEY = 'cyberfeed-shodan-worker-url';
+  const DEFAULT_SHODAN_WORKER_URL = 'https://cyberfeed-shodan-proxy.ihackpy.workers.dev';
+
+  const DEFAULT_WATCHED_PORTS = [
+    { port: '11434', label: 'Ollama AI API', query: 'port:11434' },
+    { port: '3389', label: 'RDP Remote Desktop', query: 'port:3389' },
+    { port: '6379', label: 'Redis Cache', query: 'port:6379' },
+    { port: '445', label: 'SMB File Share', query: 'port:445' },
+    { port: '22', label: 'OpenSSH / SSH', query: 'port:22' },
+    { port: '443', label: 'HTTPS / TLS', query: 'port:443' },
+    { port: '8080', label: 'Web Proxy / Admin', query: 'port:8080' },
+    { port: '27017', label: 'MongoDB', query: 'port:27017' }
+  ];
 
   const DOMAIN_COLORS = {
     dark: {
@@ -65,7 +78,8 @@
     searchQuery: '',
     collapsedDomains: new Set(),
     collapsedIssues: new Set(),
-    selectedNodeId: null
+    selectedNodeId: null,
+    expMode: 'org'
   };
 
   const dom = {
@@ -115,6 +129,8 @@
     drawerActionsBar: document.getElementById('drawer-actions-bar'),
     sectionCvss: document.getElementById('section-cvss'),
     drawerCvss: document.getElementById('drawer-cvss'),
+    sectionExposure: document.getElementById('section-exposure'),
+    drawerExposure: document.getElementById('drawer-exposure'),
     drawerSummary: document.getElementById('drawer-summary'),
     sectionCves: document.getElementById('section-cves'),
     drawerCves: document.getElementById('drawer-cves'),
@@ -140,7 +156,29 @@
     btnCloseCrxVet: document.getElementById('btn-close-crxvet'),
     crxModal: document.getElementById('crxvet-modal'),
     crxModalBackdrop: document.getElementById('crx-modal-backdrop'),
-    btnFocusEndpointDomain: document.getElementById('btn-focus-endpoint-domain')
+    btnFocusEndpointDomain: document.getElementById('btn-focus-endpoint-domain'),
+    btnOpenExposure: document.getElementById('btn-open-exposure'),
+    btnCloseExposure: document.getElementById('btn-close-exposure'),
+    btnCloseExposureFooter: document.getElementById('btn-close-exposure-footer'),
+    expModal: document.getElementById('exposure-modal'),
+    expModalBackdrop: document.getElementById('exp-modal-backdrop'),
+    expModeTabs: document.getElementById('exp-mode-tabs'),
+    expSearchForm: document.getElementById('exp-search-form'),
+    expQueryInput: document.getElementById('exp-query-input'),
+    expCountryInput: document.getElementById('exp-country-input'),
+    expPresets: document.getElementById('exp-presets'),
+    expProxyDot: document.getElementById('exp-proxy-dot'),
+    expProxyStatusText: document.getElementById('exp-proxy-status-text'),
+    btnToggleProxyConfig: document.getElementById('btn-toggle-proxy-config'),
+    expProxyConfig: document.getElementById('exp-proxy-config'),
+    expWorkerUrlInput: document.getElementById('exp-worker-url-input'),
+    btnSaveWorkerUrl: document.getElementById('btn-save-worker-url'),
+    btnClearWorkerUrl: document.getElementById('btn-clear-worker-url'),
+    expProxyTestMsg: document.getElementById('exp-proxy-test-msg'),
+    expResults: document.getElementById('exp-results'),
+    expWatchlistGrid: document.getElementById('exp-watchlist-grid'),
+    expWatchlistMeta: document.getElementById('exp-watchlist-meta'),
+    expShodanExternalLink: document.getElementById('exp-shodan-external-link')
   };
 
   function registerCytoscapePlugins() {
@@ -1312,6 +1350,8 @@
       dom.drawerCvss.appendChild(createEl('div', 'cvss-vector', 'N/A — Advisory / Policy / Entity Node (No numeric CVSS score assigned)'));
     }
 
+    renderDrawerExposure(node);
+
     dom.drawerSummary.textContent = node.summary || 'No summary provided.';
 
     const cves = node.cve_ids || [];
@@ -1432,6 +1472,503 @@
         }
       }, 220);
     }
+  }
+
+  function getShodanWorkerUrl() {
+    let raw = DEFAULT_SHODAN_WORKER_URL;
+    try {
+      const saved = localStorage.getItem(SHODAN_WORKER_STORAGE_KEY);
+      if (saved && saved.trim()) raw = saved.trim();
+    } catch (_) { /* ignore storage errors */ }
+    if (!raw) return '';
+    try {
+      const parsed = new URL(raw);
+      if (parsed.protocol === 'https:' || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(raw)) {
+        return raw.replace(/\/+$/, '');
+      }
+    } catch (_) { /* invalid URL */ }
+    return '';
+  }
+
+  function formatExposureCount(num) {
+    return Number(num || 0).toLocaleString();
+  }
+
+  function renderDrawerExposure(node) {
+    if (!dom.sectionExposure || !dom.drawerExposure) return;
+    dom.drawerExposure.innerHTML = '';
+
+    const exp = node.shodan_exposure;
+    const isInspectable = Boolean(exp) || node.node_type === 'vendor' || node.node_type === 'issue';
+    dom.sectionExposure.classList.toggle('hidden', !isInspectable);
+    if (!isInspectable) return;
+
+    if (exp && typeof exp.total === 'number') {
+      const countRow = createEl('div', 'exposure-count-row');
+      countRow.appendChild(createEl('span', 'exposure-count-num', `${formatExposureCount(exp.total)} hosts`));
+      countRow.appendChild(createEl('span', 'exposure-submeta', `Query: ${exp.query || 'N/A'}`));
+      dom.drawerExposure.appendChild(countRow);
+
+      const miniGrid = createEl('div', 'exposure-mini-grid');
+      for (const c of (exp.countries || []).slice(0, 4)) {
+        miniGrid.appendChild(createEl('span', 'chip mono', `${c.name}: ${formatExposureCount(c.count)}`));
+      }
+      for (const p of (exp.ports || []).slice(0, 3)) {
+        miniGrid.appendChild(createEl('span', 'chip mono', `:${p.name}`));
+      }
+      if (miniGrid.childElementCount > 0) {
+        dom.drawerExposure.appendChild(miniGrid);
+      }
+      dom.drawerExposure.appendChild(
+        createEl('div', 'exposure-submeta', `Aggregate Shodan count (0 host IPs exposed)`)
+      );
+    } else {
+      dom.drawerExposure.appendChild(
+        createEl(
+          'div',
+          'exposure-submeta',
+          'Look up live Organization, Port, or Product exposure for this technology in Exposure Explorer.'
+        )
+      );
+    }
+
+    const cleanTerm = (node.label || '').replace(/^(Vendor|Tech):\s*/i, '').trim();
+    const fallbackTerm = (node.affected_tech && node.affected_tech[0]) || cleanTerm;
+    const presetQuery = exp?.query || (fallbackTerm ? `product:"${fallbackTerm.replace(/["\\]/g, '')}"` : '');
+
+    const actionBtn = createEl('button', 'drawer-action-btn', 'Inspect Exposure in Explorer');
+    actionBtn.type = 'button';
+    actionBtn.addEventListener('click', () => {
+      openExposureModal('query', presetQuery);
+    });
+    dom.drawerExposure.appendChild(actionBtn);
+  }
+
+  function updateProxyStatusUI() {
+    if (!dom.expProxyDot || !dom.expProxyStatusText) return;
+    const workerUrl = getShodanWorkerUrl();
+    dom.expProxyDot.classList.toggle('connected', Boolean(workerUrl));
+    if (workerUrl) {
+      dom.expProxyStatusText.textContent = 'Live Exposure Engine active • In-page Org, Port & IP Address lookups ready';
+      if (dom.expWorkerUrlInput) dom.expWorkerUrlInput.value = workerUrl;
+    } else {
+      dom.expProxyStatusText.textContent = 'IP Address & Watchlist active • Org & Port queries open directly in Shodan';
+    }
+  }
+
+  function setExposureMode(mode) {
+    state.expMode = ['org', 'port', 'ip', 'query'].includes(mode) ? mode : 'org';
+    if (dom.expModeTabs) {
+      dom.expModeTabs.querySelectorAll('.exp-tab').forEach(tab => {
+        const active = tab.dataset.mode === state.expMode;
+        tab.classList.toggle('active', active);
+        tab.setAttribute('aria-selected', String(active));
+      });
+    }
+    const placeholders = {
+      org: 'e.g., Cloudflare, Microsoft, OVH...',
+      port: 'e.g., 11434 (Ollama), 3389 (RDP), 6379 (Redis)...',
+      ip: 'e.g., 1.1.1.1 or 8.8.8.8...',
+      query: 'e.g., product:"OpenSSH" or http.title:"Open WebUI"'
+    };
+    if (dom.expQueryInput) {
+      dom.expQueryInput.placeholder = placeholders[state.expMode];
+    }
+    if (dom.expCountryInput) {
+      dom.expCountryInput.classList.toggle('hidden', state.expMode === 'ip');
+    }
+  }
+
+  function buildShodanSearchQuery(mode, rawValue, countryRaw) {
+    const val = (rawValue || '').trim();
+    const country = (countryRaw || '').trim().toUpperCase().replace(/[^A-Z]/g, '');
+    if (!val) return '';
+
+    let q = '';
+    if (mode === 'org') {
+      const cleanOrg = val.replace(/^org:/i, '').replace(/["\\]/g, '').trim();
+      q = /\s/.test(cleanOrg) ? `org:"${cleanOrg}"` : `org:${cleanOrg}`;
+    } else if (mode === 'port') {
+      const digits = val.replace(/\D/g, '');
+      if (!digits) return '';
+      q = `port:${digits}`;
+    } else if (mode === 'ip') {
+      return val;
+    } else {
+      q = val;
+    }
+
+    if (country && country.length === 2 && !/\bcountry:/i.test(q)) {
+      q += ` country:${country}`;
+    }
+    return q;
+  }
+
+  function findCorrelatedBrainMapNodes(terms) {
+    const stopwords = new Set(['server', 'client', 'cloud', 'system', 'systems', 'service', 'software', 'http', 'https', 'port']);
+    const cleanTerms = [];
+    for (const raw of terms || []) {
+      const str = String(raw || '').trim();
+      if (!str || /^\d+$/.test(str)) continue;
+      if (/^cpe:/i.test(str)) {
+        const parts = str.replace(/^cpe:(?:2\.3:)?[aho]:/i, '').split(':').slice(0, 2);
+        for (const p of parts) {
+          const cleanP = p.replace(/[_-]+/g, ' ').trim().toLowerCase();
+          if (cleanP.length >= 3 && !stopwords.has(cleanP)) cleanTerms.push(cleanP);
+        }
+        continue;
+      }
+      const stripped = str
+        .replace(/\b(?:org|product|http\.title|country|port|net|asn):/gi, ' ')
+        .replace(/["'()]/g, ' ')
+        .trim()
+        .toLowerCase();
+      if (stripped.length >= 3 && !/^\d+$/.test(stripped)) cleanTerms.push(stripped);
+      for (const token of stripped.split(/\s+/)) {
+        if (token.length >= 4 && !/^\d+$/.test(token) && !stopwords.has(token)) {
+          cleanTerms.push(token);
+        }
+      }
+    }
+    const uniqueTerms = [...new Set(cleanTerms)];
+    if (!uniqueTerms.length) return [];
+
+    const nodes = (state.raw?.nodes || []).filter(n => n.node_type === 'issue' || n.node_type === 'vendor');
+    const matches = [];
+    for (const node of nodes) {
+      const haystack = `${node.id} ${node.label} ${node.summary || ''} ${(node.cve_ids || []).join(' ')} ${(node.affected_tech || []).join(' ')}`.toLowerCase();
+      if (uniqueTerms.some(term => haystack.includes(term))) {
+        matches.push(node);
+      }
+      if (matches.length >= 8) break;
+    }
+    return matches;
+  }
+
+  function renderCorrelatedNodesCard(container, terms) {
+    const matches = findCorrelatedBrainMapNodes(terms);
+    const card = createEl('div', 'exp-facet-card');
+    card.appendChild(createEl('h4', null, `Correlated Brain Map Intelligence (${matches.length})`));
+
+    if (matches.length === 0) {
+      card.appendChild(createEl('span', 'exposure-submeta', 'No matching advisories in the current 30-day archive.'));
+      container.appendChild(card);
+      return;
+    }
+
+    const list = createEl('div', 'exp-chip-row');
+    for (const node of matches) {
+      const btn = createEl('button', 'exp-facet-btn', node.label.length > 46 ? `${node.label.slice(0, 44)}...` : node.label);
+      btn.type = 'button';
+      btn.addEventListener('click', () => {
+        closeExposureModal();
+        if (state.cy && state.cy.getElementById(node.id).length === 0) {
+          state.domainFilter = 'all';
+          state.collapsedDomains.delete(node.domain);
+          state.entityMode = 'all';
+          renderGraph();
+        }
+        selectNode(node.id);
+      });
+      list.appendChild(btn);
+    }
+    card.appendChild(list);
+    container.appendChild(card);
+  }
+
+  function renderWatchlistGrid() {
+    if (!dom.expWatchlistGrid) return;
+    dom.expWatchlistGrid.innerHTML = '';
+
+    const snapshot = state.raw?.meta?.shodan_snapshot;
+    const snapshotMap = new Map((snapshot?.ports || []).map(p => [String(p.port), p]));
+
+    if (dom.expWatchlistMeta) {
+      dom.expWatchlistMeta.textContent = snapshot?.updated_at
+        ? `Updated ${formatTimestamp(snapshot.updated_at)} • Click any port to inspect`
+        : 'Click any port to inspect exposure & matching threats';
+    }
+
+    for (const item of DEFAULT_WATCHED_PORTS) {
+      const live = snapshotMap.get(item.port);
+      const card = createEl('button', 'exp-port-card');
+      card.type = 'button';
+      card.appendChild(createEl('span', 'exp-port-num', `Port ${item.port}`));
+      card.appendChild(createEl('span', 'exp-port-label', live?.label || item.label));
+      card.appendChild(
+        createEl(
+          'span',
+          'exp-port-count',
+          live && typeof live.total === 'number' ? `${formatExposureCount(live.total)} hosts` : 'Check live / Shodan'
+        )
+      );
+      card.addEventListener('click', () => {
+        setExposureMode('port');
+        if (dom.expQueryInput) dom.expQueryInput.value = item.port;
+        runExposureLookup();
+      });
+      dom.expWatchlistGrid.appendChild(card);
+    }
+  }
+
+  function renderFacetCard(parent, title, buckets, onClickPivot) {
+    if (!Array.isArray(buckets) || buckets.length === 0) return;
+    const card = createEl('div', 'exp-facet-card');
+    card.appendChild(createEl('h4', null, title));
+    const row = createEl('div', 'exp-chip-row');
+    for (const b of buckets.slice(0, 8)) {
+      const val = b.value ?? b.name;
+      const cnt = b.count;
+      if (val === undefined || val === null) continue;
+      const btn = createEl('button', 'exp-facet-btn');
+      btn.type = 'button';
+      btn.appendChild(document.createTextNode(String(val)));
+      if (typeof cnt === 'number') {
+        btn.appendChild(createEl('span', 'exp-facet-cnt', formatExposureCount(cnt)));
+      }
+      if (onClickPivot) {
+        btn.addEventListener('click', () => onClickPivot(String(val)));
+      }
+      row.appendChild(btn);
+    }
+    card.appendChild(row);
+    parent.appendChild(card);
+  }
+
+  async function runExposureLookup() {
+    if (!dom.expResults || !dom.expQueryInput) return;
+    const rawVal = dom.expQueryInput.value.trim();
+    if (!rawVal) {
+      dom.expResults.classList.remove('hidden');
+      dom.expResults.innerHTML = '';
+      dom.expResults.appendChild(createEl('p', 'exposure-submeta', 'Enter an Organization, Port, IPv4 address, or Shodan query to inspect exposure.'));
+      return;
+    }
+
+    const mode = state.expMode;
+    dom.expResults.classList.remove('hidden');
+    dom.expResults.innerHTML = '';
+    dom.expResults.appendChild(createEl('p', 'exposure-submeta', 'Querying exposure telemetry...'));
+
+    // Mode 1: Free keyless IPv4 lookup via Shodan InternetDB
+    if (mode === 'ip') {
+      const ipMatch = rawVal.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+      const validIp = ipMatch && ipMatch.slice(1).every(oct => Number(oct) >= 0 && Number(oct) <= 255);
+      if (!validIp) {
+        dom.expResults.innerHTML = '';
+        dom.expResults.appendChild(createEl('p', 'exposure-submeta', 'Please enter a valid IPv4 address (for example: 1.1.1.1).'));
+        return;
+      }
+
+      if (dom.expShodanExternalLink) {
+        dom.expShodanExternalLink.href = `https://www.shodan.io/host/${encodeURIComponent(rawVal)}`;
+      }
+
+      try {
+        const resp = await fetch(`https://internetdb.shodan.io/${encodeURIComponent(rawVal)}`);
+        dom.expResults.innerHTML = '';
+        if (resp.status === 404) {
+          dom.expResults.appendChild(createEl('div', 'exp-result-total', '0 indexed ports'));
+          dom.expResults.appendChild(createEl('p', 'exposure-submeta', `No open ports or vulnerabilities currently recorded for ${rawVal} in Shodan InternetDB.`));
+          return;
+        }
+        if (!resp.ok) {
+          throw new Error(`InternetDB HTTP ${resp.status}`);
+        }
+        const data = await resp.json();
+        const ports = data.ports || [];
+        const vulns = data.vulns || [];
+        const cpes = data.cpes || [];
+        const hostnames = data.hostnames || [];
+        const tags = data.tags || [];
+
+        const hero = createEl('div', 'exp-result-hero');
+        const heroLeft = createEl('div');
+        heroLeft.appendChild(createEl('div', 'exp-result-total', `${ports.length} Open Ports • ${vulns.length} CVEs`));
+        heroLeft.appendChild(createEl('div', 'exp-result-query', `IPv4: ${data.ip || rawVal}${hostnames.length ? ` • ${hostnames.slice(0, 2).join(', ')}` : ''}`));
+        hero.appendChild(heroLeft);
+        if (tags.length) {
+          const tagWrap = createEl('div', 'exp-chip-row');
+          for (const t of tags) tagWrap.appendChild(createEl('span', 'badge badge-type', t));
+          hero.appendChild(tagWrap);
+        }
+        dom.expResults.appendChild(hero);
+
+        const grid = createEl('div', 'exp-facets-grid');
+        renderFacetCard(
+          grid,
+          'Open Ports (Click to check global count)',
+          ports.map(p => ({ value: p })),
+          (portVal) => {
+            setExposureMode('port');
+            dom.expQueryInput.value = portVal;
+            runExposureLookup();
+          }
+        );
+
+        const cveCard = createEl('div', 'exp-facet-card');
+        cveCard.appendChild(createEl('h4', null, `Known CVEs (${vulns.length})`));
+        const cveRow = createEl('div', 'exp-chip-row');
+        if (vulns.length === 0) {
+          cveRow.appendChild(createEl('span', 'exposure-submeta', 'None reported by InternetDB.'));
+        } else {
+          for (const cve of vulns.slice(0, 14)) {
+            const a = createEl('a', 'chip mono cve-link', cve);
+            a.href = `https://nvd.nist.gov/vuln/detail/${encodeURIComponent(cve)}`;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            cveRow.appendChild(a);
+          }
+        }
+        cveCard.appendChild(cveRow);
+        grid.appendChild(cveCard);
+
+        if (cpes.length) {
+          renderFacetCard(grid, 'Detected Software CPEs', cpes.slice(0, 8).map(c => ({ value: c })), null);
+        }
+        dom.expResults.appendChild(grid);
+
+        renderCorrelatedNodesCard(dom.expResults, [...vulns, ...cpes]);
+      } catch (err) {
+        dom.expResults.innerHTML = '';
+        dom.expResults.appendChild(createEl('p', 'exposure-submeta', `Failed to query Shodan InternetDB: ${err.message}`));
+      }
+      return;
+    }
+
+    // Mode 2: Organization / Port / Custom Query via Worker Proxy (0 credits) + Pre-indexed Fallback
+    const query = buildShodanSearchQuery(mode, rawVal, dom.expCountryInput?.value);
+    if (!query) {
+      dom.expResults.innerHTML = '';
+      dom.expResults.appendChild(createEl('p', 'exposure-submeta', 'Enter a valid organization name, numeric port, or Shodan filter query.'));
+      return;
+    }
+
+    if (dom.expShodanExternalLink) {
+      dom.expShodanExternalLink.href = `https://www.shodan.io/search?query=${encodeURIComponent(query)}`;
+    }
+
+    const workerUrl = getShodanWorkerUrl();
+    const snapshotPort = mode === 'port'
+      ? (state.raw?.meta?.shodan_snapshot?.ports || []).find(p => String(p.port) === rawVal.replace(/\D/g, ''))
+      : null;
+
+    if (!workerUrl) {
+      dom.expResults.innerHTML = '';
+      const hero = createEl('div', 'exp-result-hero');
+      const heroLeft = createEl('div');
+      if (snapshotPort) {
+        heroLeft.appendChild(createEl('div', 'exp-result-total', `${formatExposureCount(snapshotPort.total)} exposed hosts (Daily Snapshot)`));
+      } else {
+        heroLeft.appendChild(createEl('div', 'exp-result-total', 'Ready to Inspect on Shodan'));
+      }
+      heroLeft.appendChild(createEl('div', 'exp-result-query', `Shodan Query: ${query}`));
+      hero.appendChild(heroLeft);
+      const extBtn = createEl('a', 'sg-primary-btn', 'Open Live Results in Shodan ↗');
+      extBtn.href = `https://www.shodan.io/search?query=${encodeURIComponent(query)}`;
+      extBtn.target = '_blank';
+      extBtn.rel = 'noopener noreferrer';
+      hero.appendChild(extBtn);
+      dom.expResults.appendChild(hero);
+
+      if (snapshotPort) {
+        const grid = createEl('div', 'exp-facets-grid');
+        renderFacetCard(grid, 'Top Organizations (Snapshot)', snapshotPort.orgs || [], (orgName) => {
+          setExposureMode('org');
+          dom.expQueryInput.value = orgName;
+          runExposureLookup();
+        });
+        renderFacetCard(grid, 'Top Countries (Snapshot)', snapshotPort.countries || [], null);
+        dom.expResults.appendChild(grid);
+      } else {
+        dom.expResults.appendChild(
+          createEl(
+            'p',
+            'exposure-submeta',
+            'Matching Brain Map advisories are shown below. Click "Open Live Results in Shodan ↗" to view exposed hosts directly on Shodan.'
+          )
+        );
+      }
+
+      const pivotTerms = [rawVal, snapshotPort?.label, mode === 'port' ? `port ${rawVal}` : ''].filter(Boolean);
+      renderCorrelatedNodesCard(dom.expResults, pivotTerms);
+      return;
+    }
+
+    try {
+      const resp = await fetch(`${workerUrl}/count?q=${encodeURIComponent(query)}&facets=org:8,port:8,country:8,product:8`);
+      const data = await resp.json();
+      if (!resp.ok) {
+        throw new Error(data.error || `Worker HTTP ${resp.status}`);
+      }
+
+      dom.expResults.innerHTML = '';
+      const hero = createEl('div', 'exp-result-hero');
+      const heroLeft = createEl('div');
+      heroLeft.appendChild(createEl('div', 'exp-result-total', `${formatExposureCount(data.total)} exposed hosts`));
+      heroLeft.appendChild(createEl('div', 'exp-result-query', `Query: ${data.query || query} • Aggregate count (0 Shodan credits)`));
+      hero.appendChild(heroLeft);
+
+      const extBtn = createEl('a', 'sg-secondary-btn', 'Inspect Hosts on Shodan ↗');
+      extBtn.href = `https://www.shodan.io/search?query=${encodeURIComponent(query)}`;
+      extBtn.target = '_blank';
+      extBtn.rel = 'noopener noreferrer';
+      hero.appendChild(extBtn);
+      dom.expResults.appendChild(hero);
+
+      const facets = data.facets || {};
+      const grid = createEl('div', 'exp-facets-grid');
+      renderFacetCard(grid, 'Top Organizations / ASNs', facets.org || [], (orgName) => {
+        setExposureMode('org');
+        dom.expQueryInput.value = orgName;
+        runExposureLookup();
+      });
+      renderFacetCard(grid, 'Top Open Ports', facets.port || [], (portVal) => {
+        setExposureMode('port');
+        dom.expQueryInput.value = portVal;
+        runExposureLookup();
+      });
+      renderFacetCard(grid, 'Top Countries', facets.country || [], (cVal) => {
+        if (dom.expCountryInput) dom.expCountryInput.value = cVal;
+        runExposureLookup();
+      });
+      renderFacetCard(grid, 'Top Detected Products', facets.product || [], (prodVal) => {
+        setExposureMode('query');
+        dom.expQueryInput.value = `product:"${prodVal.replace(/["\\]/g, '')}"`;
+        runExposureLookup();
+      });
+      if (grid.childElementCount > 0) {
+        dom.expResults.appendChild(grid);
+      }
+
+      const facetTerms = [
+        rawVal,
+        ...(facets.product || []).slice(0, 4).map(p => p.value),
+        ...(facets.org || []).slice(0, 2).map(o => o.value)
+      ];
+      renderCorrelatedNodesCard(dom.expResults, facetTerms);
+    } catch (err) {
+      dom.expResults.innerHTML = '';
+      dom.expResults.appendChild(createEl('p', 'exposure-submeta', `Shodan Worker lookup error: ${err.message}`));
+    }
+  }
+
+  function openExposureModal(presetMode = null, presetValue = '') {
+    if (!dom.expModal) return;
+    updateProxyStatusUI();
+    renderWatchlistGrid();
+    if (presetMode) {
+      setExposureMode(presetMode);
+    }
+    if (presetValue && dom.expQueryInput) {
+      dom.expQueryInput.value = presetValue;
+      runExposureLookup();
+    }
+    dom.expModal.classList.remove('hidden');
+  }
+
+  function closeExposureModal() {
+    if (dom.expModal) dom.expModal.classList.add('hidden');
   }
 
   function closeDrawer() {
@@ -1684,13 +2221,94 @@
       });
     }
 
+    if (dom.btnOpenExposure) dom.btnOpenExposure.addEventListener('click', () => openExposureModal());
+    if (dom.btnCloseExposure) dom.btnCloseExposure.addEventListener('click', closeExposureModal);
+    if (dom.btnCloseExposureFooter) dom.btnCloseExposureFooter.addEventListener('click', closeExposureModal);
+    if (dom.expModalBackdrop) dom.expModalBackdrop.addEventListener('click', closeExposureModal);
+
+    if (dom.expModeTabs) {
+      dom.expModeTabs.addEventListener('click', (e) => {
+        const tab = e.target.closest('.exp-tab');
+        if (!tab) return;
+        setExposureMode(tab.dataset.mode);
+      });
+    }
+
+    if (dom.expSearchForm) {
+      dom.expSearchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        runExposureLookup();
+      });
+    }
+
+    if (dom.expPresets) {
+      dom.expPresets.addEventListener('click', (e) => {
+        const chip = e.target.closest('.exp-preset-chip');
+        if (!chip) return;
+        openExposureModal(chip.dataset.mode, chip.dataset.value);
+      });
+    }
+
+    if (dom.btnToggleProxyConfig && dom.expProxyConfig) {
+      dom.btnToggleProxyConfig.addEventListener('click', () => {
+        dom.expProxyConfig.classList.toggle('hidden');
+      });
+    }
+
+    if (dom.btnSaveWorkerUrl && dom.expWorkerUrlInput) {
+      dom.btnSaveWorkerUrl.addEventListener('click', async () => {
+        const raw = dom.expWorkerUrlInput.value.trim().replace(/\/+$/, '');
+        if (!raw) {
+          if (dom.expProxyTestMsg) dom.expProxyTestMsg.textContent = 'Enter your Cloudflare Worker URL first.';
+          return;
+        }
+        try {
+          new URL(raw);
+        } catch (_) {
+          if (dom.expProxyTestMsg) dom.expProxyTestMsg.textContent = 'Invalid URL format (must start with https://).';
+          return;
+        }
+        try {
+          localStorage.setItem(SHODAN_WORKER_STORAGE_KEY, raw);
+        } catch (_) { /* ignore */ }
+        updateProxyStatusUI();
+        if (dom.expProxyTestMsg) dom.expProxyTestMsg.textContent = 'Testing /health endpoint...';
+        try {
+          const resp = await fetch(`${raw}/health`);
+          const data = await resp.json();
+          if (resp.ok && data.ok) {
+            dom.expProxyTestMsg.textContent = data.configured
+              ? 'Connected! SHODAN_API_KEY secret is active on your Worker.'
+              : 'Worker reachable, but SHODAN_API_KEY secret is missing in Cloudflare.';
+          } else {
+            dom.expProxyTestMsg.textContent = `Worker returned HTTP ${resp.status}.`;
+          }
+        } catch (err) {
+          dom.expProxyTestMsg.textContent = `Health check failed: ${err.message}`;
+        }
+      });
+    }
+
+    if (dom.btnClearWorkerUrl) {
+      dom.btnClearWorkerUrl.addEventListener('click', () => {
+        try {
+          localStorage.removeItem(SHODAN_WORKER_STORAGE_KEY);
+        } catch (_) { /* ignore */ }
+        if (dom.expWorkerUrlInput) dom.expWorkerUrlInput.value = '';
+        if (dom.expProxyTestMsg) dom.expProxyTestMsg.textContent = 'Saved Worker URL cleared.';
+        updateProxyStatusUI();
+      });
+    }
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === '/' && document.activeElement !== dom.searchInput) {
+      const activeTag = document.activeElement?.tagName;
+      if (e.key === '/' && activeTag !== 'INPUT' && activeTag !== 'TEXTAREA' && activeTag !== 'SELECT') {
         e.preventDefault();
         dom.searchInput.focus();
       } else if (e.key === 'Escape') {
         closeScopeGuardModal();
         closeCrxVetModal();
+        closeExposureModal();
         clearHighlight();
         closeDrawer();
       }

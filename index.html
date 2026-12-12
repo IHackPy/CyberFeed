@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=8" />
+  <link rel="stylesheet" href="css/styles.css?v=11" />
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="public/icons/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="public/icons/favicon-16x16.png" />
@@ -82,6 +82,15 @@
               </svg>
               <span>CRXVet</span>
               <span class="suite-tag">Extension Auditor</span>
+            </button>
+            <button type="button" id="btn-open-exposure" class="suite-pill suite-pill-action" title="Open Exposure Explorer — Look up internet-exposed Organizations, Ports, and IPs via Shodan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="3" />
+                <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
+              </svg>
+              <span>Exposure</span>
+              <span class="suite-tag">Org &amp; Port</span>
             </button>
           </div>
         </nav>
@@ -262,6 +271,11 @@
           <section class="drawer-section" id="section-cvss">
             <h3>CVSS Risk Telemetry</h3>
             <div class="cvss-card" id="drawer-cvss"></div>
+          </section>
+
+          <section class="drawer-section hidden" id="section-exposure">
+            <h3>Internet Exposure (Shodan)</h3>
+            <div class="exposure-drawer-card" id="drawer-exposure"></div>
           </section>
 
           <section class="drawer-section">
@@ -446,6 +460,114 @@
     </div>
   </div>
 
-  <script src="js/app.js?v=7"></script>
+  <!-- CyberFeed Exposure Explorer Modal (Shodan Count Worker + InternetDB) -->
+  <div id="exposure-modal" class="suite-modal hidden" role="dialog" aria-modal="true" aria-labelledby="exp-modal-title">
+    <div class="suite-modal-backdrop" id="exp-modal-backdrop"></div>
+    <div class="suite-modal-card exp-modal-card">
+      <div class="suite-modal-header">
+        <div class="sg-brand">
+          <div class="sg-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="3" />
+              <path d="M12 3v3M12 18v3M3 12h3M18 12h3" />
+            </svg>
+          </div>
+          <div>
+            <div class="sg-title-row">
+              <h2 id="exp-modal-title">Exposure Explorer</h2>
+              <span class="sg-by-badge">by CyberFeed</span>
+              <span class="sg-airgap-badge">IP &bull; Org &bull; Port Radar</span>
+            </div>
+            <p class="sg-subtitle">Look up open ports and CVEs on any IP address, or inspect exposed Organizations and Ports correlated with CyberFeed&rsquo;s Threat Brain Map.</p>
+          </div>
+        </div>
+        <button type="button" id="btn-close-exposure" class="close-drawer-btn" aria-label="Close Exposure Explorer modal">&times;</button>
+      </div>
+
+      <div class="suite-modal-body">
+        <!-- Lookup Mode Tabs -->
+        <div class="exp-tabs" id="exp-mode-tabs" role="tablist" aria-label="Exposure lookup mode">
+          <button type="button" class="exp-tab active" data-mode="org" role="tab" aria-selected="true">Organization</button>
+          <button type="button" class="exp-tab" data-mode="port" role="tab" aria-selected="false">Port</button>
+          <button type="button" class="exp-tab" data-mode="ip" role="tab" aria-selected="false">IP Address</button>
+          <button type="button" class="exp-tab" data-mode="query" role="tab" aria-selected="false">Custom Query</button>
+        </div>
+
+        <!-- Search Form -->
+        <form id="exp-search-form" class="exp-form">
+          <input
+            type="text"
+            id="exp-query-input"
+            class="exp-input"
+            placeholder="e.g., Cloudflare, Microsoft, OVH..."
+            autocomplete="off"
+          />
+          <input
+            type="text"
+            id="exp-country-input"
+            class="exp-country-input"
+            placeholder="Country (US)"
+            maxlength="2"
+            title="Optional 2-letter ISO country code"
+            autocomplete="off"
+          />
+          <button type="submit" id="exp-submit-btn" class="sg-primary-btn">Check Exposure</button>
+        </form>
+
+        <!-- Quick Presets -->
+        <div class="exp-presets" id="exp-presets">
+          <span class="exp-presets-label">Try:</span>
+          <button type="button" class="exp-preset-chip" data-mode="org" data-value="Cloudflare">Org: Cloudflare</button>
+          <button type="button" class="exp-preset-chip" data-mode="port" data-value="11434">Port 11434 (Ollama AI)</button>
+          <button type="button" class="exp-preset-chip" data-mode="port" data-value="3389">Port 3389 (RDP)</button>
+          <button type="button" class="exp-preset-chip" data-mode="port" data-value="6379">Port 6379 (Redis)</button>
+          <button type="button" class="exp-preset-chip" data-mode="ip" data-value="1.1.1.1">IP: 1.1.1.1</button>
+        </div>
+
+        <!-- Exposure Engine Status & Optional Admin Proxy -->
+        <div class="exp-proxy-bar">
+          <div class="exp-proxy-status" id="exp-proxy-status">
+            <span class="exp-proxy-dot" id="exp-proxy-dot"></span>
+            <span id="exp-proxy-status-text">Checking exposure engine status...</span>
+          </div>
+          <button type="button" id="btn-toggle-proxy-config" class="exp-link-btn">Admin: Proxy</button>
+        </div>
+
+        <div id="exp-proxy-config" class="exp-proxy-config hidden">
+          <p class="exp-proxy-hint">
+            <strong>Site Owner Setup:</strong> Paste your Cloudflare Worker URL from <code>workers/shodan-count-worker.js</code> (or set <code>DEFAULT_SHODAN_WORKER_URL</code> in <code>js/app.js</code>) to render live in-page Org &amp; Port counts for all visitors with <code>0</code> Shodan credit usage.
+          </p>
+          <div class="exp-proxy-input-row">
+            <input type="url" id="exp-worker-url-input" class="exp-input" placeholder="https://cyberfeed-shodan-proxy.<subdomain>.workers.dev" />
+            <button type="button" id="btn-save-worker-url" class="sg-secondary-btn">Save &amp; Test</button>
+            <button type="button" id="btn-clear-worker-url" class="sg-secondary-btn">Clear</button>
+          </div>
+          <p id="exp-proxy-test-msg" class="exp-proxy-test-msg"></p>
+        </div>
+
+        <!-- Live Lookup Results -->
+        <div id="exp-results" class="exp-results hidden"></div>
+
+        <!-- Daily Pre-Indexed Ports Watchlist -->
+        <div id="exp-watchlist-section" class="exp-watchlist-section">
+          <div class="exp-watchlist-header">
+            <h3>High-Risk Port &amp; Service Watchlist</h3>
+            <span id="exp-watchlist-meta" class="exp-watchlist-meta">Click any port to inspect exposure &amp; matching threats</span>
+          </div>
+          <div id="exp-watchlist-grid" class="exp-watchlist-grid"></div>
+        </div>
+      </div>
+
+      <div class="suite-modal-footer">
+        <a id="exp-shodan-external-link" href="https://www.shodan.io/" target="_blank" rel="noopener noreferrer" class="sg-secondary-btn">Open Query in Shodan &#8599;</a>
+        <div class="sg-cta-group">
+          <button type="button" id="btn-close-exposure-footer" class="sg-primary-btn">Back to Brain Map</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js?v=11"></script>
 </body>
 </html>

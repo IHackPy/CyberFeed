@@ -56,6 +56,53 @@ NVD_API_URL = "https://services.nvd.nist.gov/rest/json/cves/2.0"
 NIST_RSS_URL = "https://www.nist.gov/blogs/cybersecurity-insights/rss.xml"
 THN_RSS_URL = "https://feeds.feedburner.com/TheHackersNews"
 BLEEPING_RSS_URL = "https://www.bleepingcomputer.com/feed/"
+SHODAN_COUNT_URL = "https://api.shodan.io/shodan/host/count"
+
+SHODAN_WATCHED_PORTS: list[dict[str, str]] = [
+    {"port": "22", "label": "SSH", "query": "port:22"},
+    {"port": "443", "label": "HTTPS / Web", "query": "port:443"},
+    {"port": "445", "label": "SMB", "query": "port:445"},
+    {"port": "3389", "label": "RDP", "query": "port:3389"},
+    {"port": "6379", "label": "Redis", "query": "port:6379"},
+    {"port": "8080", "label": "HTTP Proxy / Admin", "query": "port:8080"},
+    {"port": "11434", "label": "Ollama AI API", "query": "port:11434"},
+    {"port": "27017", "label": "MongoDB", "query": "port:27017"},
+]
+
+SHODAN_PRODUCT_QUERY_OVERRIDES: dict[str, str] = {
+    "ollama": "port:11434",
+    "open webui": 'http.title:"Open WebUI"',
+    "jupyter": 'http.title:"Jupyter"',
+    "n8n": 'http.title:"n8n"',
+    "redis": "port:6379",
+    "mongodb": "port:27017",
+    "fortinet": 'http.title:"FortiGate"',
+    "fortios": 'http.title:"FortiGate"',
+    "palo alto": 'http.title:"GlobalProtect"',
+    "pan-os": 'http.title:"GlobalProtect"',
+    "ivanti": 'http.title:"Ivanti"',
+    "openssh": 'product:"OpenSSH"',
+    "apache": 'product:"Apache httpd"',
+    "nginx": 'product:"nginx"',
+    "kubernetes": "port:6443",
+    "grafana": 'http.title:"Grafana"',
+}
+
+SHODAN_GENERIC_NAMES = {
+    "unknown",
+    "various",
+    "multiple",
+    "n/a",
+    "none",
+    "other",
+    "general",
+    "enterprise",
+    "cloud",
+    "saas",
+    "ai",
+    "llm",
+    "web application",
+}
 
 DomainId = Literal[
     "domain-vuln",
@@ -1008,17 +1055,207 @@ def merge_and_prune(
         reverse=True,
     )
 
+    meta_obj: dict[str, Any] = {
+        "title": "CyberFeed — Daily Threat Intelligence Brain Map",
+        "generated_at": now_iso,
+        "archive_window_days": archive_days,
+        "sources": source_stats,
+        "available_dates": available_dates,
+    }
+    if existing_data.get("meta", {}).get("shodan_snapshot"):
+        meta_obj["shodan_snapshot"] = existing_data["meta"]["shodan_snapshot"]
+
     return {
-        "meta": {
-            "title": "CyberFeed — Daily Threat Intelligence Brain Map",
-            "generated_at": now_iso,
-            "archive_window_days": archive_days,
-            "sources": source_stats,
-            "available_dates": available_dates,
-        },
+        "meta": meta_obj,
         "nodes": final_nodes,
         "edges": final_edges,
     }
+
+
+def _shodan_query_for_term(raw_term: str) -> Optional[str]:
+    clean = re.sub(r"^(Vendor|Tech):\s*", "", (raw_term or "").strip(), flags=re.IGNORECASE)
+    if not clean or len(clean) < 3 or len(clean) > 48:
+        return None
+    lower = clean.lower()
+    if lower in SHODAN_GENERIC_NAMES:
+        return None
+    for key, override_q in SHODAN_PRODUCT_QUERY_OVERRIDES.items():
+        if key in lower:
+            return override_q
+    safe_term = re.sub(r'["\\\r\n]', " ", clean).strip()
+    if not safe_term:
+        return None
+    return f'product:"{safe_term}"'
+
+
+def _fetch_shodan_count(
+    query: str,
+    api_key: str,
+    now_iso: str,
+    facets: str = "country:5,port:5,org:5",
+) -> tuple[Optional[dict[str, Any]], bool]:
+    """Query Shodan /shodan/host/count (0 query credits). Returns (result_dict, fatal_auth_error)."""
+    try:
+        resp = http_get(
+            SHODAN_COUNT_URL,
+            params={"key": api_key, "query": query, "facets": facets},
+        )
+        data = resp.json()
+    except requests.HTTPError as exc:
+        status_code = exc.response.status_code if exc.response is not None else 0
+        if status_code in (401, 403):
+            logger.warning("Shodan auth/permission error (%s); skipping remaining Shodan enrichment.", status_code)
+            return None, True
+        logger.warning("Shodan count HTTP %s for query %s: %s", status_code, query, exc)
+        return None, False
+    except Exception as exc:
+        logger.warning("Shodan count failed for query %s: %s", query, exc)
+        return None, False
+
+    raw_facets = data.get("facets") or {}
+
+    def _top_buckets(name: str, limit: int = 5) -> list[dict[str, Any]]:
+        out: list[dict[str, Any]] = []
+        for entry in (raw_facets.get(name) or [])[:limit]:
+            val = entry.get("value")
+            cnt = entry.get("count")
+            if val is not None and cnt is not None:
+                out.append({"name": str(val), "count": int(cnt)})
+        return out
+
+    return (
+        {
+            "total": int(data.get("total") or 0),
+            "query": query,
+            "countries": _top_buckets("country"),
+            "ports": _top_buckets("port"),
+            "orgs": _top_buckets("org"),
+            "updated_at": now_iso,
+        },
+        False,
+    )
+
+
+def _is_fresh_timestamp(ts_str: Optional[str], now: datetime, max_age_hours: int = 20) -> bool:
+    dt = parse_dt(ts_str)
+    if not dt:
+        return False
+    return (now - dt) < timedelta(hours=max_age_hours)
+
+
+def enrich_shodan_exposure(
+    graph_data: dict[str, Any],
+    api_key: str,
+    now: datetime,
+    max_queries: int = 24,
+) -> None:
+    """Enrich watched ports, vendors, and issues with aggregate Shodan exposure counts (0 query credits)."""
+    if not api_key:
+        logger.info("SHODAN_API_KEY not set; skipping Shodan exposure enrichment.")
+        return
+
+    now_iso = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    nodes = graph_data.get("nodes", [])
+    edges = graph_data.get("edges", [])
+    nodes_by_id = {n["id"]: n for n in nodes if "id" in n}
+    query_cache: dict[str, dict[str, Any]] = {}
+    queries_used = 0
+
+    def run_cached(query: str) -> tuple[Optional[dict[str, Any]], bool]:
+        nonlocal queries_used
+        if query in query_cache:
+            return query_cache[query], False
+        if queries_used >= max_queries:
+            return None, False
+        if queries_used > 0:
+            time.sleep(1.05)
+        result, auth_err = _fetch_shodan_count(query, api_key, now_iso)
+        queries_used += 1
+        if auth_err:
+            return None, True
+        if result is not None:
+            query_cache[query] = result
+        return result, False
+
+    # 1. Refresh daily watched ports snapshot in meta.shodan_snapshot
+    existing_snapshot = graph_data.get("meta", {}).get("shodan_snapshot") or {}
+    if not _is_fresh_timestamp(existing_snapshot.get("updated_at"), now):
+        port_entries: list[dict[str, Any]] = []
+        for entry in SHODAN_WATCHED_PORTS:
+            res, auth_err = run_cached(entry["query"])
+            if auth_err:
+                return
+            if res is not None:
+                port_entries.append(
+                    {
+                        "port": entry["port"],
+                        "label": entry["label"],
+                        "query": entry["query"],
+                        "total": res["total"],
+                        "countries": res["countries"],
+                        "orgs": res["orgs"],
+                        "updated_at": now_iso,
+                    }
+                )
+        if port_entries:
+            graph_data["meta"]["shodan_snapshot"] = {
+                "updated_at": now_iso,
+                "ports": port_entries,
+            }
+
+    # 2. Enrich Vendor nodes with aggregate internet exposure
+    for node in nodes:
+        if node.get("node_type") != "vendor":
+            continue
+        existing_exp = node.get("shodan_exposure") or {}
+        if _is_fresh_timestamp(existing_exp.get("updated_at"), now):
+            continue
+        query = _shodan_query_for_term(node.get("label", ""))
+        if not query:
+            continue
+        res, auth_err = run_cached(query)
+        if auth_err:
+            return
+        if res is not None and res.get("total", 0) > 0:
+            node["shodan_exposure"] = res
+
+    # 3. Map linked Vendor exposure onto Issue nodes (or fallback to primary affected_tech)
+    issue_to_vendors: dict[str, list[str]] = {}
+    for edge in edges:
+        if edge.get("relation") == "affects_vendor":
+            issue_to_vendors.setdefault(edge["source"], []).append(edge["target"])
+
+    for node in nodes:
+        if node.get("node_type") != "issue":
+            continue
+        existing_exp = node.get("shodan_exposure") or {}
+        if _is_fresh_timestamp(existing_exp.get("updated_at"), now):
+            continue
+
+        linked_vendors = issue_to_vendors.get(node["id"], [])
+        inherited: Optional[dict[str, Any]] = None
+        for vid in linked_vendors:
+            v_node = nodes_by_id.get(vid)
+            v_exp = (v_node or {}).get("shodan_exposure")
+            if v_exp and v_exp.get("total", 0) > 0:
+                inherited = v_exp
+                break
+
+        if inherited:
+            node["shodan_exposure"] = inherited
+            continue
+
+        tech_list = node.get("affected_tech") or []
+        if tech_list:
+            query = _shodan_query_for_term(tech_list[0])
+            if query:
+                res, auth_err = run_cached(query)
+                if auth_err:
+                    return
+                if res is not None and res.get("total", 0) > 0:
+                    node["shodan_exposure"] = res
+
+    logger.info("Shodan enrichment complete (%d /shodan/host/count calls, 0 query credits consumed).", queries_used)
 
 
 def main() -> int:
@@ -1074,6 +1311,9 @@ def main() -> int:
         archive_days=args.archive_days,
         now=now,
     )
+
+    shodan_key = os.getenv("SHODAN_API_KEY", "").strip()
+    enrich_shodan_exposure(updated_data, api_key=shodan_key, now=now)
 
     DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
     with DATA_FILE.open("w", encoding="utf-8") as fh:
