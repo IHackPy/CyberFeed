@@ -2,6 +2,7 @@
   'use strict';
 
   const DATA_URL = 'public/data/brain-map.json';
+  const REPORTS_INDEX_URL = 'public/data/reports/index.json';
   const THEME_STORAGE_KEY = 'cyberfeed-theme';
   const SHODAN_WORKER_STORAGE_KEY = 'cyberfeed-shodan-worker-url';
   const DEFAULT_SHODAN_WORKER_URL = 'https://cyberfeed-shodan-proxy.ihackpy.workers.dev';
@@ -79,7 +80,10 @@
     collapsedDomains: new Set(),
     collapsedIssues: new Set(),
     selectedNodeId: null,
-    expMode: 'domain'
+    expMode: 'domain',
+    reportsList: [],
+    activeReport: null,
+    activeReportMarkdown: ''
   };
 
   const dom = {
@@ -178,7 +182,20 @@
     expResults: document.getElementById('exp-results'),
     expWatchlistGrid: document.getElementById('exp-watchlist-grid'),
     expWatchlistMeta: document.getElementById('exp-watchlist-meta'),
-    expShodanExternalLink: document.getElementById('exp-shodan-external-link')
+    expShodanExternalLink: document.getElementById('exp-shodan-external-link'),
+    btnOpenReports: document.getElementById('btn-open-reports'),
+    btnCloseReports: document.getElementById('btn-close-reports'),
+    btnCloseReportsFooter: document.getElementById('btn-close-reports-footer'),
+    reportsModal: document.getElementById('reports-modal'),
+    repModalBackdrop: document.getElementById('rep-modal-backdrop'),
+    repSearchInput: document.getElementById('rep-search-input'),
+    repList: document.getElementById('rep-list'),
+    repReaderBody: document.getElementById('rep-reader-body'),
+    btnRepFocusNode: document.getElementById('btn-rep-focus-node'),
+    btnRepCheckExposure: document.getElementById('btn-rep-check-exposure'),
+    btnRepDownload: document.getElementById('btn-rep-download'),
+    btnRepCopyLink: document.getElementById('btn-rep-copy-link'),
+    repShareStatus: document.getElementById('rep-share-status')
   };
 
   function registerCytoscapePlugins() {
@@ -2165,6 +2182,303 @@
     if (dom.expModal) dom.expModal.classList.add('hidden');
   }
 
+  function appendInlineMarkdown(parent, text) {
+    const tokenRe = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\(https?:\/\/[^\s)]+\)|https?:\/\/[^\s<>"')]+|\*[^*\n]+\*)/g;
+    let cursor = 0;
+    let match;
+    while ((match = tokenRe.exec(text)) !== null) {
+      if (match.index > cursor) {
+        parent.appendChild(document.createTextNode(text.slice(cursor, match.index)));
+      }
+      const token = match[0];
+      if (token.startsWith('**') && token.endsWith('**')) {
+        const strong = document.createElement('strong');
+        appendInlineMarkdown(strong, token.slice(2, -2));
+        parent.appendChild(strong);
+      } else if (token.startsWith('*') && token.endsWith('*') && token.length > 2) {
+        const em = document.createElement('em');
+        appendInlineMarkdown(em, token.slice(1, -1));
+        parent.appendChild(em);
+      } else if (token.startsWith('`') && token.endsWith('`')) {
+        const code = document.createElement('code');
+        code.textContent = token.slice(1, -1);
+        parent.appendChild(code);
+      } else if (token.startsWith('[')) {
+        const m = token.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+        if (m) {
+          const a = document.createElement('a');
+          a.textContent = m[1];
+          a.href = m[2];
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          parent.appendChild(a);
+        } else {
+          parent.appendChild(document.createTextNode(token));
+        }
+      } else {
+        const a = document.createElement('a');
+        a.textContent = token;
+        a.href = token;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        parent.appendChild(a);
+      }
+      cursor = match.index + token.length;
+    }
+    if (cursor < text.length) {
+      parent.appendChild(document.createTextNode(text.slice(cursor)));
+    }
+  }
+
+  function renderMarkdownSafe(markdown, container) {
+    container.innerHTML = '';
+    const lines = String(markdown || '').replace(/\r\n/g, '\n').split('\n');
+    let i = 0;
+
+    const splitTableRow = (rowLine) =>
+      rowLine.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+
+    while (i < lines.length) {
+      const line = lines[i];
+      const trimmed = line.trim();
+
+      if (!trimmed) {
+        i += 1;
+        continue;
+      }
+
+      if (/^---+$/.test(trimmed)) {
+        container.appendChild(document.createElement('hr'));
+        i += 1;
+        continue;
+      }
+
+      const hMatch = trimmed.match(/^(#{1,3})\s+(.+)$/);
+      if (hMatch) {
+        const tag = `h${hMatch[1].length}`;
+        const hEl = document.createElement(tag);
+        appendInlineMarkdown(hEl, hMatch[2]);
+        container.appendChild(hEl);
+        i += 1;
+        continue;
+      }
+
+      if (trimmed.startsWith('>')) {
+        const bq = document.createElement('blockquote');
+        const quoteLines = [];
+        while (i < lines.length && lines[i].trim().startsWith('>')) {
+          quoteLines.push(lines[i].trim().replace(/^>\s?/, ''));
+          i += 1;
+        }
+        appendInlineMarkdown(bq, quoteLines.join(' '));
+        container.appendChild(bq);
+        continue;
+      }
+
+      if (trimmed.startsWith('|') && i + 1 < lines.length && /^\|?[\s:|-]+\|/.test(lines[i + 1].trim())) {
+        const wrap = createEl('div', 'rep-table-wrap');
+        const table = createEl('table', 'rep-table');
+        const thead = document.createElement('thead');
+        const headRow = document.createElement('tr');
+        for (const hCell of splitTableRow(trimmed)) {
+          const th = document.createElement('th');
+          appendInlineMarkdown(th, hCell);
+          headRow.appendChild(th);
+        }
+        thead.appendChild(headRow);
+        table.appendChild(thead);
+
+        i += 2;
+        const tbody = document.createElement('tbody');
+        while (i < lines.length && lines[i].trim().startsWith('|')) {
+          const tr = document.createElement('tr');
+          for (const cell of splitTableRow(lines[i])) {
+            const td = document.createElement('td');
+            appendInlineMarkdown(td, cell);
+            tr.appendChild(td);
+          }
+          tbody.appendChild(tr);
+          i += 1;
+        }
+        table.appendChild(tbody);
+        wrap.appendChild(table);
+        container.appendChild(wrap);
+        continue;
+      }
+
+      if (/^[-*]\s+/.test(trimmed)) {
+        const ul = document.createElement('ul');
+        while (i < lines.length && /^[-*]\s+/.test(lines[i].trim())) {
+          const li = document.createElement('li');
+          appendInlineMarkdown(li, lines[i].trim().replace(/^[-*]\s+/, ''));
+          ul.appendChild(li);
+          i += 1;
+        }
+        container.appendChild(ul);
+        continue;
+      }
+
+      if (/^\d+\.\s+/.test(trimmed)) {
+        const ol = document.createElement('ol');
+        while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+          const li = document.createElement('li');
+          appendInlineMarkdown(li, lines[i].trim().replace(/^\d+\.\s+/, ''));
+          ol.appendChild(li);
+          i += 1;
+        }
+        container.appendChild(ol);
+        continue;
+      }
+
+      const paraLines = [];
+      while (
+        i < lines.length &&
+        lines[i].trim() &&
+        !/^(#{1,3}\s+|---|>|\||[-*]\s+|\d+\.\s+)/.test(lines[i].trim())
+      ) {
+        paraLines.push(lines[i].trim());
+        i += 1;
+      }
+      const p = document.createElement('p');
+      appendInlineMarkdown(p, paraLines.join(' '));
+      container.appendChild(p);
+    }
+  }
+
+  function updateReportActionsState(report) {
+    if (dom.btnRepFocusNode) {
+      const hasNode = Boolean(report?.brain_map_node_id && (state.raw?.nodes || []).some(n => n.id === report.brain_map_node_id));
+      dom.btnRepFocusNode.classList.toggle('hidden', !hasNode);
+    }
+    if (dom.btnRepCheckExposure) {
+      dom.btnRepCheckExposure.classList.toggle('hidden', !report?.exposure_query);
+    }
+    if (dom.btnRepDownload) {
+      dom.btnRepDownload.classList.toggle('hidden', !state.activeReportMarkdown);
+    }
+    if (dom.btnRepCopyLink && report) {
+      dom.btnRepCopyLink.classList.remove('hidden');
+      if (dom.repShareStatus) {
+        const shareUrl = new URL(window.location.href);
+        shareUrl.searchParams.set('report', report.id);
+        dom.repShareStatus.textContent = `Shareable link: ?report=${report.id}`;
+      }
+    }
+  }
+
+  function renderReportsList(filterQuery = '') {
+    if (!dom.repList) return;
+    dom.repList.innerHTML = '';
+    const q = filterQuery.trim().toLowerCase();
+    const filtered = (state.reportsList || []).filter(r => {
+      if (!q) return true;
+      const hay = `${r.id} ${r.title} ${r.summary || ''} ${(r.cve_ids || []).join(' ')} ${(r.tags || []).join(' ')}`.toLowerCase();
+      return hay.includes(q);
+    });
+
+    if (filtered.length === 0) {
+      dom.repList.appendChild(createEl('p', 'exposure-submeta', 'No matching reports found.'));
+      return;
+    }
+
+    for (const rep of filtered) {
+      const btn = createEl('button', `rep-list-item${state.activeReport?.id === rep.id ? ' active' : ''}`);
+      btn.type = 'button';
+
+      const meta = createEl('div', 'rep-item-meta');
+      meta.appendChild(createEl('span', null, `${rep.id} • ${rep.date}`));
+      meta.appendChild(createEl('span', `badge badge-sev-${(rep.severity || 'Info').toLowerCase()}`, rep.severity || 'Info'));
+      btn.appendChild(meta);
+
+      btn.appendChild(createEl('div', 'rep-item-title', rep.title));
+      if (rep.summary) {
+        btn.appendChild(createEl('div', 'rep-item-summary', rep.summary));
+      }
+
+      if ((rep.tags || []).length) {
+        const tagRow = createEl('div', 'rep-item-tags');
+        for (const t of rep.tags.slice(0, 4)) {
+          tagRow.appendChild(createEl('span', 'chip mono', t));
+        }
+        btn.appendChild(tagRow);
+      }
+
+      btn.addEventListener('click', () => selectReport(rep.id));
+      dom.repList.appendChild(btn);
+    }
+  }
+
+  async function selectReport(reportId, { syncUrl = true } = {}) {
+    const rep = (state.reportsList || []).find(r => r.id === reportId) || state.reportsList[0];
+    if (!rep || !dom.repReaderBody) return;
+
+    state.activeReport = rep;
+    state.activeReportMarkdown = '';
+    renderReportsList(dom.repSearchInput?.value || '');
+    dom.repReaderBody.innerHTML = '';
+    dom.repReaderBody.appendChild(createEl('p', 'exposure-submeta', `Loading advisory ${rep.id}...`));
+
+    if (syncUrl && window.history?.replaceState) {
+      try {
+        const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.set('report', rep.id);
+        window.history.replaceState({}, '', nextUrl.toString());
+      } catch (_) { /* ignore */ }
+    }
+
+    try {
+      const resp = await fetch(rep.markdown_file, { cache: 'no-store' });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const md = await resp.text();
+      state.activeReportMarkdown = md;
+      renderMarkdownSafe(md, dom.repReaderBody);
+      dom.repReaderBody.scrollTop = 0;
+    } catch (err) {
+      dom.repReaderBody.innerHTML = '';
+      dom.repReaderBody.appendChild(createEl('p', 'exposure-submeta', `Failed to load report content: ${err.message}`));
+    }
+    updateReportActionsState(rep);
+  }
+
+  async function ensureReportsLoaded() {
+    if (state.reportsList.length > 0) return state.reportsList;
+    try {
+      const resp = await fetch(REPORTS_INDEX_URL, { cache: 'no-store' });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const data = await resp.json();
+      state.reportsList = Array.isArray(data.reports) ? data.reports : [];
+    } catch (err) {
+      console.error('Failed to load reports index:', err);
+      state.reportsList = [];
+    }
+    return state.reportsList;
+  }
+
+  async function openReportsModal(requestedReportId = null) {
+    if (!dom.reportsModal) return;
+    dom.reportsModal.classList.remove('hidden');
+    await ensureReportsLoaded();
+    if (state.reportsList.length === 0) {
+      if (dom.repList) dom.repList.innerHTML = '<p class="exposure-submeta">No weekly reports published yet.</p>';
+      return;
+    }
+    const targetId = requestedReportId || state.activeReport?.id || state.reportsList[0].id;
+    await selectReport(targetId, { syncUrl: Boolean(requestedReportId) });
+  }
+
+  function closeReportsModal() {
+    if (dom.reportsModal) dom.reportsModal.classList.add('hidden');
+    if (window.history?.replaceState) {
+      try {
+        const url = new URL(window.location.href);
+        if (url.searchParams.has('report')) {
+          url.searchParams.delete('report');
+          window.history.replaceState({}, '', url.toString());
+        }
+      } catch (_) { /* ignore */ }
+    }
+  }
+
   function closeDrawer() {
     const wasOpen = !dom.drawer.classList.contains('closed');
     dom.drawer.classList.add('closed');
@@ -2420,6 +2734,83 @@
     if (dom.btnCloseExposureFooter) dom.btnCloseExposureFooter.addEventListener('click', closeExposureModal);
     if (dom.expModalBackdrop) dom.expModalBackdrop.addEventListener('click', closeExposureModal);
 
+    if (dom.btnOpenReports) dom.btnOpenReports.addEventListener('click', () => openReportsModal());
+    if (dom.btnCloseReports) dom.btnCloseReports.addEventListener('click', closeReportsModal);
+    if (dom.btnCloseReportsFooter) dom.btnCloseReportsFooter.addEventListener('click', closeReportsModal);
+    if (dom.repModalBackdrop) dom.repModalBackdrop.addEventListener('click', closeReportsModal);
+
+    if (dom.repSearchInput) {
+      dom.repSearchInput.addEventListener('input', (e) => {
+        renderReportsList(e.target.value);
+      });
+    }
+
+    if (dom.btnRepFocusNode) {
+      dom.btnRepFocusNode.addEventListener('click', () => {
+        const nodeId = state.activeReport?.brain_map_node_id;
+        if (!nodeId) return;
+        const nodeObj = (state.raw?.nodes || []).find(n => n.id === nodeId);
+        closeReportsModal();
+        if (nodeObj) {
+          if (state.cy && state.cy.getElementById(nodeId).length === 0) {
+            state.severityFilter = 'All';
+            state.dateFilter = '30d';
+            state.domainFilter = 'all';
+            state.searchQuery = '';
+            dom.searchInput.value = '';
+            dom.dateFilter.value = '30d';
+            dom.severityFilters.querySelectorAll('.pill').forEach(p => p.classList.toggle('active', p.dataset.severity === 'All'));
+            dom.domainQuickbar.querySelectorAll('.domain-chip').forEach(c => c.classList.toggle('active', c.dataset.domain === 'all'));
+            state.collapsedDomains.delete(nodeObj.domain);
+            renderGraph();
+          }
+          selectNode(nodeId);
+        }
+      });
+    }
+
+    if (dom.btnRepCheckExposure) {
+      dom.btnRepCheckExposure.addEventListener('click', () => {
+        const rep = state.activeReport;
+        if (!rep?.exposure_query) return;
+        closeReportsModal();
+        openExposureModal(rep.exposure_mode || 'query', rep.exposure_query);
+      });
+    }
+
+    if (dom.btnRepDownload) {
+      dom.btnRepDownload.addEventListener('click', () => {
+        if (!state.activeReport || !state.activeReportMarkdown) return;
+        const blob = new Blob([state.activeReportMarkdown], { type: 'text/markdown;charset=utf-8' });
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = `${state.activeReport.id}.md`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+      });
+    }
+
+    if (dom.btnRepCopyLink) {
+      dom.btnRepCopyLink.addEventListener('click', async () => {
+        if (!state.activeReport) return;
+        const shareUrl = new URL(window.location.href);
+        shareUrl.searchParams.set('report', state.activeReport.id);
+        try {
+          await navigator.clipboard.writeText(shareUrl.toString());
+          if (dom.repShareStatus) {
+            dom.repShareStatus.textContent = `Copied shareable link: ${shareUrl.toString()}`;
+          }
+        } catch (_) {
+          if (dom.repShareStatus) {
+            dom.repShareStatus.textContent = `Share URL: ${shareUrl.toString()}`;
+          }
+        }
+      });
+    }
+
     if (dom.expModeTabs) {
       dom.expModeTabs.addEventListener('click', (e) => {
         const tab = e.target.closest('.exp-tab');
@@ -2503,6 +2894,7 @@
         closeScopeGuardModal();
         closeCrxVetModal();
         closeExposureModal();
+        closeReportsModal();
         clearHighlight();
         closeDrawer();
       }
@@ -2543,6 +2935,12 @@
       dom.syncMeta.textContent = `Last Sync: ${genAt} • ${windowDays}-Day Rolling Archive`;
 
       renderGraph();
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const deepReportId = urlParams.get('report');
+      if (deepReportId) {
+        openReportsModal(deepReportId);
+      }
     } catch (err) {
       console.error('Failed to load brain map data:', err);
       dom.syncMeta.textContent = 'Error loading public/data/brain-map.json';

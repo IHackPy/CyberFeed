@@ -1,0 +1,23 @@
+{
+  "updated_at": "2026-12-13T16:10:00Z",
+  "reports": [
+    {
+      "id": "CF-TI-2026-1213-01",
+      "week": "2026-W50",
+      "date": "2026-12-13",
+      "title": "CVE-2026-131837: llama.cpp Use-After-Free RCE & Global AI Exposure",
+      "summary": "Unauthenticated RCE in llama.cpp server_context_impl (CVSS 8.1) paired with 1,695 directly exposed llama.cpp hosts and 213,114 public Port 11434 LLM endpoints globally.",
+      "tlp": "TLP:CLEAR",
+      "domain": "domain-ai",
+      "domain_label": "AI & Agentic Security",
+      "severity": "High",
+      "cvss_score": 8.1,
+      "cve_ids": ["CVE-2026-131837"],
+      "tags": ["AI Security", "llama.cpp", "RCE", "Port 11434"],
+      "markdown_file": "public/data/reports/CF-TI-2026-1213-01.md",
+      "brain_map_node_id": "issue-cve-2026-131837",
+      "exposure_mode": "query",
+      "exposure_query": "product:\"llama.cpp\""
+    }
+  ]
+}
