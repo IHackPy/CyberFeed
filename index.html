@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cyberfeed-shodan-proxy.ihackpy.workers.dev https://internetdb.shodan.io; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <title>CyberFeed — Daily Threat Intelligence Brain Map</title>
   <meta name="description" content="Self-updating daily Cybersecurity & Threat Intelligence Brain Map visualizing CVEs, AI/Agentic threats, Cloud & SaaS risks, GRC controls, and MITRE ATT&CK TTPs." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=14" />
+  <link rel="stylesheet" href="css/styles.css?v=15" />
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="public/icons/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="public/icons/favicon-16x16.png" />
@@ -617,7 +619,6 @@
               <button type="button" id="btn-rep-focus-node" class="drawer-action-btn">View in Brain Map</button>
               <button type="button" id="btn-rep-check-exposure" class="drawer-action-btn">Check Live Exposure</button>
               <button type="button" id="btn-rep-download" class="drawer-action-btn">Download .md</button>
-              <button type="button" id="btn-rep-copy-link" class="drawer-action-btn">Copy Report Link</button>
             </div>
             <div id="rep-reader-body" class="rep-reader-body">
               <p class="exposure-submeta">Select a report from the archive list to read the full advisory.</p>
@@ -627,7 +628,13 @@
       </div>
 
       <div class="suite-modal-footer">
-        <span id="rep-share-status" class="exposure-submeta">Shareable link via ?report=&lt;report-id&gt;</span>
+        <div class="rep-share-bar">
+          <button type="button" id="btn-rep-copy-link" class="sg-secondary-btn">Copy Link</button>
+          <a id="btn-rep-share-linkedin" href="https://www.linkedin.com/sharing/share-offsite/" target="_blank" rel="noopener noreferrer" class="sg-secondary-btn">Share on LinkedIn &#8599;</a>
+          <a id="btn-rep-share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer" class="sg-secondary-btn">Share on X &#8599;</a>
+          <button type="button" id="btn-rep-native-share" class="sg-secondary-btn hidden">Share&#8230;</button>
+          <span id="rep-copy-feedback" class="rep-copy-feedback hidden">Copied!</span>
+        </div>
         <div class="sg-cta-group">
           <button type="button" id="btn-close-reports-footer" class="sg-primary-btn">Back to Brain Map</button>
         </div>
@@ -635,6 +642,6 @@
     </div>
   </div>
 
-  <script src="js/app.js?v=15"></script>
+  <script src="js/app.js?v=17"></script>
 </body>
 </html>

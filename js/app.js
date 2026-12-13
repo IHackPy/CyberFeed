@@ -195,7 +195,10 @@
     btnRepCheckExposure: document.getElementById('btn-rep-check-exposure'),
     btnRepDownload: document.getElementById('btn-rep-download'),
     btnRepCopyLink: document.getElementById('btn-rep-copy-link'),
-    repShareStatus: document.getElementById('rep-share-status')
+    btnRepShareLinkedin: document.getElementById('btn-rep-share-linkedin'),
+    btnRepShareX: document.getElementById('btn-rep-share-x'),
+    btnRepNativeShare: document.getElementById('btn-rep-native-share'),
+    repCopyFeedback: document.getElementById('rep-copy-feedback')
   };
 
   function registerCytoscapePlugins() {
@@ -1220,6 +1223,26 @@
     return el;
   }
 
+  function sanitizeHttpUrl(rawUrl) {
+    if (!rawUrl) return '';
+    try {
+      const parsed = new URL(String(rawUrl).trim(), window.location.origin);
+      if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+        return parsed.href;
+      }
+    } catch (_) { /* invalid URL */ }
+    return '';
+  }
+
+  function safeSeverityClass(sev) {
+    const norm = String(sev || 'info').trim().toLowerCase();
+    return ['critical', 'high', 'medium', 'info'].includes(norm) ? norm : 'info';
+  }
+
+  function isSafeReportFilePath(filePath) {
+    return typeof filePath === 'string' && /^public\/data\/reports\/[A-Za-z0-9._-]+\.md$/.test(filePath) && !filePath.includes('..');
+  }
+
   function openDrawer(node) {
     dom.drawerBadges.innerHTML = '';
     const typeLabels = {
@@ -1234,7 +1257,7 @@
     dom.drawerBadges.appendChild(createEl('span', 'badge badge-type', typeLabels[node.node_type] || node.node_type));
 
     const sev = node.severity || 'Info';
-    dom.drawerBadges.appendChild(createEl('span', `badge badge-sev-${sev.toLowerCase()}`, sev));
+    dom.drawerBadges.appendChild(createEl('span', `badge badge-sev-${safeSeverityClass(sev)}`, sev));
 
     if (node.cisa_kev) {
       dom.drawerBadges.appendChild(createEl('span', 'badge badge-kev', 'CISA KEV'));
@@ -1449,21 +1472,25 @@
     const extraSources = Array.isArray(node.additional_sources) ? node.additional_sources : [];
     if (dom.drawerSources && dom.sectionSources) {
       dom.drawerSources.innerHTML = '';
-      dom.sectionSources.classList.toggle('hidden', extraSources.length === 0);
+      let validExtraCount = 0;
       for (const src of extraSources) {
-        if (!src || !src.url) continue;
+        const safeUrl = sanitizeHttpUrl(src?.url);
+        if (!src || !safeUrl) continue;
+        validExtraCount += 1;
         const a = createEl('a', 'related-node-btn', `${src.name || 'Source'} ↗`);
-        a.href = src.url;
+        a.href = safeUrl;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
         a.style.textDecoration = 'none';
         if (src.title) a.title = src.title;
         dom.drawerSources.appendChild(a);
       }
+      dom.sectionSources.classList.toggle('hidden', validExtraCount === 0);
     }
 
-    if (node.source_url) {
-      dom.drawerSourceLink.href = node.source_url;
+    const safePrimaryUrl = sanitizeHttpUrl(node.source_url);
+    if (safePrimaryUrl) {
+      dom.drawerSourceLink.href = safePrimaryUrl;
       if (node.id === 'tool-scopeguard') {
         dom.drawerSourceLink.textContent = 'Launch ScopeGuard Auditor ↗';
       } else if (node.id === 'tool-crxvet') {
@@ -2205,10 +2232,11 @@
         parent.appendChild(code);
       } else if (token.startsWith('[')) {
         const m = token.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
-        if (m) {
+        const safeHref = m ? sanitizeHttpUrl(m[2]) : '';
+        if (m && safeHref) {
           const a = document.createElement('a');
           a.textContent = m[1];
-          a.href = m[2];
+          a.href = safeHref;
           a.target = '_blank';
           a.rel = 'noopener noreferrer';
           parent.appendChild(a);
@@ -2216,12 +2244,17 @@
           parent.appendChild(document.createTextNode(token));
         }
       } else {
-        const a = document.createElement('a');
-        a.textContent = token;
-        a.href = token;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        parent.appendChild(a);
+        const safeHref = sanitizeHttpUrl(token);
+        if (safeHref) {
+          const a = document.createElement('a');
+          a.textContent = token;
+          a.href = safeHref;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          parent.appendChild(a);
+        } else {
+          parent.appendChild(document.createTextNode(token));
+        }
       }
       cursor = match.index + token.length;
     }
@@ -2345,6 +2378,16 @@
     }
   }
 
+  function getCanonicalReportUrl(reportId) {
+    const isLocal = /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname);
+    const base = isLocal
+      ? 'https://ihackpy.github.io/CyberFeed/'
+      : `${window.location.origin}${window.location.pathname}`;
+    const url = new URL(base);
+    if (reportId) url.searchParams.set('report', reportId);
+    return url.toString();
+  }
+
   function updateReportActionsState(report) {
     if (dom.btnRepFocusNode) {
       const hasNode = Boolean(report?.brain_map_node_id && (state.raw?.nodes || []).some(n => n.id === report.brain_map_node_id));
@@ -2356,12 +2399,30 @@
     if (dom.btnRepDownload) {
       dom.btnRepDownload.classList.toggle('hidden', !state.activeReportMarkdown);
     }
-    if (dom.btnRepCopyLink && report) {
-      dom.btnRepCopyLink.classList.remove('hidden');
-      if (dom.repShareStatus) {
-        const shareUrl = new URL(window.location.href);
-        shareUrl.searchParams.set('report', report.id);
-        dom.repShareStatus.textContent = `Shareable link: ?report=${report.id}`;
+    if (report) {
+      const shareUrl = getCanonicalReportUrl(report.id);
+      const shareText = `${report.title} — CyberFeed Threat Intelligence Advisory`;
+
+      if (dom.btnRepCopyLink) {
+        dom.btnRepCopyLink.classList.remove('hidden');
+      }
+      if (dom.btnRepShareLinkedin) {
+        const liHref = sanitizeHttpUrl(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`);
+        if (liHref) dom.btnRepShareLinkedin.href = liHref;
+        dom.btnRepShareLinkedin.classList.toggle('hidden', !liHref);
+      }
+      if (dom.btnRepShareX) {
+        const xHref = sanitizeHttpUrl(
+          `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`
+        );
+        if (xHref) dom.btnRepShareX.href = xHref;
+        dom.btnRepShareX.classList.toggle('hidden', !xHref);
+      }
+      if (dom.btnRepNativeShare) {
+        dom.btnRepNativeShare.classList.toggle('hidden', typeof navigator.share !== 'function');
+      }
+      if (dom.repCopyFeedback) {
+        dom.repCopyFeedback.classList.add('hidden');
       }
     }
   }
@@ -2387,7 +2448,7 @@
 
       const meta = createEl('div', 'rep-item-meta');
       meta.appendChild(createEl('span', null, `${rep.id} • ${rep.date}`));
-      meta.appendChild(createEl('span', `badge badge-sev-${(rep.severity || 'Info').toLowerCase()}`, rep.severity || 'Info'));
+      meta.appendChild(createEl('span', `badge badge-sev-${safeSeverityClass(rep.severity)}`, rep.severity || 'Info'));
       btn.appendChild(meta);
 
       btn.appendChild(createEl('div', 'rep-item-title', rep.title));
@@ -2409,7 +2470,8 @@
   }
 
   async function selectReport(reportId, { syncUrl = true } = {}) {
-    const rep = (state.reportsList || []).find(r => r.id === reportId) || state.reportsList[0];
+    const cleanId = typeof reportId === 'string' && /^[A-Za-z0-9._-]{1,64}$/.test(reportId.trim()) ? reportId.trim() : '';
+    const rep = (cleanId ? (state.reportsList || []).find(r => r.id === cleanId) : null) || state.reportsList[0];
     if (!rep || !dom.repReaderBody) return;
 
     state.activeReport = rep;
@@ -2424,6 +2486,13 @@
         nextUrl.searchParams.set('report', rep.id);
         window.history.replaceState({}, '', nextUrl.toString());
       } catch (_) { /* ignore */ }
+    }
+
+    if (!isSafeReportFilePath(rep.markdown_file)) {
+      dom.repReaderBody.innerHTML = '';
+      dom.repReaderBody.appendChild(createEl('p', 'exposure-submeta', 'Invalid report path rejected by security check.'));
+      updateReportActionsState(rep);
+      return;
     }
 
     try {
@@ -2459,7 +2528,10 @@
     dom.reportsModal.classList.remove('hidden');
     await ensureReportsLoaded();
     if (state.reportsList.length === 0) {
-      if (dom.repList) dom.repList.innerHTML = '<p class="exposure-submeta">No weekly reports published yet.</p>';
+      if (dom.repList) {
+        dom.repList.innerHTML = '';
+        dom.repList.appendChild(createEl('p', 'exposure-submeta', 'No weekly reports published yet.'));
+      }
       return;
     }
     const targetId = requestedReportId || state.activeReport?.id || state.reportsList[0].id;
@@ -2793,21 +2865,39 @@
       });
     }
 
+    let copyTimer = null;
     if (dom.btnRepCopyLink) {
       dom.btnRepCopyLink.addEventListener('click', async () => {
         if (!state.activeReport) return;
-        const shareUrl = new URL(window.location.href);
-        shareUrl.searchParams.set('report', state.activeReport.id);
+        const shareUrl = getCanonicalReportUrl(state.activeReport.id);
         try {
-          await navigator.clipboard.writeText(shareUrl.toString());
-          if (dom.repShareStatus) {
-            dom.repShareStatus.textContent = `Copied shareable link: ${shareUrl.toString()}`;
+          await navigator.clipboard.writeText(shareUrl);
+          if (dom.repCopyFeedback) {
+            dom.repCopyFeedback.textContent = 'Copied!';
+            dom.repCopyFeedback.classList.remove('hidden');
+            clearTimeout(copyTimer);
+            copyTimer = setTimeout(() => dom.repCopyFeedback.classList.add('hidden'), 2000);
           }
         } catch (_) {
-          if (dom.repShareStatus) {
-            dom.repShareStatus.textContent = `Share URL: ${shareUrl.toString()}`;
+          if (dom.repCopyFeedback) {
+            dom.repCopyFeedback.textContent = shareUrl;
+            dom.repCopyFeedback.classList.remove('hidden');
           }
         }
+      });
+    }
+
+    if (dom.btnRepNativeShare) {
+      dom.btnRepNativeShare.addEventListener('click', async () => {
+        if (!state.activeReport || typeof navigator.share !== 'function') return;
+        const shareUrl = getCanonicalReportUrl(state.activeReport.id);
+        try {
+          await navigator.share({
+            title: state.activeReport.title,
+            text: state.activeReport.summary || state.activeReport.title,
+            url: shareUrl
+          });
+        } catch (_) { /* user cancelled share */ }
       });
     }
 
