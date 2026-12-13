@@ -1948,7 +1948,7 @@ html, body {
 
 .exp-tabs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 4px;
   padding: 3px;
   background: var(--bg-elevated);
@@ -2299,6 +2299,109 @@ html, body {
   color: var(--text-muted);
 }
 
+.exp-domain-tip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--active-bg);
+  border: 1px solid var(--border-strong);
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+.exp-risk-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.exp-risk-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.exp-risk-header h4 {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.exp-risk-badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.exp-risk-badge.risk-critical {
+  background: var(--badge-crit-bg);
+  color: var(--badge-crit-fg);
+  border: 1px solid rgba(244, 63, 94, 0.45);
+}
+
+.exp-risk-badge.risk-high {
+  background: var(--badge-high-bg);
+  color: var(--badge-high-fg);
+  border: 1px solid rgba(249, 115, 22, 0.45);
+}
+
+.exp-risk-badge.risk-moderate {
+  background: var(--badge-med-bg);
+  color: var(--badge-med-fg);
+  border: 1px solid rgba(234, 179, 8, 0.45);
+}
+
+.exp-risk-badge.risk-low {
+  background: var(--live-bg);
+  color: var(--live-fg);
+  border: 1px solid var(--live-border);
+}
+
+.exp-risk-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.exp-risk-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 9px;
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  border-left: 3px solid var(--accent-cyan);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-body);
+}
+
+.exp-risk-item.sev-critical { border-left-color: var(--sev-critical); }
+.exp-risk-item.sev-high { border-left-color: var(--sev-high); }
+.exp-risk-item.sev-medium { border-left-color: var(--sev-medium); }
+.exp-risk-item.sev-info { border-left-color: var(--accent-emerald); }
+
+.exp-risk-item strong {
+  color: var(--text-primary);
+  font-size: 12px;
+}
+
 @media (max-width: 640px) {
   .suite-pills {
     display: grid;
@@ -2320,7 +2423,13 @@ html, body {
   }
 
   .exp-tabs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .exp-tab {
+    flex: 1 1 calc(33.33% - 4px);
+    text-align: center;
   }
 
   .exp-form {

@@ -79,7 +79,7 @@
     collapsedDomains: new Set(),
     collapsedIssues: new Set(),
     selectedNodeId: null,
-    expMode: 'org'
+    expMode: 'domain'
   };
 
   const dom = {
@@ -1549,15 +1549,15 @@
     const workerUrl = getShodanWorkerUrl();
     dom.expProxyDot.classList.toggle('connected', Boolean(workerUrl));
     if (workerUrl) {
-      dom.expProxyStatusText.textContent = 'Live Exposure Engine active • In-page Org, Port & IP Address lookups ready';
+      dom.expProxyStatusText.textContent = 'Live Exposure Engine active • In-page Domain, Org, Port & IP lookups ready';
       if (dom.expWorkerUrlInput) dom.expWorkerUrlInput.value = workerUrl;
     } else {
-      dom.expProxyStatusText.textContent = 'IP Address & Watchlist active • Org & Port queries open directly in Shodan';
+      dom.expProxyStatusText.textContent = 'IP Address & Watchlist active • Domain, Org & Port queries open directly in Shodan';
     }
   }
 
   function setExposureMode(mode) {
-    state.expMode = ['org', 'port', 'ip', 'query'].includes(mode) ? mode : 'org';
+    state.expMode = ['domain', 'org', 'port', 'ip', 'query'].includes(mode) ? mode : 'domain';
     if (dom.expModeTabs) {
       dom.expModeTabs.querySelectorAll('.exp-tab').forEach(tab => {
         const active = tab.dataset.mode === state.expMode;
@@ -1566,10 +1566,11 @@
       });
     }
     const placeholders = {
+      domain: 'e.g., example.com, mozilla.org, cloudflare.com...',
       org: 'e.g., Cloudflare, Microsoft, OVH...',
       port: 'e.g., 11434 (Ollama), 3389 (RDP), 6379 (Redis)...',
       ip: 'e.g., 1.1.1.1 or 8.8.8.8...',
-      query: 'e.g., product:"OpenSSH" or http.title:"Open WebUI"'
+      query: 'e.g., product:"OpenSSH" or http.title:"FortiGate"'
     };
     if (dom.expQueryInput) {
       dom.expQueryInput.placeholder = placeholders[state.expMode];
@@ -1585,7 +1586,16 @@
     if (!val) return '';
 
     let q = '';
-    if (mode === 'org') {
+    if (mode === 'domain') {
+      const cleanDomain = val
+        .replace(/^hostname:/i, '')
+        .replace(/^https?:\/\//i, '')
+        .split('/')[0]
+        .replace(/["\\\s]/g, '')
+        .toLowerCase();
+      if (!cleanDomain || !cleanDomain.includes('.')) return '';
+      q = `hostname:${cleanDomain}`;
+    } else if (mode === 'org') {
       const cleanOrg = val.replace(/^org:/i, '').replace(/["\\]/g, '').trim();
       q = /\s/.test(cleanOrg) ? `org:"${cleanOrg}"` : `org:${cleanOrg}`;
     } else if (mode === 'port') {
@@ -1602,6 +1612,16 @@
       q += ` country:${country}`;
     }
     return q;
+  }
+
+  function guessDomainFromOrg(rawVal) {
+    const clean = (rawVal || '').replace(/^org:/i, '').replace(/["']/g, '').trim().toLowerCase();
+    if (/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(clean)) return clean;
+    const stripped = clean
+      .replace(/\b(inc|incorporated|llc|ltd|limited|corp|corporation|co|gmbh|kg|plc|sa|sarl|bv|ag)\b\.?/g, ' ')
+      .replace(/[^a-z0-9]+/g, '')
+      .trim();
+    return stripped.length >= 2 ? `${stripped}.com` : '';
   }
 
   function findCorrelatedBrainMapNodes(terms) {
@@ -1645,6 +1665,128 @@
     return matches;
   }
 
+  const CRITICAL_INTERNAL_PORTS = {
+    23: 'Telnet',
+    161: 'SNMP',
+    445: 'SMB',
+    3306: 'MySQL',
+    5432: 'PostgreSQL',
+    6379: 'Redis',
+    9200: 'Elasticsearch',
+    11434: 'Ollama AI',
+    27017: 'MongoDB'
+  };
+
+  const SENSITIVE_ADMIN_PORTS = {
+    22: 'SSH',
+    3389: 'RDP',
+    5900: 'VNC',
+    8443: 'Admin/VPN HTTPS',
+    10443: 'SSL VPN',
+    9443: 'Mgmt HTTPS',
+    4443: 'Admin HTTPS',
+    2082: 'cPanel',
+    2087: 'WHM',
+    8080: 'Alt Web/Proxy'
+  };
+
+  const EXPECTED_WEB_PORTS = {
+    53: 'DNS',
+    80: 'HTTP',
+    443: 'HTTPS'
+  };
+
+  function renderAttackSurfaceAssessment(container, { portNumbers, productNames, cves = [], correlatedMatches = [], total = 0 }) {
+    const critPorts = [];
+    const adminPorts = [];
+    const webPorts = [];
+    for (const p of portNumbers || []) {
+      const num = Number(p);
+      if (CRITICAL_INTERNAL_PORTS[num]) critPorts.push(`${num} (${CRITICAL_INTERNAL_PORTS[num]})`);
+      else if (SENSITIVE_ADMIN_PORTS[num]) adminPorts.push(`${num} (${SENSITIVE_ADMIN_PORTS[num]})`);
+      else if (EXPECTED_WEB_PORTS[num]) webPorts.push(`${num} (${EXPECTED_WEB_PORTS[num]})`);
+    }
+
+    const kevOrCrit = correlatedMatches.filter(n => n.cisa_kev || n.severity === 'Critical');
+    const sensitiveProds = (productNames || []).filter(p =>
+      /(forti|big-?ip|exchange|citrix|ivanti|ollama|iis|apache|nginx|openssh|kubernetes|vmware|pulse|sonicwall)/i.test(p)
+    );
+
+    let levelClass = 'risk-low';
+    let levelLabel = 'LOW / PUBLIC EDGE';
+    if (critPorts.length > 0 || cves.length >= 3) {
+      levelClass = 'risk-critical';
+      levelLabel = 'CRITICAL EXPOSURE';
+    } else if (adminPorts.length > 0 || kevOrCrit.length > 0) {
+      levelClass = 'risk-high';
+      levelLabel = 'ELEVATED ATTACK SURFACE';
+    } else if (webPorts.length > 0 || total > 0) {
+      levelClass = 'risk-moderate';
+      levelLabel = 'WEB PERIMETER REVIEW';
+    }
+
+    const card = createEl('div', 'exp-risk-card');
+    const head = createEl('div', 'exp-risk-header');
+    head.appendChild(createEl('h4', null, 'Attack Surface & Team Action Assessment'));
+    head.appendChild(createEl('span', `exp-risk-badge ${levelClass}`, levelLabel));
+    card.appendChild(head);
+
+    const list = createEl('div', 'exp-risk-list');
+    const addItem = (sevClass, title, body) => {
+      const row = createEl('div', `exp-risk-item ${sevClass}`);
+      row.appendChild(createEl('strong', null, title));
+      row.appendChild(createEl('span', null, body));
+      list.appendChild(row);
+    };
+
+    if (critPorts.length > 0) {
+      addItem(
+        'sev-critical',
+        `Should NOT Be Open to Web: ${critPorts.join(', ')}`,
+        'Internal databases, file shares, SNMP, or AI inference APIs are directly reachable on the public internet. Restrict behind VPN/VPC or IP allowlists unless strictly required.'
+      );
+    }
+
+    if (adminPorts.length > 0) {
+      addItem(
+        'sev-high',
+        `Sensitive Admin / Remote Access Exposed: ${adminPorts.join(', ')}`,
+        'Remote management consoles and VPN/SSH/RDP ports expand brute-force and exploit blast radius. Verify MFA, Zero-Trust access, and restrict management interfaces to trusted IPs.'
+      );
+    }
+
+    if (webPorts.length > 0) {
+      const prodNote = sensitiveProds.length
+        ? ` Detected edge software (${sensitiveProds.slice(0, 4).join(', ')}) should be audited for emergency patches and WAF coverage.`
+        : ' Standard public web/DNS traffic—confirm TLS hygiene, WAF rules, and that retired subdomains are decommissioned.';
+      addItem('sev-info', `Public Web-Facing Ports: ${webPorts.join(', ')}`, prodNote.trim());
+    }
+
+    if (cves.length > 0 || kevOrCrit.length > 0) {
+      const cveText = cves.length
+        ? `${cves.length} known CVE(s) detected on this host (${cves.slice(0, 4).join(', ')})`
+        : `${kevOrCrit.length} Critical/CISA KEV Brain Map advisories match technologies seen here`;
+      addItem(
+        'sev-critical',
+        'Vulnerability & Patch Priority Signal',
+        `${cveText}. Review correlated Brain Map nodes below for CVSS telemetry, MITRE TTPs, and NIST/ISO remediation steps.`
+      );
+    }
+
+    if (list.childElementCount === 0) {
+      addItem(
+        'sev-info',
+        total > 0 ? 'Publicly Reachable Footprint Detected' : 'No Public Services Found for This Filter',
+        total > 0
+          ? 'Review detected ports and software banners in Shodan to confirm only intentional public services remain exposed.'
+          : 'Try Domain lookup (hostname:company.com) if assets are hosted behind AWS, Azure, or Cloudflare.'
+      );
+    }
+
+    card.appendChild(list);
+    container.appendChild(card);
+  }
+
   function renderCorrelatedNodesCard(container, terms) {
     const matches = findCorrelatedBrainMapNodes(terms);
     const card = createEl('div', 'exp-facet-card');
@@ -1653,7 +1795,7 @@
     if (matches.length === 0) {
       card.appendChild(createEl('span', 'exposure-submeta', 'No matching advisories in the current 30-day archive.'));
       container.appendChild(card);
-      return;
+      return matches;
     }
 
     const list = createEl('div', 'exp-chip-row');
@@ -1674,6 +1816,7 @@
     }
     card.appendChild(list);
     container.appendChild(card);
+    return matches;
   }
 
   function renderWatchlistGrid() {
@@ -1826,6 +1969,17 @@
         if (cpes.length) {
           renderFacetCard(grid, 'Detected Software CPEs', cpes.slice(0, 8).map(c => ({ value: c })), null);
         }
+        const cpeProducts = cpes
+          .map(c => String(c).replace(/^cpe:(?:2\.3:)?[aho]:/i, '').split(':')[1] || '')
+          .filter(Boolean);
+        const ipMatches = findCorrelatedBrainMapNodes([...vulns, ...cpes]);
+        renderAttackSurfaceAssessment(dom.expResults, {
+          portNumbers: ports,
+          productNames: cpeProducts,
+          cves: vulns,
+          correlatedMatches: ipMatches,
+          total: ports.length
+        });
         dom.expResults.appendChild(grid);
 
         renderCorrelatedNodesCard(dom.expResults, [...vulns, ...cpes]);
@@ -1836,11 +1990,19 @@
       return;
     }
 
-    // Mode 2: Organization / Port / Custom Query via Worker Proxy (0 credits) + Pre-indexed Fallback
+    // Mode 2: Domain / Organization / Port / Custom Query via Worker Proxy (0 credits) + Pre-indexed Fallback
     const query = buildShodanSearchQuery(mode, rawVal, dom.expCountryInput?.value);
     if (!query) {
       dom.expResults.innerHTML = '';
-      dom.expResults.appendChild(createEl('p', 'exposure-submeta', 'Enter a valid organization name, numeric port, or Shodan filter query.'));
+      dom.expResults.appendChild(
+        createEl(
+          'p',
+          'exposure-submeta',
+          mode === 'domain'
+            ? 'Enter a valid domain name (for example: example.com).'
+            : 'Enter a valid organization name, numeric port, or Shodan filter query.'
+        )
+      );
       return;
     }
 
@@ -1916,7 +2078,44 @@
       hero.appendChild(extBtn);
       dom.expResults.appendChild(hero);
 
+      if (mode === 'org' && Number(data.total || 0) < 15) {
+        const suggestedDomain = guessDomainFromOrg(rawVal);
+        if (suggestedDomain) {
+          const tip = createEl('div', 'exp-domain-tip');
+          tip.appendChild(
+            createEl(
+              'span',
+              null,
+              `Only ${formatExposureCount(data.total)} WHOIS-owned IP(s) matched org:"${rawVal}". Cloud-hosted web apps (AWS/Azure/Cloudflare) appear under Domain lookup.`
+            )
+          );
+          const tipBtn = createEl('button', 'sg-primary-btn', `Check Domain: ${suggestedDomain}`);
+          tipBtn.type = 'button';
+          tipBtn.addEventListener('click', () => {
+            setExposureMode('domain');
+            dom.expQueryInput.value = suggestedDomain;
+            runExposureLookup();
+          });
+          tip.appendChild(tipBtn);
+          dom.expResults.appendChild(tip);
+        }
+      }
+
       const facets = data.facets || {};
+      const facetTerms = [
+        rawVal,
+        ...(facets.product || []).slice(0, 4).map(p => p.value),
+        ...(facets.org || []).slice(0, 2).map(o => o.value)
+      ];
+      const correlatedMatches = findCorrelatedBrainMapNodes(facetTerms);
+
+      renderAttackSurfaceAssessment(dom.expResults, {
+        portNumbers: (facets.port || []).map(p => p.value),
+        productNames: (facets.product || []).map(p => p.value),
+        correlatedMatches,
+        total: Number(data.total || 0)
+      });
+
       const grid = createEl('div', 'exp-facets-grid');
       renderFacetCard(grid, 'Top Organizations / ASNs', facets.org || [], (orgName) => {
         setExposureMode('org');
@@ -1941,11 +2140,6 @@
         dom.expResults.appendChild(grid);
       }
 
-      const facetTerms = [
-        rawVal,
-        ...(facets.product || []).slice(0, 4).map(p => p.value),
-        ...(facets.org || []).slice(0, 2).map(o => o.value)
-      ];
       renderCorrelatedNodesCard(dom.expResults, facetTerms);
     } catch (err) {
       dom.expResults.innerHTML = '';

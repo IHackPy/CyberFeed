@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=11" />
+  <link rel="stylesheet" href="css/styles.css?v=12" />
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="public/icons/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="public/icons/favicon-16x16.png" />
@@ -477,9 +477,9 @@
             <div class="sg-title-row">
               <h2 id="exp-modal-title">Exposure Explorer</h2>
               <span class="sg-by-badge">by CyberFeed</span>
-              <span class="sg-airgap-badge">IP &bull; Org &bull; Port Radar</span>
+              <span class="sg-airgap-badge">Domain &bull; Org &bull; Port &bull; IP</span>
             </div>
-            <p class="sg-subtitle">Look up open ports and CVEs on any IP address, or inspect exposed Organizations and Ports correlated with CyberFeed&rsquo;s Threat Brain Map.</p>
+            <p class="sg-subtitle">Inspect cloud/web Domains, WHOIS Organizations, open Ports, and IP addresses &mdash; with Attack Surface Risk analysis linked to CyberFeed&rsquo;s Threat Brain Map.</p>
           </div>
         </div>
         <button type="button" id="btn-close-exposure" class="close-drawer-btn" aria-label="Close Exposure Explorer modal">&times;</button>
@@ -488,7 +488,8 @@
       <div class="suite-modal-body">
         <!-- Lookup Mode Tabs -->
         <div class="exp-tabs" id="exp-mode-tabs" role="tablist" aria-label="Exposure lookup mode">
-          <button type="button" class="exp-tab active" data-mode="org" role="tab" aria-selected="true">Organization</button>
+          <button type="button" class="exp-tab active" data-mode="domain" role="tab" aria-selected="true">Domain</button>
+          <button type="button" class="exp-tab" data-mode="org" role="tab" aria-selected="false">Organization</button>
           <button type="button" class="exp-tab" data-mode="port" role="tab" aria-selected="false">Port</button>
           <button type="button" class="exp-tab" data-mode="ip" role="tab" aria-selected="false">IP Address</button>
           <button type="button" class="exp-tab" data-mode="query" role="tab" aria-selected="false">Custom Query</button>
@@ -500,7 +501,7 @@
             type="text"
             id="exp-query-input"
             class="exp-input"
-            placeholder="e.g., Cloudflare, Microsoft, OVH..."
+            placeholder="e.g., example.com, mozilla.org, cloudflare.com..."
             autocomplete="off"
           />
           <input
@@ -518,10 +519,10 @@
         <!-- Quick Presets -->
         <div class="exp-presets" id="exp-presets">
           <span class="exp-presets-label">Try:</span>
+          <button type="button" class="exp-preset-chip" data-mode="domain" data-value="mozilla.org">Domain: mozilla.org</button>
           <button type="button" class="exp-preset-chip" data-mode="org" data-value="Cloudflare">Org: Cloudflare</button>
           <button type="button" class="exp-preset-chip" data-mode="port" data-value="11434">Port 11434 (Ollama AI)</button>
           <button type="button" class="exp-preset-chip" data-mode="port" data-value="3389">Port 3389 (RDP)</button>
-          <button type="button" class="exp-preset-chip" data-mode="port" data-value="6379">Port 6379 (Redis)</button>
           <button type="button" class="exp-preset-chip" data-mode="ip" data-value="1.1.1.1">IP: 1.1.1.1</button>
         </div>
 
@@ -568,6 +569,6 @@
     </div>
   </div>
 
-  <script src="js/app.js?v=11"></script>
+  <script src="js/app.js?v=13"></script>
 </body>
 </html>
