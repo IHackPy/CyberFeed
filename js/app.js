@@ -83,7 +83,9 @@
     expMode: 'domain',
     reportsList: [],
     activeReport: null,
-    activeReportMarkdown: ''
+    activeReportMarkdown: '',
+    exposureCache: new Map(),
+    reportTextCache: new Map()
   };
 
   const dom = {
@@ -200,6 +202,37 @@
     btnRepNativeShare: document.getElementById('btn-rep-native-share'),
     repCopyFeedback: document.getElementById('rep-copy-feedback')
   };
+
+  let fcoseLoadPromise = null;
+
+  function loadExternalScript(src) {
+    return new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = false;
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error(`Failed to load ${src}`));
+      document.head.appendChild(s);
+    });
+  }
+
+  function ensureFcoseLoaded() {
+    if (hasLayout('fcose')) return Promise.resolve(true);
+    if (fcoseLoadPromise) return fcoseLoadPromise;
+    fcoseLoadPromise = (async () => {
+      try {
+        await loadExternalScript('https://cdn.jsdelivr.net/npm/layout-base@2.0.1/layout-base.js');
+        await loadExternalScript('https://cdn.jsdelivr.net/npm/cose-base@2.2.0/cose-base.js');
+        await loadExternalScript('https://cdn.jsdelivr.net/npm/cytoscape-fcose@2.2.0/cytoscape-fcose.min.js');
+        registerCytoscapePlugins();
+        return hasLayout('fcose');
+      } catch (err) {
+        console.warn('Lazy fcose load failed; falling back to built-in cose layout.', err);
+        return false;
+      }
+    })();
+    return fcoseLoadPromise;
+  }
 
   function registerCytoscapePlugins() {
     if (typeof cytoscape === 'undefined') return;
@@ -1952,17 +1985,26 @@
       }
 
       try {
-        const resp = await fetch(`https://internetdb.shodan.io/${encodeURIComponent(rawVal)}`);
+        const cacheKey = `ip:${rawVal}`;
+        let data = state.exposureCache.get(cacheKey);
+        if (!data) {
+          const resp = await fetch(`https://internetdb.shodan.io/${encodeURIComponent(rawVal)}`);
+          if (resp.status === 404) {
+            state.exposureCache.set(cacheKey, { notFound: true });
+            data = { notFound: true };
+          } else if (!resp.ok) {
+            throw new Error(`InternetDB HTTP ${resp.status}`);
+          } else {
+            data = await resp.json();
+            state.exposureCache.set(cacheKey, data);
+          }
+        }
         dom.expResults.innerHTML = '';
-        if (resp.status === 404) {
+        if (data.notFound) {
           dom.expResults.appendChild(createEl('div', 'exp-result-total', '0 indexed ports'));
           dom.expResults.appendChild(createEl('p', 'exposure-submeta', `No open ports or vulnerabilities currently recorded for ${rawVal} in Shodan InternetDB.`));
           return;
         }
-        if (!resp.ok) {
-          throw new Error(`InternetDB HTTP ${resp.status}`);
-        }
-        const data = await resp.json();
         const ports = data.ports || [];
         const vulns = data.vulns || [];
         const cpes = data.cpes || [];
@@ -2102,17 +2144,23 @@
     }
 
     try {
-      const resp = await fetch(`${workerUrl}/count?q=${encodeURIComponent(query)}&facets=org:8,port:8,country:8,product:8`);
-      const data = await resp.json();
-      if (!resp.ok) {
-        throw new Error(data.error || `Worker HTTP ${resp.status}`);
+      const cacheKey = `worker:${query}`;
+      let data = state.exposureCache.get(cacheKey);
+      const fromMemCache = Boolean(data);
+      if (!data) {
+        const resp = await fetch(`${workerUrl}/count?q=${encodeURIComponent(query)}&facets=org:8,port:8,country:8,product:8`);
+        data = await resp.json();
+        if (!resp.ok) {
+          throw new Error(data.error || `Worker HTTP ${resp.status}`);
+        }
+        state.exposureCache.set(cacheKey, data);
       }
 
       dom.expResults.innerHTML = '';
       const hero = createEl('div', 'exp-result-hero');
       const heroLeft = createEl('div');
       heroLeft.appendChild(createEl('div', 'exp-result-total', `${formatExposureCount(data.total)} exposed hosts`));
-      heroLeft.appendChild(createEl('div', 'exp-result-query', `Query: ${data.query || query} • Aggregate count (0 Shodan credits)`));
+      heroLeft.appendChild(createEl('div', 'exp-result-query', `Query: ${data.query || query} • Aggregate count (${fromMemCache ? 'Cached Instant' : '0 Shodan credits'})`));
       hero.appendChild(heroLeft);
 
       const extBtn = createEl('a', 'sg-secondary-btn', 'Inspect Hosts on Shodan ↗');
@@ -2496,9 +2544,13 @@
     }
 
     try {
-      const resp = await fetch(rep.markdown_file, { cache: 'no-store' });
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      const md = await resp.text();
+      let md = state.reportTextCache.get(rep.id);
+      if (!md) {
+        const resp = await fetch(rep.markdown_file, { cache: 'no-cache' });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        md = await resp.text();
+        state.reportTextCache.set(rep.id, md);
+      }
       state.activeReportMarkdown = md;
       renderMarkdownSafe(md, dom.repReaderBody);
       dom.repReaderBody.scrollTop = 0;
@@ -2512,7 +2564,7 @@
   async function ensureReportsLoaded() {
     if (state.reportsList.length > 0) return state.reportsList;
     try {
-      const resp = await fetch(REPORTS_INDEX_URL, { cache: 'no-store' });
+      const resp = await fetch(REPORTS_INDEX_URL, { cache: 'no-cache' });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const data = await resp.json();
       state.reportsList = Array.isArray(data.reports) ? data.reports : [];
@@ -2526,7 +2578,26 @@
   async function openReportsModal(requestedReportId = null) {
     if (!dom.reportsModal) return;
     dom.reportsModal.classList.remove('hidden');
-    await ensureReportsLoaded();
+
+    const cleanId = typeof requestedReportId === 'string' && /^[A-Za-z0-9._-]{1,64}$/.test(requestedReportId.trim())
+      ? requestedReportId.trim()
+      : '';
+    if (cleanId && !state.reportTextCache.has(cleanId)) {
+      const specPath = `public/data/reports/${cleanId}.md`;
+      if (isSafeReportFilePath(specPath)) {
+        // Speculatively fetch both index.json and <id>.md in parallel to remove the serial waterfall
+        const [_, specMd] = await Promise.all([
+          ensureReportsLoaded(),
+          fetch(specPath, { cache: 'no-cache' }).then(r => (r.ok ? r.text() : '')).catch(() => '')
+        ]);
+        if (specMd) state.reportTextCache.set(cleanId, specMd);
+      } else {
+        await ensureReportsLoaded();
+      }
+    } else {
+      await ensureReportsLoaded();
+    }
+
     if (state.reportsList.length === 0) {
       if (dom.repList) {
         dom.repList.innerHTML = '';
@@ -2534,7 +2605,7 @@
       }
       return;
     }
-    const targetId = requestedReportId || state.activeReport?.id || state.reportsList[0].id;
+    const targetId = cleanId || state.activeReport?.id || state.reportsList[0].id;
     await selectReport(targetId, { syncUrl: Boolean(requestedReportId) });
   }
 
@@ -2564,11 +2635,14 @@
     }
   }
 
-  function setViewMode(mode) {
+  async function setViewMode(mode) {
     state.viewMode = mode;
     dom.btnRadialView.classList.toggle('active', mode === 'radial');
     dom.btnTreeView.classList.toggle('active', mode === 'tree');
     dom.btnGraphView.classList.toggle('active', mode === 'graph');
+    if (mode === 'graph' && !hasLayout('fcose')) {
+      await ensureFcoseLoaded();
+    }
     renderGraph();
   }
 
@@ -3012,8 +3086,12 @@
     registerCytoscapePlugins();
     bindEvents();
 
+    const urlParams = new URLSearchParams(window.location.search);
+    const deepReportId = urlParams.get('report');
+    const reportPromise = deepReportId ? openReportsModal(deepReportId) : null;
+
     try {
-      const response = await fetch(DATA_URL, { cache: 'no-store' });
+      const response = await fetch(DATA_URL, { cache: 'no-cache' });
       if (!response.ok) {
         throw new Error(`HTTP ${response.status} loading ${DATA_URL}`);
       }
@@ -3025,11 +3103,11 @@
       dom.syncMeta.textContent = `Last Sync: ${genAt} • ${windowDays}-Day Rolling Archive`;
 
       renderGraph();
-
-      const urlParams = new URLSearchParams(window.location.search);
-      const deepReportId = urlParams.get('report');
-      if (deepReportId) {
-        openReportsModal(deepReportId);
+      if (state.activeReport) {
+        updateReportActionsState(state.activeReport);
+      }
+      if (reportPromise) {
+        await reportPromise;
       }
     } catch (err) {
       console.error('Failed to load brain map data:', err);
