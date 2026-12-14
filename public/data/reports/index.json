@@ -1,6 +1,33 @@
 {
-  "updated_at": "2026-12-13T16:10:00Z",
+  "updated_at": "2026-12-14T18:32:19Z",
   "reports": [
+    {
+      "id": "CF-TI-2026-1214-WEEKLY",
+      "week": "2026-W51",
+      "date": "2026-12-14",
+      "title": "Weekly Threat & Exposure Digest (2026-W51): Ivanti ITSM RCE Vulnerability Under Active Exploitation",
+      "summary": "Trailing 7-day summary across 172 tracked advisories and global port exposure telemetry.",
+      "tlp": "TLP:CLEAR",
+      "domain": "domain-vuln",
+      "domain_label": "Vulnerabilities & Exploits",
+      "severity": "Critical",
+      "cvss_score": 10.0,
+      "cve_ids": [
+        "CVE-2026-142748",
+        "CVE-2026-140097",
+        "CVE-2026-23871",
+        "CVE-2026-52910"
+      ],
+      "tags": [
+        "2026-W51",
+        "Weekly Digest",
+        "Vulnerabilities & Exploits"
+      ],
+      "markdown_file": "public/data/reports/CF-TI-2026-1214-WEEKLY.md",
+      "brain_map_node_id": "issue-ivanti-itsm-rce-vulnerability-under-active",
+      "exposure_mode": "query",
+      "exposure_query": "product:\"Ivanti IT Service Management (ITSM)\""
+    },
     {
       "id": "CF-TI-2026-1213-01",
       "week": "2026-W50",
@@ -12,8 +39,15 @@
       "domain_label": "AI & Agentic Security",
       "severity": "High",
       "cvss_score": 8.1,
-      "cve_ids": ["CVE-2026-131837"],
-      "tags": ["AI Security", "llama.cpp", "RCE", "Port 11434"],
+      "cve_ids": [
+        "CVE-2026-131837"
+      ],
+      "tags": [
+        "AI Security",
+        "llama.cpp",
+        "RCE",
+        "Port 11434"
+      ],
       "markdown_file": "public/data/reports/CF-TI-2026-1213-01.md",
       "brain_map_node_id": "issue-cve-2026-131837",
       "exposure_mode": "query",
