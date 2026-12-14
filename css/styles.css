@@ -2649,6 +2649,11 @@ html, body {
   border-bottom: none;
 }
 
+.rep-table th code,
+.rep-table td code {
+  white-space: nowrap;
+}
+
 .rep-share-bar {
   display: flex;
   align-items: center;
@@ -2757,5 +2762,99 @@ html, body {
     font-size: 10.5px;
     padding: 4px 6px;
     min-height: 30px;
+  }
+
+  /* Compact mobile Weekly Reports modal reader & tables */
+  .rep-modal-card {
+    height: 95dvh;
+    max-height: 95dvh;
+  }
+
+  .rep-modal-card .suite-modal-header {
+    padding: 10px 12px;
+  }
+
+  .rep-modal-card .sg-by-badge,
+  .rep-modal-card .sg-subtitle {
+    display: none;
+  }
+
+  .rep-modal-card .rep-modal-body {
+    padding: 10px 12px;
+  }
+
+  .rep-modal-card .rep-layout {
+    gap: 8px;
+  }
+
+  .rep-modal-card .rep-sidebar {
+    gap: 6px;
+    padding-bottom: 6px;
+    max-height: 108px;
+  }
+
+  .rep-modal-card .rep-search-input {
+    padding: 6px 10px;
+    font-size: 12px;
+    min-height: 32px;
+  }
+
+  .rep-modal-card .rep-list-item {
+    padding: 7px 9px;
+    gap: 3px;
+  }
+
+  .rep-modal-card .rep-reader-wrap {
+    gap: 8px;
+  }
+
+  .rep-modal-card .rep-actions-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+
+  .rep-modal-card .rep-actions-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rep-modal-card .rep-actions-bar .drawer-action-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 11px;
+    padding: 5px 9px;
+  }
+
+  .rep-modal-card .rep-reader-body {
+    padding-right: 4px;
+    font-size: 13px;
+  }
+
+  .rep-modal-card .rep-table {
+    font-size: 11.5px;
+  }
+
+  .rep-modal-card .rep-table th,
+  .rep-modal-card .rep-table td {
+    padding: 6px 8px;
+  }
+
+  .rep-modal-card .suite-modal-footer {
+    padding: 8px 12px max(8px, env(safe-area-inset-bottom));
+    gap: 6px;
+  }
+
+  .rep-modal-card .rep-share-bar {
+    gap: 6px;
+  }
+
+  .rep-modal-card .rep-share-bar .sg-secondary-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    text-align: center;
+    font-size: 11px;
+    padding: 6px 8px;
   }
 }
