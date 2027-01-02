@@ -5,7 +5,15 @@
   const REPORTS_INDEX_URL = 'public/data/reports/index.json';
   const THEME_STORAGE_KEY = 'cyberfeed-theme';
   const SHODAN_WORKER_STORAGE_KEY = 'cyberfeed-shodan-worker-url';
+  const STACK_STORAGE_KEY = 'cyberfeed-my-stack';
   const DEFAULT_SHODAN_WORKER_URL = 'https://cyberfeed-shodan-proxy.ihackpy.workers.dev';
+
+  const STACK_PRESETS = [
+    'SAP', 'Oracle', 'VMware', 'Veeam', 'F5 BIG-IP', 'Fortinet',
+    'Palo Alto', 'Ivanti', 'Cisco', 'Microsoft', 'Citrix', 'Zyxel',
+    'GitLab', 'Kubernetes', 'Argo CD', 'Next.js', 'Drupal', 'WordPress',
+    'Ollama', 'Redis', 'PostgreSQL', 'Apache', 'Nginx'
+  ];
 
   const DEFAULT_WATCHED_PORTS = [
     { port: '11434', label: 'Ollama AI API', query: 'port:11434' },
@@ -77,6 +85,10 @@
     dateFilter: '30d',
     domainFilter: 'all',
     searchQuery: '',
+    onlyPriority: false,
+    onlyKev: false,
+    onlyStack: false,
+    myStack: [],
     collapsedDomains: new Set(),
     collapsedIssues: new Set(),
     selectedNodeId: null,
@@ -126,6 +138,27 @@
     statKev: document.getElementById('stat-kev'),
     statIssues: document.getElementById('stat-issues'),
     statEntities: document.getElementById('stat-entities'),
+    kpiStackChip: document.getElementById('kpi-stack-chip'),
+    statStack: document.getElementById('stat-stack'),
+    btnTriagePriority: document.getElementById('btn-triage-priority'),
+    btnTriageKev: document.getElementById('btn-triage-kev'),
+    btnTriageStack: document.getElementById('btn-triage-stack'),
+    triageStackCount: document.getElementById('triage-stack-count'),
+    btnOpenStack: document.getElementById('btn-open-stack'),
+    stackPillCount: document.getElementById('stack-pill-count'),
+    stackModal: document.getElementById('stack-modal'),
+    stackModalBackdrop: document.getElementById('stack-modal-backdrop'),
+    btnCloseStack: document.getElementById('btn-close-stack'),
+    btnCloseStackFooter: document.getElementById('btn-close-stack-footer'),
+    stackAddForm: document.getElementById('stack-add-form'),
+    stackCustomInput: document.getElementById('stack-custom-input'),
+    stackPresets: document.getElementById('stack-presets'),
+    stackSavedCount: document.getElementById('stack-saved-count'),
+    btnClearStack: document.getElementById('btn-clear-stack'),
+    stackActiveChips: document.getElementById('stack-active-chips'),
+    stackMatchSummary: document.getElementById('stack-match-summary'),
+    stackMatchList: document.getElementById('stack-match-list'),
+    btnStackToggleFilter: document.getElementById('btn-stack-toggle-filter'),
 
     drawer: document.getElementById('detail-drawer'),
     closeDrawer: document.getElementById('close-drawer'),
@@ -328,28 +361,131 @@
     return (node.severity || 'Info').toLowerCase() === state.severityFilter.toLowerCase();
   }
 
+  function loadMyStack() {
+    try {
+      const raw = localStorage.getItem(STACK_STORAGE_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      return parsed
+        .map(s => String(s || '').trim())
+        .filter(Boolean)
+        .slice(0, 40);
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveMyStack(items) {
+    state.myStack = items;
+    try {
+      localStorage.setItem(STACK_STORAGE_KEY, JSON.stringify(items));
+    } catch (_) { /* ignore storage errors */ }
+  }
+
+  function getPriorityScore(node) {
+    if (!node || node.node_type !== 'issue') return 0;
+    if (typeof node.priority_score === 'number') return node.priority_score;
+    let score = typeof node.cvss_score === 'number'
+      ? node.cvss_score * 4.5
+      : ({ Critical: 38, High: 28, Medium: 18, Info: 8 }[node.severity || 'Info'] ?? 10);
+    if (node.cisa_kev) score += 25;
+    if (String(node.ransomware_use || '').toLowerCase() === 'known') score += 12;
+    if (typeof node.epss_score === 'number') score += node.epss_score * 15;
+    if (node.has_poc || (Array.isArray(node.poc_refs) && node.poc_refs.length > 0)) score += 5;
+    const expTotal = node.shodan_exposure?.total;
+    if (typeof expTotal === 'number' && expTotal > 0) score += expTotal >= 1000 ? 5 : 2;
+    return Math.min(100, Math.max(0, Math.round(score)));
+  }
+
+  function getLinkedVendorsText(node) {
+    if (!state.raw || !node) return '';
+    const allNodes = state.raw.nodes || [];
+    const nodeById = new Map(allNodes.map(n => [n.id, n]));
+    const names = [];
+    for (const e of state.raw.edges || []) {
+      if (e.source === node.id && e.relation === 'affects_vendor') {
+        const v = nodeById.get(e.target);
+        if (v?.label) names.push(v.label);
+      }
+    }
+    return names.join(' ');
+  }
+
+  function escapeRegExp(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function matchesMyStack(node, linkedVendorsText = '') {
+    if (!node || node.node_type !== 'issue' || state.myStack.length === 0) return false;
+    const haystack = [
+      node.label,
+      node.summary,
+      ...(node.affected_tech || []),
+      ...(node.cve_ids || []),
+      ...(node._keywords || []),
+      linkedVendorsText
+    ]
+      .filter(Boolean)
+      .join(' ');
+    return state.myStack.some(term => {
+      const needle = term.trim();
+      if (needle.length < 2) return false;
+      const boundaryRe = new RegExp(`(?:^|[^a-z0-9])${escapeRegExp(needle)}(?:$|[^a-z0-9])`, 'i');
+      return boundaryRe.test(haystack);
+    });
+  }
+
+  function matchesTriageFilters(node, isStackMatch) {
+    if (node.node_type !== 'issue') return true;
+    if (state.onlyPriority && getPriorityScore(node) < 70) return false;
+    if (state.onlyKev && !node.cisa_kev && String(node.ransomware_use || '').toLowerCase() !== 'known') return false;
+    if (state.onlyStack && !isStackMatch) return false;
+    return true;
+  }
+
   function computeFilteredData() {
     const allNodes = state.raw?.nodes || [];
     const allEdges = state.raw?.edges || [];
     const nodeById = new Map(allNodes.map(n => [n.id, n]));
+
+    const vendorLabelsByIssue = new Map();
+    for (const e of allEdges) {
+      if (e.relation === 'affects_vendor') {
+        const v = nodeById.get(e.target);
+        if (v?.label) {
+          const prev = vendorLabelsByIssue.get(e.source) || '';
+          vendorLabelsByIssue.set(e.source, prev ? `${prev} ${v.label}` : v.label);
+        }
+      }
+    }
 
     const query = state.searchQuery.trim();
     const hasActiveFilter =
       state.severityFilter !== 'All' ||
       state.dateFilter !== '30d' ||
       state.domainFilter !== 'all' ||
+      state.onlyPriority ||
+      state.onlyKev ||
+      state.onlyStack ||
       query.length > 0;
 
     // Step 1: Filter issue nodes + direct entity search matches
     const matchingIssues = new Set();
     const matchingDirectEntities = new Set();
     const domainIssueCounts = new Map();
+    const stackMatchedIds = new Set();
+    let archiveStackMatchCount = 0;
 
     for (const node of allNodes) {
       if (node.node_type === 'issue') {
+        const isStackMatch = matchesMyStack(node, vendorLabelsByIssue.get(node.id) || '');
+        if (isStackMatch) stackMatchedIds.add(node.id);
         if (state.domainFilter !== 'all' && node.domain !== state.domainFilter) continue;
         if (!matchesDateFilter(node)) continue;
         if (!matchesSeverity(node)) continue;
+        if (isStackMatch) archiveStackMatchCount += 1;
+        if (!matchesTriageFilters(node, isStackMatch)) continue;
         if (!matchesSearch(node, query)) continue;
 
         domainIssueCounts.set(node.domain, (domainIssueCounts.get(node.domain) || 0) + 1);
@@ -367,16 +503,18 @@
       for (const edge of allEdges) {
         if (matchingDirectEntities.has(edge.target)) {
           const src = nodeById.get(edge.source);
-          if (
-            src &&
-            src.node_type === 'issue' &&
-            (state.domainFilter === 'all' || src.domain === state.domainFilter) &&
-            matchesDateFilter(src) &&
-            matchesSeverity(src) &&
-            !state.collapsedDomains.has(src.domain)
-          ) {
-            matchingIssues.add(src.id);
-            domainIssueCounts.set(src.domain, (domainIssueCounts.get(src.domain) || 0) + 1);
+          if (src && src.node_type === 'issue') {
+            const isStackMatch = stackMatchedIds.has(src.id);
+            if (
+              (state.domainFilter === 'all' || src.domain === state.domainFilter) &&
+              matchesDateFilter(src) &&
+              matchesSeverity(src) &&
+              matchesTriageFilters(src, isStackMatch) &&
+              !state.collapsedDomains.has(src.domain)
+            ) {
+              matchingIssues.add(src.id);
+              domainIssueCounts.set(src.domain, (domainIssueCounts.get(src.domain) || 0) + 1);
+            }
           }
         }
       }
@@ -444,7 +582,9 @@
       domainIssueCounts,
       matchingIssues,
       visibleEntityIds,
-      hasActiveFilter
+      hasActiveFilter,
+      stackMatchedIds,
+      archiveStackMatchCount
     };
   }
 
@@ -453,6 +593,8 @@
     return [...issues].sort((a, b) => {
       const sw = (sevWeight[a.severity] ?? 9) - (sevWeight[b.severity] ?? 9);
       if (sw !== 0) return sw;
+      const pw = getPriorityScore(b) - getPriorityScore(a);
+      if (pw !== 0) return pw;
       return (b.published_at || b.date || '').localeCompare(a.published_at || a.date || '');
     });
   }
@@ -853,6 +995,15 @@
         }
       },
       {
+        selector: 'node[node_type="issue"][?stackMatch]',
+        style: {
+          'border-color': isLight ? '#059669' : '#34d399',
+          'border-width': 4,
+          'width': 25,
+          'height': 25
+        }
+      },
+      {
         selector: 'node[node_type="vendor"]',
         style: {
           'shape': 'round-octagon',
@@ -1006,7 +1157,7 @@
     ];
   }
 
-  function buildCytoscapeElements(visibleNodes, visibleEdges, domainIssueCounts) {
+  function buildCytoscapeElements(visibleNodes, visibleEdges, domainIssueCounts, stackMatchedIds = new Set()) {
     let layoutData = { positions: new Map(), labelMeta: new Map() };
     if (state.viewMode === 'radial') {
       layoutData = computeRadialLayout(visibleNodes, visibleEdges);
@@ -1021,6 +1172,7 @@
       const item = {
         data: {
           ...n,
+          stackMatch: stackMatchedIds.has(n.id),
           color: getNodeColor(n),
           borderColor: getNodeBorder(n),
           displayLabel: buildShortLabel(n, domainIssueCounts),
@@ -1089,7 +1241,7 @@
     };
   }
 
-  function updateKPIStats(matchingIssues, visibleEntityIds) {
+  function updateKPIStats(matchingIssues, visibleEntityIds, archiveStackMatchCount = 0) {
     const allNodes = new Map((state.raw?.nodes || []).map(n => [n.id, n]));
     let critical = 0;
     let high = 0;
@@ -1108,6 +1260,21 @@
     dom.statKev.textContent = String(kev);
     dom.statIssues.textContent = String(matchingIssues.size);
     dom.statEntities.textContent = String(visibleEntityIds.size);
+
+    const hasStack = state.myStack.length > 0;
+    if (dom.kpiStackChip && dom.statStack) {
+      dom.kpiStackChip.classList.toggle('hidden', !hasStack);
+      dom.statStack.textContent = String(archiveStackMatchCount);
+    }
+    if (dom.stackPillCount) {
+      dom.stackPillCount.textContent = hasStack ? `${archiveStackMatchCount} hits` : 'Watchlist';
+    }
+    if (dom.triageStackCount) {
+      dom.triageStackCount.textContent = hasStack ? `(${archiveStackMatchCount})` : '';
+    }
+    if (dom.btnTriagePriority) dom.btnTriagePriority.classList.toggle('active', state.onlyPriority);
+    if (dom.btnTriageKev) dom.btnTriageKev.classList.toggle('active', state.onlyKev);
+    if (dom.btnTriageStack) dom.btnTriageStack.classList.toggle('active', state.onlyStack);
   }
 
   function updateEntityButtonLabel() {
@@ -1128,10 +1295,12 @@
       domainIssueCounts,
       matchingIssues,
       visibleEntityIds,
-      hasActiveFilter
+      hasActiveFilter,
+      stackMatchedIds,
+      archiveStackMatchCount
     } = computeFilteredData();
 
-    updateKPIStats(matchingIssues, visibleEntityIds);
+    updateKPIStats(matchingIssues, visibleEntityIds, archiveStackMatchCount);
     updateEntityButtonLabel();
 
     dom.orbitalBackdrop.classList.toggle('hidden-rings', state.viewMode !== 'radial');
@@ -1140,7 +1309,7 @@
     const showEmpty = hasActiveFilter && matchingIssues.size === 0 && visibleEntityIds.size === 0;
     dom.emptyState.classList.toggle('hidden', !showEmpty);
 
-    const { elements, positions } = buildCytoscapeElements(visibleNodes, visibleEdges, domainIssueCounts);
+    const { elements, positions } = buildCytoscapeElements(visibleNodes, visibleEdges, domainIssueCounts, stackMatchedIds);
 
     if (state.cy) {
       state.cy.destroy();
@@ -1276,6 +1445,44 @@
     return typeof filePath === 'string' && /^public\/data\/reports\/[A-Za-z0-9._-]+\.md$/.test(filePath) && !filePath.includes('..');
   }
 
+  function buildPatchTicketText(node) {
+    const priority = getPriorityScore(node);
+    const cves = (node.cve_ids || []).join(', ') || 'None assigned';
+    const tech = (node.affected_tech || []).join(', ') || 'See advisory';
+    const cvss = typeof node.cvss_score === 'number' ? `${node.cvss_score.toFixed(1)} (${node.cvss_vector || 'N/A'})` : 'N/A';
+    const epss = typeof node.epss_score === 'number'
+      ? `${(node.epss_score * 100).toFixed(1)}%${typeof node.epss_percentile === 'number' ? ` (Top ${Math.max(0.1, 100 - node.epss_percentile).toFixed(1)}%)` : ''}`
+      : 'N/A';
+    const kevParts = [node.cisa_kev ? 'Yes (Actively Exploited)' : 'No'];
+    if (node.kev_due_date) kevParts.push(`Due: ${node.kev_due_date}`);
+    if (node.ransomware_use && node.ransomware_use !== 'Unknown') kevParts.push(`Ransomware: ${node.ransomware_use}`);
+    const controls = (node.controls || []).map(c => typeof c === 'string' ? c : `${c.framework || ''} ${c.id || ''}`.trim()).filter(Boolean).join('; ') || 'N/A';
+    const shodanTotal = node.shodan_exposure?.total ? `${formatExposureCount(node.shodan_exposure.total)} global exposed hosts (${node.shodan_exposure.query || ''})` : 'Not mapped';
+
+    return [
+      `## [Security Triage] ${node.label}`,
+      `- **Domain:** ${node.domain_label || 'N/A'}`,
+      `- **Severity / Composite Priority:** ${node.severity || 'Info'} | Priority ${priority}/100`,
+      `- **CVE(s):** ${cves}`,
+      `- **CVSS:** ${cvss}`,
+      `- **EPSS (30d Exploit Probability):** ${epss}`,
+      `- **CISA KEV:** ${kevParts.join(' • ')}`,
+      `- **Public PoC Observed:** ${node.has_poc ? 'Yes' : 'No listed PoC'}`,
+      `- **Affected Tech / Vendors:** ${tech}`,
+      `- **Global Exposure (Shodan):** ${shodanTotal}`,
+      `- **Mapped Controls:** ${controls}`,
+      ``,
+      `### Summary`,
+      `${node.summary || 'No summary provided.'}`,
+      ``,
+      `### Recommended Remediation`,
+      `${node.remediation || 'Review vendor advisory and apply available security patches.'}`,
+      ``,
+      `### Reference`,
+      `${node.source_url || 'https://ihackpy.github.io/CyberFeed/'}`
+    ].join('\n');
+  }
+
   function openDrawer(node) {
     dom.drawerBadges.innerHTML = '';
     const typeLabels = {
@@ -1295,6 +1502,19 @@
     if (node.cisa_kev) {
       dom.drawerBadges.appendChild(createEl('span', 'badge badge-kev', 'CISA KEV'));
     }
+    if (String(node.ransomware_use || '').toLowerCase() === 'known') {
+      dom.drawerBadges.appendChild(createEl('span', 'badge badge-ransom', 'RANSOMWARE KNOWN'));
+    }
+    if (node.has_poc) {
+      dom.drawerBadges.appendChild(createEl('span', 'badge badge-poc', 'PUBLIC POC'));
+    }
+    if (node.node_type === 'issue') {
+      const pScore = getPriorityScore(node);
+      dom.drawerBadges.appendChild(createEl('span', `badge badge-priority${pScore >= 70 ? ' high' : ''}`, `PRIORITY ${pScore}/100`));
+      if (matchesMyStack(node, getLinkedVendorsText(node))) {
+        dom.drawerBadges.appendChild(createEl('span', 'badge badge-stack', 'MY STACK'));
+      }
+    }
 
     dom.drawerTitle.textContent = node.label;
 
@@ -1310,6 +1530,23 @@
     }
 
     dom.drawerActionsBar.innerHTML = '';
+    if (node.node_type === 'issue') {
+      const copyTicketBtn = createEl('button', 'drawer-action-btn', 'Copy Patch Ticket');
+      copyTicketBtn.type = 'button';
+      copyTicketBtn.addEventListener('click', async () => {
+        const ticketText = buildPatchTicketText(node);
+        try {
+          await navigator.clipboard.writeText(ticketText);
+          copyTicketBtn.textContent = 'Copied Ticket!';
+          setTimeout(() => {
+            copyTicketBtn.textContent = 'Copy Patch Ticket';
+          }, 1800);
+        } catch (_) {
+          copyTicketBtn.textContent = 'Clipboard blocked';
+        }
+      });
+      dom.drawerActionsBar.appendChild(copyTicketBtn);
+    }
     if (node.node_type === 'domain') {
       const isCollapsed = state.collapsedDomains.has(node.id);
       const btn = createEl('button', 'drawer-action-btn', isCollapsed ? 'Expand Domain Branch' : 'Collapse Domain Branch');
@@ -1393,10 +1630,10 @@
       dom.drawerActionsBar.appendChild(crxCard);
     }
 
-    // CVSS Score Card
+    // CVSS, EPSS & Priority Telemetry Card
     dom.drawerCvss.innerHTML = '';
+    dom.sectionCvss.classList.remove('hidden');
     if (typeof node.cvss_score === 'number') {
-      dom.sectionCvss.classList.remove('hidden');
       const score = node.cvss_score;
       const pct = Math.min(100, Math.max(0, (score / 10) * 100));
       const barColor = score >= 9 ? '#f43f5e' : score >= 7 ? '#f97316' : score >= 4 ? '#eab308' : '#38bdf8';
@@ -1419,8 +1656,54 @@
         dom.drawerCvss.appendChild(createEl('div', 'cvss-vector', node.cvss_vector));
       }
     } else {
-      dom.sectionCvss.classList.remove('hidden');
-      dom.drawerCvss.appendChild(createEl('div', 'cvss-vector', 'N/A — Advisory / Policy / Entity Node (No numeric CVSS score assigned)'));
+      dom.drawerCvss.appendChild(createEl('div', 'cvss-vector', 'CVSS: N/A (Advisory / Policy / Entity Node)'));
+    }
+
+    if (node.node_type === 'issue') {
+      const telemetryGrid = createEl('div', 'telemetry-mini-grid');
+      const prioScore = getPriorityScore(node);
+      const prioPill = createEl('div', 'telemetry-mini-box');
+      prioPill.appendChild(createEl('span', 'telemetry-mini-label', 'Priority Score'));
+      prioPill.appendChild(createEl('strong', 'telemetry-mini-val', `${prioScore} / 100`));
+      telemetryGrid.appendChild(prioPill);
+
+      const epssPill = createEl('div', 'telemetry-mini-box');
+      epssPill.appendChild(createEl('span', 'telemetry-mini-label', 'EPSS (30d Exploit)'));
+      const epssVal = typeof node.epss_score === 'number'
+        ? `${(node.epss_score * 100).toFixed(1)}%${typeof node.epss_percentile === 'number' ? ` • P${node.epss_percentile.toFixed(0)}` : ''}`
+        : 'Pending / N/A';
+      epssPill.appendChild(createEl('strong', 'telemetry-mini-val', epssVal));
+      telemetryGrid.appendChild(epssPill);
+
+      if (node.cisa_kev || node.kev_due_date || (node.ransomware_use && node.ransomware_use !== 'Unknown')) {
+        const kevPill = createEl('div', 'telemetry-mini-box');
+        kevPill.appendChild(createEl('span', 'telemetry-mini-label', 'KEV / Ransomware'));
+        const kevText = [
+          node.kev_due_date ? `Due ${node.kev_due_date}` : (node.cisa_kev ? 'Active KEV' : ''),
+          node.ransomware_use && node.ransomware_use !== 'Unknown' ? `Ransomware: ${node.ransomware_use}` : ''
+        ].filter(Boolean).join(' • ');
+        kevPill.appendChild(createEl('strong', 'telemetry-mini-val', kevText || 'Active KEV'));
+        telemetryGrid.appendChild(kevPill);
+      }
+
+      dom.drawerCvss.appendChild(telemetryGrid);
+
+      const pocRefs = Array.isArray(node.poc_refs) ? node.poc_refs : [];
+      if (pocRefs.length > 0) {
+        const pocWrap = createEl('div', 'chip-list');
+        for (const rawPocUrl of pocRefs) {
+          const safePoc = sanitizeHttpUrl(rawPocUrl);
+          if (!safePoc) continue;
+          const a = createEl('a', 'chip mono cve-link', 'Public Exploit / PoC Ref ↗');
+          a.href = safePoc;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          pocWrap.appendChild(a);
+        }
+        if (pocWrap.childElementCount > 0) {
+          dom.drawerCvss.appendChild(pocWrap);
+        }
+      }
     }
 
     renderDrawerExposure(node);
@@ -2646,10 +2929,112 @@
     renderGraph();
   }
 
+  function renderStackModal() {
+    if (!dom.stackModal) return;
+    if (dom.stackSavedCount) dom.stackSavedCount.textContent = String(state.myStack.length);
+    if (dom.btnClearStack) dom.btnClearStack.classList.toggle('hidden', state.myStack.length === 0);
+
+    if (dom.stackPresets) {
+      dom.stackPresets.innerHTML = '';
+      const activeSet = new Set(state.myStack.map(s => s.toLowerCase()));
+      for (const preset of STACK_PRESETS) {
+        const isAdded = activeSet.has(preset.toLowerCase());
+        const btn = createEl('button', `exp-preset-chip${isAdded ? ' active' : ''}`, preset);
+        btn.type = 'button';
+        btn.addEventListener('click', () => {
+          const next = isAdded
+            ? state.myStack.filter(s => s.toLowerCase() !== preset.toLowerCase())
+            : [...state.myStack, preset];
+          saveMyStack(next);
+          if (next.length === 0) state.onlyStack = false;
+          renderStackModal();
+          renderGraph();
+        });
+        dom.stackPresets.appendChild(btn);
+      }
+    }
+
+    if (dom.stackActiveChips) {
+      dom.stackActiveChips.innerHTML = '';
+      if (state.myStack.length === 0) {
+        dom.stackActiveChips.appendChild(createEl('span', 'exposure-submeta', 'No technologies pinned yet. Pick presets above or add custom keywords.'));
+      } else {
+        for (const term of state.myStack) {
+          const chip = createEl('button', 'chip stack-chip-removable', `${term} ×`);
+          chip.type = 'button';
+          chip.title = `Remove ${term}`;
+          chip.addEventListener('click', () => {
+            const next = state.myStack.filter(s => s !== term);
+            saveMyStack(next);
+            if (next.length === 0) state.onlyStack = false;
+            renderStackModal();
+            renderGraph();
+          });
+          dom.stackActiveChips.appendChild(chip);
+        }
+      }
+    }
+
+    if (dom.btnStackToggleFilter) {
+      dom.btnStackToggleFilter.textContent = state.onlyStack ? 'Showing Only My Stack (Click to Show All)' : 'Filter Brain Map to My Stack';
+      dom.btnStackToggleFilter.disabled = state.myStack.length === 0;
+    }
+
+    if (dom.stackMatchList && dom.stackMatchSummary) {
+      dom.stackMatchList.innerHTML = '';
+      const allIssues = (state.raw?.nodes || []).filter(n => n.node_type === 'issue');
+      const matched = allIssues
+        .filter(n => matchesMyStack(n, getLinkedVendorsText(n)))
+        .sort((a, b) => getPriorityScore(b) - getPriorityScore(a));
+      dom.stackMatchSummary.textContent = `${matched.length} matching advisories in 30-day archive`;
+
+      if (state.myStack.length === 0) {
+        dom.stackMatchList.appendChild(createEl('p', 'exposure-submeta', 'Pin at least one vendor or technology to preview personalized corporate threat hits.'));
+      } else if (matched.length === 0) {
+        dom.stackMatchList.appendChild(createEl('p', 'exposure-submeta', 'No advisories match your pinned technologies in the current 30-day archive.'));
+      } else {
+        for (const n of matched.slice(0, 14)) {
+          const card = createEl('button', 'stack-match-card');
+          card.type = 'button';
+          const top = createEl('div', 'stack-match-top');
+          top.appendChild(createEl('span', `badge badge-sev-${safeSeverityClass(n.severity)}`, n.severity || 'Info'));
+          top.appendChild(createEl('span', 'badge badge-priority', `P${getPriorityScore(n)}`));
+          if (n.cisa_kev) top.appendChild(createEl('span', 'badge badge-kev', 'KEV'));
+          if (typeof n.epss_score === 'number') {
+            top.appendChild(createEl('span', 'chip mono', `EPSS ${(n.epss_score * 100).toFixed(1)}%`));
+          }
+          top.appendChild(createEl('span', 'exposure-submeta', n.date || ''));
+          card.appendChild(top);
+          card.appendChild(createEl('div', 'stack-match-title', n.label));
+          card.addEventListener('click', () => {
+            closeStackModal();
+            state.collapsedDomains.delete(n.domain);
+            renderGraph();
+            selectNode(n.id);
+          });
+          dom.stackMatchList.appendChild(card);
+        }
+      }
+    }
+  }
+
+  function openStackModal() {
+    if (!dom.stackModal) return;
+    renderStackModal();
+    dom.stackModal.classList.remove('hidden');
+  }
+
+  function closeStackModal() {
+    if (dom.stackModal) dom.stackModal.classList.add('hidden');
+  }
+
   function resetAllFilters() {
     state.severityFilter = 'All';
     state.dateFilter = '30d';
     state.domainFilter = 'all';
+    state.onlyPriority = false;
+    state.onlyKev = false;
+    state.onlyStack = false;
     state.searchQuery = '';
     state.collapsedDomains.clear();
     state.collapsedIssues.clear();
@@ -2673,7 +3058,12 @@
 
   function updateMobileFiltersBadge() {
     if (!dom.mobileFiltersBadge) return;
-    const hasFilter = state.severityFilter !== 'All' || state.dateFilter !== '30d';
+    const hasFilter =
+      state.severityFilter !== 'All' ||
+      state.dateFilter !== '30d' ||
+      state.onlyPriority ||
+      state.onlyKev ||
+      state.onlyStack;
     dom.mobileFiltersBadge.classList.toggle('hidden', !hasFilter);
   }
 
@@ -2924,6 +3314,87 @@
       });
     }
 
+    if (dom.btnTriagePriority) {
+      dom.btnTriagePriority.addEventListener('click', () => {
+        state.onlyPriority = !state.onlyPriority;
+        updateMobileFiltersBadge();
+        renderGraph();
+      });
+    }
+    if (dom.btnTriageKev) {
+      dom.btnTriageKev.addEventListener('click', () => {
+        state.onlyKev = !state.onlyKev;
+        updateMobileFiltersBadge();
+        renderGraph();
+      });
+    }
+    if (dom.btnTriageStack) {
+      dom.btnTriageStack.addEventListener('click', () => {
+        if (state.myStack.length === 0) {
+          openStackModal();
+          return;
+        }
+        state.onlyStack = !state.onlyStack;
+        updateMobileFiltersBadge();
+        renderGraph();
+      });
+    }
+    if (dom.kpiStackChip) {
+      dom.kpiStackChip.style.cursor = 'pointer';
+      dom.kpiStackChip.title = 'Click to toggle Only My Stack filter';
+      dom.kpiStackChip.addEventListener('click', () => {
+        state.onlyStack = !state.onlyStack;
+        updateMobileFiltersBadge();
+        renderGraph();
+      });
+    }
+
+    if (dom.btnOpenStack) dom.btnOpenStack.addEventListener('click', openStackModal);
+    if (dom.btnCloseStack) dom.btnCloseStack.addEventListener('click', closeStackModal);
+    if (dom.btnCloseStackFooter) dom.btnCloseStackFooter.addEventListener('click', closeStackModal);
+    if (dom.stackModalBackdrop) dom.stackModalBackdrop.addEventListener('click', closeStackModal);
+
+    if (dom.stackAddForm && dom.stackCustomInput) {
+      dom.stackAddForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const terms = dom.stackCustomInput.value
+          .split(',')
+          .map(s => s.trim())
+          .filter(s => s.length >= 2);
+        if (terms.length === 0) return;
+        const existingLower = new Set(state.myStack.map(s => s.toLowerCase()));
+        const next = [...state.myStack];
+        for (const t of terms) {
+          if (!existingLower.has(t.toLowerCase())) {
+            next.push(t);
+            existingLower.add(t.toLowerCase());
+          }
+        }
+        dom.stackCustomInput.value = '';
+        saveMyStack(next.slice(0, 40));
+        renderStackModal();
+        renderGraph();
+      });
+    }
+    if (dom.btnClearStack) {
+      dom.btnClearStack.addEventListener('click', () => {
+        saveMyStack([]);
+        state.onlyStack = false;
+        updateMobileFiltersBadge();
+        renderStackModal();
+        renderGraph();
+      });
+    }
+    if (dom.btnStackToggleFilter) {
+      dom.btnStackToggleFilter.addEventListener('click', () => {
+        if (state.myStack.length === 0) return;
+        state.onlyStack = !state.onlyStack;
+        updateMobileFiltersBadge();
+        closeStackModal();
+        renderGraph();
+      });
+    }
+
     if (dom.btnRepDownload) {
       dom.btnRepDownload.addEventListener('click', () => {
         if (!state.activeReport || !state.activeReportMarkdown) return;
@@ -3059,6 +3530,7 @@
         closeCrxVetModal();
         closeExposureModal();
         closeReportsModal();
+        closeStackModal();
         clearHighlight();
         closeDrawer();
       }
@@ -3083,6 +3555,7 @@
 
   async function init() {
     applyTheme(loadInitialTheme());
+    state.myStack = loadMyStack();
     registerCytoscapePlugins();
     bindEvents();
 

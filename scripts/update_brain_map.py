@@ -57,6 +57,7 @@ NIST_RSS_URL = "https://www.nist.gov/blogs/cybersecurity-insights/rss.xml"
 THN_RSS_URL = "https://feeds.feedburner.com/TheHackersNews"
 BLEEPING_RSS_URL = "https://www.bleepingcomputer.com/feed/"
 SHODAN_COUNT_URL = "https://api.shodan.io/shodan/host/count"
+EPSS_API_URL = "https://api.first.org/data/v1/epss"
 
 SHODAN_WATCHED_PORTS: list[dict[str, str]] = [
     {"port": "22", "label": "SSH", "query": "port:22"},
@@ -82,10 +83,36 @@ SHODAN_PRODUCT_QUERY_OVERRIDES: dict[str, str] = {
     "pan-os": 'http.title:"GlobalProtect"',
     "ivanti": 'http.title:"Ivanti"',
     "openssh": 'product:"OpenSSH"',
+    "apache tomcat": 'product:"Apache Tomcat"',
+    "tomcat": 'product:"Apache Tomcat"',
     "apache": 'product:"Apache httpd"',
     "nginx": 'product:"nginx"',
     "kubernetes": "port:6443",
     "grafana": 'http.title:"Grafana"',
+    "sap netweaver": 'http.title:"SAP NetWeaver"',
+    "sap": 'http.title:"SAP"',
+    "oracle database": "port:1521",
+    "oracle": 'product:"Oracle"',
+    "vmware": 'http.title:"VMware"',
+    "veeam service provider console": "port:1280",
+    "veeam": "port:9392",
+    "big-ip": 'http.title:"BIG-IP"',
+    "f5": 'http.title:"BIG-IP"',
+    "zyxel": 'http.title:"Zyxel"',
+    "gitlab": 'http.title:"GitLab"',
+    "argo cd": 'http.title:"Argo CD"',
+    "argocd": 'http.title:"Argo CD"',
+    "next.js": 'http.component:"Next.js"',
+    "nextjs": 'http.component:"Next.js"',
+    "drupal": 'http.component:"Drupal"',
+    "wordpress": 'http.component:"WordPress"',
+    "liferay": 'http.title:"Liferay"',
+    "citrix": 'http.title:"Citrix Gateway"',
+    "netscaler": 'http.title:"NetScaler"',
+    "confluence": 'http.title:"Confluence"',
+    "jenkins": 'http.title:"Dashboard [Jenkins]"',
+    "cisco": 'http.title:"Cisco"',
+    "microsoft exchange": 'http.title:"Outlook"',
 }
 
 SHODAN_GENERIC_NAMES = {
@@ -281,18 +308,26 @@ def http_get(url: str, params: Optional[dict[str, Any]] = None, headers: Optiona
     return resp
 
 
-def fetch_cisa_kev(cutoff: datetime) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def fetch_cisa_kev(cutoff: datetime) -> tuple[list[dict[str, Any]], dict[str, Any], dict[str, dict[str, str]]]:
     items: list[dict[str, Any]] = []
+    kev_by_cve: dict[str, dict[str, str]] = {}
     # Include a 1-day buffer on dateAdded because KEV uses YYYY-MM-DD strings without time
     date_cutoff = (cutoff - timedelta(days=1)).date()
     try:
         data = http_get(CISA_KEV_URL).json()
         for vuln in data.get("vulnerabilities", []):
+            cve_id = vuln.get("cveID", "").strip().upper()
+            due_date = (vuln.get("dueDate") or "").strip()
+            ransomware_use = (vuln.get("knownRansomwareCampaignUse") or "Unknown").strip()
+            if cve_id:
+                kev_by_cve[cve_id] = {
+                    "kev_due_date": due_date,
+                    "ransomware_use": ransomware_use,
+                }
             added_str = vuln.get("dateAdded", "")
             added_dt = parse_dt(added_str)
             if not added_dt or added_dt.date() < date_cutoff:
                 continue
-            cve_id = vuln.get("cveID", "").strip()
             vendor = vuln.get("vendorProject", "").strip()
             product = vuln.get("product", "").strip()
             items.append({
@@ -305,17 +340,20 @@ def fetch_cisa_kev(cutoff: datetime) -> tuple[list[dict[str, Any]], dict[str, An
                     f"Vendor: {vendor}. Product: {product}. "
                     f"Description: {vuln.get('shortDescription', '')}. "
                     f"Required Action: {vuln.get('requiredAction', '')}. "
-                    f"Ransomware Campaign Use: {vuln.get('knownRansomwareCampaignUse', 'Unknown')}."
+                    f"Ransomware Campaign Use: {ransomware_use}. "
+                    f"Due Date: {due_date or 'N/A'}."
                 ),
                 "cve_ids": [cve_id] if cve_id else [],
                 "cisa_kev": True,
+                "kev_due_date": due_date,
+                "ransomware_use": ransomware_use,
                 "cvss_score": None,
                 "cvss_vector": None,
             })
-        return items, {"name": "CISA KEV", "status": "ok", "items_fetched": len(items)}
+        return items, {"name": "CISA KEV", "status": "ok", "items_fetched": len(items)}, kev_by_cve
     except Exception as exc:
         logger.warning("CISA KEV fetch failed: %s", exc)
-        return [], {"name": "CISA KEV", "status": f"error: {exc}", "items_fetched": 0}
+        return [], {"name": "CISA KEV", "status": f"error: {exc}", "items_fetched": 0}, {}
 
 
 def extract_nvd_cvss(metrics: dict[str, Any]) -> tuple[Optional[float], Optional[str]]:
@@ -330,7 +368,21 @@ def extract_nvd_cvss(metrics: dict[str, Any]) -> tuple[Optional[float], Optional
     return None, None
 
 
-def fetch_nvd_recent(cutoff: datetime, now: datetime, max_items: int = 12) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+def _extract_poc_refs(references: list[dict[str, Any]]) -> list[str]:
+    poc_urls: list[str] = []
+    for ref in references:
+        url = (ref.get("url") or "").strip()
+        if not url.lower().startswith(("https://", "http://")):
+            continue
+        tags = {str(t).strip().lower() for t in (ref.get("tags") or [])}
+        is_exploit_tag = "exploit" in tags
+        is_poc_host = bool(re.search(r"(exploit-db\.com|packetstormsecurity|nuclei-templates|github\.com/.+/(?:cve-|poc|exploit))", url, flags=re.IGNORECASE))
+        if (is_exploit_tag or is_poc_host) and url not in poc_urls:
+            poc_urls.append(url)
+    return poc_urls[:2]
+
+
+def fetch_nvd_recent(cutoff: datetime, now: datetime, max_items: int = 24) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     items: list[dict[str, Any]] = []
     headers: dict[str, str] = {}
     nvd_key = os.getenv("NVD_API_KEY", "").strip()
@@ -340,7 +392,7 @@ def fetch_nvd_recent(cutoff: datetime, now: datetime, max_items: int = 12) -> tu
     params = {
         "pubStartDate": cutoff.strftime("%Y-%m-%dT%H:%M:%S.000Z"),
         "pubEndDate": now.strftime("%Y-%m-%dT%H:%M:%S.000Z"),
-        "resultsPerPage": 40,
+        "resultsPerPage": 60,
     }
     try:
         data = http_get(NVD_API_URL, params=params, headers=headers).json()
@@ -354,7 +406,9 @@ def fetch_nvd_recent(cutoff: datetime, now: datetime, max_items: int = 12) -> tu
                 continue
             score, vector = extract_nvd_cvss(cve.get("metrics", {}))
             pub_dt = parse_dt(cve.get("published")) or now
-            refs = [r.get("url") for r in cve.get("references", []) if r.get("url")]
+            raw_refs = cve.get("references", []) or []
+            refs = [r.get("url") for r in raw_refs if r.get("url")]
+            poc_refs = _extract_poc_refs(raw_refs)
             candidates.append({
                 "raw_id": f"nvd-{cve_id}",
                 "source_name": "NVD API",
@@ -364,6 +418,8 @@ def fetch_nvd_recent(cutoff: datetime, now: datetime, max_items: int = 12) -> tu
                 "raw_text": en_desc,
                 "cve_ids": [cve_id] if cve_id else [],
                 "cisa_kev": False,
+                "has_poc": bool(poc_refs),
+                "poc_refs": poc_refs,
                 "cvss_score": score,
                 "cvss_vector": vector,
             })
@@ -406,6 +462,13 @@ def fetch_rss_feed(url: str, source_name: str, cutoff: datetime, max_items: int 
                 if not sec_signal:
                     continue
 
+            has_poc = bool(
+                re.search(
+                    r"\b(poc released|proof-of-concept|public exploit|exploit code|metasploit module|nuclei template)\b",
+                    f"{title} {desc}",
+                    flags=re.IGNORECASE,
+                )
+            )
             items.append({
                 "raw_id": f"rss-{slugify(source_name)}-{hashlib.sha1((link or title).encode('utf-8')).hexdigest()[:10]}",
                 "source_name": source_name,
@@ -415,6 +478,8 @@ def fetch_rss_feed(url: str, source_name: str, cutoff: datetime, max_items: int 
                 "raw_text": desc[:1400],
                 "cve_ids": cve_matches,
                 "cisa_kev": False,
+                "has_poc": has_poc,
+                "poc_refs": [],
                 "cvss_score": None,
                 "cvss_vector": None,
             })
@@ -766,10 +831,22 @@ def load_existing_data(path: Path) -> dict[str, Any]:
 
 
 def _attach_corroborating_source(node: dict[str, Any], item: dict[str, Any]) -> None:
-    """Enrich an existing issue node with corroborating coverage, KEV flag, and CVSS."""
+    """Enrich an existing issue node with corroborating coverage, KEV flag, PoC, and CVSS."""
     if item.get("cisa_kev"):
         node["cisa_kev"] = True
         node["severity"] = "Critical"
+    if item.get("kev_due_date") and not node.get("kev_due_date"):
+        node["kev_due_date"] = item["kev_due_date"]
+    if item.get("ransomware_use") and item.get("ransomware_use") != "Unknown":
+        node["ransomware_use"] = item["ransomware_use"]
+    if item.get("has_poc"):
+        node["has_poc"] = True
+        existing_pocs = list(node.get("poc_refs") or [])
+        for u in item.get("poc_refs") or []:
+            if u not in existing_pocs:
+                existing_pocs.append(u)
+        if existing_pocs:
+            node["poc_refs"] = existing_pocs[:2]
     if item.get("cvss_score") is not None:
         existing_cvss = node.get("cvss_score")
         if existing_cvss is None or float(item["cvss_score"]) > float(existing_cvss):
@@ -910,6 +987,14 @@ def merge_and_prune(
             "source_url": raw["source_url"],
             "_keywords": item.related_keywords,
         }
+        if raw.get("kev_due_date"):
+            node_obj["kev_due_date"] = raw["kev_due_date"]
+        if raw.get("ransomware_use"):
+            node_obj["ransomware_use"] = raw["ransomware_use"]
+        if raw.get("has_poc"):
+            node_obj["has_poc"] = True
+        if raw.get("poc_refs"):
+            node_obj["poc_refs"] = raw["poc_refs"][:2]
         if raw.get("additional_sources"):
             node_obj["additional_sources"] = raw["additional_sources"]
         nodes_by_id[issue_id] = node_obj
@@ -1258,12 +1343,130 @@ def enrich_shodan_exposure(
     logger.info("Shodan enrichment complete (%d /shodan/host/count calls, 0 query credits consumed).", queries_used)
 
 
+def enrich_kev_catalog_metadata(graph_data: dict[str, Any], kev_by_cve: dict[str, dict[str, str]]) -> int:
+    """Sync CISA KEV flags, due dates, and ransomware usage across all matching issue nodes."""
+    if not kev_by_cve:
+        return 0
+    updated = 0
+    for node in graph_data.get("nodes", []):
+        if node.get("node_type") != "issue":
+            continue
+        for cve in node.get("cve_ids") or []:
+            info = kev_by_cve.get(cve.upper())
+            if not info:
+                continue
+            node["cisa_kev"] = True
+            node["severity"] = "Critical"
+            if info.get("kev_due_date"):
+                node["kev_due_date"] = info["kev_due_date"]
+            if info.get("ransomware_use"):
+                node["ransomware_use"] = info["ransomware_use"]
+            updated += 1
+            break
+    logger.info("KEV catalog metadata sync complete (%d matching KEV issue nodes).", updated)
+    return updated
+
+
+def enrich_epss_scores(graph_data: dict[str, Any], now: datetime, batch_size: int = 50) -> int:
+    """Batch-enrich CVE issue nodes with FIRST.org EPSS probability and percentile."""
+    now_iso = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    issues_needing_epss: list[dict[str, Any]] = []
+    cves_to_fetch: list[str] = []
+    seen_cves: set[str] = set()
+
+    for node in graph_data.get("nodes", []):
+        if node.get("node_type") != "issue":
+            continue
+        cves = [c.upper() for c in (node.get("cve_ids") or []) if re.match(r"^CVE-\d{4}-\d{4,7}$", str(c), re.IGNORECASE)]
+        if not cves:
+            continue
+        if node.get("epss_score") is not None and _is_fresh_timestamp(node.get("epss_updated_at"), now, max_age_hours=24):
+            continue
+        issues_needing_epss.append(node)
+        for cve in cves:
+            if cve not in seen_cves:
+                seen_cves.add(cve)
+                cves_to_fetch.append(cve)
+
+    if not cves_to_fetch:
+        return 0
+
+    epss_map: dict[str, tuple[float, float]] = {}
+    for idx in range(0, len(cves_to_fetch), batch_size):
+        batch = cves_to_fetch[idx : idx + batch_size]
+        try:
+            resp = http_get(EPSS_API_URL, params={"cve": ",".join(batch)})
+            for row in resp.json().get("data", []):
+                cve_id = (row.get("cve") or "").upper()
+                if not cve_id:
+                    continue
+                try:
+                    epss_val = float(row.get("epss", 0.0))
+                    pct_val = float(row.get("percentile", 0.0)) * 100.0
+                    epss_map[cve_id] = (round(epss_val, 4), round(pct_val, 1))
+                except (TypeError, ValueError):
+                    continue
+        except Exception as exc:
+            logger.warning("EPSS batch fetch failed (batch %d): %s", idx // batch_size + 1, exc)
+
+    enriched = 0
+    for node in issues_needing_epss:
+        best: Optional[tuple[float, float]] = None
+        for cve in node.get("cve_ids") or []:
+            hit = epss_map.get(str(cve).upper())
+            if hit and (best is None or hit[0] > best[0]):
+                best = hit
+        if best is not None:
+            node["epss_score"] = best[0]
+            node["epss_percentile"] = best[1]
+            node["epss_updated_at"] = now_iso
+            enriched += 1
+
+    logger.info("EPSS enrichment complete (%d/%d CVE issues enriched across %d unique CVEs).", enriched, len(issues_needing_epss), len(cves_to_fetch))
+    return enriched
+
+
+def compute_priority_score(node: dict[str, Any]) -> int:
+    """Compute deterministic 0-100 composite triage score combining CVSS, KEV, ransomware, EPSS, PoC, and Shodan."""
+    cvss = node.get("cvss_score")
+    if isinstance(cvss, (int, float)):
+        score = float(cvss) * 4.5
+    else:
+        sev_base = {"Critical": 38.0, "High": 28.0, "Medium": 18.0, "Info": 8.0}
+        score = sev_base.get(node.get("severity", "Info"), 10.0)
+
+    if node.get("cisa_kev"):
+        score += 25.0
+    if str(node.get("ransomware_use", "")).lower() == "known":
+        score += 12.0
+
+    epss = node.get("epss_score")
+    if isinstance(epss, (int, float)):
+        score += float(epss) * 15.0
+
+    if node.get("has_poc") or node.get("poc_refs"):
+        score += 5.0
+
+    exp_total = (node.get("shodan_exposure") or {}).get("total")
+    if isinstance(exp_total, (int, float)) and exp_total > 0:
+        score += 5.0 if exp_total >= 1000 else 2.0
+
+    return int(min(100, max(0, round(score))))
+
+
+def update_priority_scores(graph_data: dict[str, Any]) -> None:
+    for node in graph_data.get("nodes", []):
+        if node.get("node_type") == "issue":
+            node["priority_score"] = compute_priority_score(node)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Update CyberFeed daily threat intelligence brain map.")
     parser.add_argument("--hours", type=int, default=24, help="Lookback window in hours (default: 24)")
     parser.add_argument("--archive-days", type=int, default=30, help="Rolling archive window in days (default: 30)")
     parser.add_argument("--model", type=str, default=None, help=f"Gemini model ID (default: {DEFAULT_GEMINI_MODEL} or GEMINI_MODEL env var)")
     parser.add_argument("--dry-run", action="store_true", help="Fetch feeds and deduplicate without calling Gemini or writing output")
+    parser.add_argument("--enrich-only", action="store_true", help="Backfill KEV metadata, EPSS scores, Shodan counts, and priority scores on existing brain-map.json without calling Gemini")
     args = parser.parse_args()
 
     now = datetime.now(timezone.utc)
@@ -1271,7 +1474,22 @@ def main() -> int:
 
     logger.info("Starting CyberFeed pipeline (lookback=%dh, archive=%dd)", args.hours, args.archive_days)
 
-    kev_items, kev_stat = fetch_cisa_kev(cutoff)
+    kev_items, kev_stat, kev_by_cve = fetch_cisa_kev(cutoff)
+
+    if args.enrich_only:
+        existing_data = load_existing_data(DATA_FILE)
+        enrich_kev_catalog_metadata(existing_data, kev_by_cve)
+        enrich_epss_scores(existing_data, now=now)
+        shodan_key = os.getenv("SHODAN_API_KEY", "").strip()
+        enrich_shodan_exposure(existing_data, api_key=shodan_key, now=now)
+        update_priority_scores(existing_data)
+        existing_data.setdefault("meta", {})["generated_at"] = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+        with DATA_FILE.open("w", encoding="utf-8") as fh:
+            json.dump(existing_data, fh, indent=2, ensure_ascii=False)
+            fh.write("\n")
+        logger.info("Enrich-only update saved %s (%d nodes).", DATA_FILE, len(existing_data.get("nodes", [])))
+        return 0
+
     nvd_items, nvd_stat = fetch_nvd_recent(cutoff, now)
     nist_items, nist_stat = fetch_rss_feed(NIST_RSS_URL, "NIST Cybersecurity RSS", cutoff, max_items=6)
     thn_items, thn_stat = fetch_rss_feed(THN_RSS_URL, "The Hacker News", cutoff, max_items=8)
@@ -1312,8 +1530,12 @@ def main() -> int:
         now=now,
     )
 
+    enrich_kev_catalog_metadata(updated_data, kev_by_cve)
+    enrich_epss_scores(updated_data, now=now)
+
     shodan_key = os.getenv("SHODAN_API_KEY", "").strip()
     enrich_shodan_exposure(updated_data, api_key=shodan_key, now=now)
+    update_priority_scores(updated_data)
 
     DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
     with DATA_FILE.open("w", encoding="utf-8") as fh:
